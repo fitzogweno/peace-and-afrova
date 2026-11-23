@@ -1,9 +1,9 @@
 "use client"
 
-import { useEffect } from 'react'
+import { useEffect, ReactNode } from 'react'
 
 // Invisible bot check. Renders nothing unless NEXT_PUBLIC_TURNSTILE_SITE_KEY is set; real visitors normally never see a challenge.
-export default function TurnstileGate() {
+export default function TurnstileGate({ children }: { children: ReactNode }) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 
   useEffect(() => {
@@ -25,6 +25,14 @@ export default function TurnstileGate() {
     return () => { script.remove() }
   }, [siteKey])
 
-  if (!siteKey) return null
-  return <div id="ts-gate" />
+  // If no site key is provided, just render the website normally
+  if (!siteKey) return <>{children}</>
+
+  // Otherwise, render the invisible Turnstile div AND the website children
+  return (
+    <>
+      <div id="ts-gate" />
+      {children}
+    </>
+  )
 }
