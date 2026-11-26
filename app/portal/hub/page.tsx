@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { supabase } from '../../utils/supabase'
 import { FileText, Map, CheckCircle, Download, ArrowRight, ConciergeBell, X, Info, UserCheck, LogOut, Palette, UploadCloud } from 'lucide-react'
 import { adminFetch } from '../../../lib/admin-fetch'
+import VIPPass from '../../components/VIPPass'
 
 function HubContent() {
   const searchParams = useSearchParams()
@@ -14,6 +15,7 @@ function HubContent() {
 
   const [quote, setQuote] = useState<any>(null)
   const [booking, setBooking] = useState<any>(null)
+  const [nextService, setNextService] = useState<any>(null) // NEW: For VIP Pass
   const [conciergeRequests, setConciergeRequests] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -51,11 +53,24 @@ function HubContent() {
       if (res.ok) {
         const { quote: quoteData, booking: bookingData, requests: reqs } = await res.json()
         setQuote(quoteData)
+        
         if (bookingData) {
           setBooking(bookingData)
           setBrandName(bookingData.client_brand_name || '')
           setWelcomeMsg(bookingData.client_welcome_message || '')
+
+          // 3. Fetch the NEXT upcoming service for the VIP Pass
+          const { data: sData } = await supabase
+            .from('supplier_bookings')
+            .select('*')
+            .eq('quotation_id', quoteData.id)
+            .order('pickup_time', { ascending: true })
+            .limit(1)
+            .maybeSingle()
+          
+          if (sData) setNextService(sData)
         }
+        
         if (reqs) setConciergeRequests(reqs)
       }
       setLoading(false)
@@ -102,11 +117,9 @@ function HubContent() {
     const res = await adminFetch('/api/portal/concierge-accept', { method: 'POST', body: JSON.stringify({ requestId }) })
     if (!res.ok) { alert('Could not accept the request. Please try again.'); return }
     
-    // Update local state so UI reflects immediately
     setConciergeRequests(prev =>
       prev.map(r => r.id === requestId ? { ...r, status: 'accepted' } : r)
     )
-    // TODO: Trigger an email to admin that the client accepted the upsell
   }
 
   async function handleIntakeSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -170,7 +183,7 @@ function HubContent() {
       <div className="max-w-4xl mx-auto">
         
         {/* PERSONALIZED HEADER & CO-BRANDING */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 border-b border-[#E5DFD3] pb-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b border-[#E5DFD3] pb-8">
           <div>
             <h1 className="font-serif text-4xl md:text-5xl text-[#1B4D3E] mb-4">Welcome, {clientName.split(' ')[0]}</h1>
             <p className="text-xs tracking-[0.2em] uppercase text-[#3D8B8B] mb-2">Your Private Travel Portal</p>
@@ -199,6 +212,21 @@ function HubContent() {
             </button>
           </div>
         </div>
+
+        {/* ✨ NEW: DIGITAL VIP PASS ✨ */}
+        {isDepositPaid && (
+          <div className="mb-12 animate-in fade-in slide-in-from-bottom-6 duration-700">
+            <VIPPass 
+              booking={{
+                customer_name: clientName,
+                booking_ref: quote.booking_ref,
+                destination: quote.enquiries?.destination,
+                travel_start: travelStart
+              }} 
+              nextService={nextService} 
+            />
+          </div>
+        )}
 
         {/* STATUS TRACKER */}
         <div className="bg-white p-6 shadow-sm border border-[#E5DFD3] mb-8">
