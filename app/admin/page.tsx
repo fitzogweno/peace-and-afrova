@@ -54,11 +54,11 @@ export default function AdminDashboard() {
       const { data: conciergeData } = await supabase.from('concierge_requests').select('*').eq('status', 'pending').eq('is_upsell', false).order('created_at', { ascending: false })
       if (conciergeData) setConciergeRequests(conciergeData)
 
-      // NEW: Fetch Upsell Requests
+      // Fetch Upsell Requests
       const { data: upsellData } = await supabase.from('concierge_requests').select('*').eq('status', 'pending').eq('is_upsell', true).order('created_at', { ascending: false })
       if (upsellData) setUpsellRequests(upsellData)
 
-      // NEW: Fetch Branding Approvals
+      // Fetch Branding Approvals
       const { data: brandingData } = await supabase.from('bookings').select('id, booking_ref').eq('branding_status', 'pending_approval')
       if (brandingData) setPendingBranding(brandingData)
 

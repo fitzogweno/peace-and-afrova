@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../utils/supabase'
-import { adminFetch } from '../../../lib/admin-fetch'
 
 export default function AdminLogin() {
   const router = useRouter()
@@ -25,22 +24,35 @@ export default function AdminLogin() {
     setError('')
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({ email, password })
-      if (error) {
-        setError(error.message)
+      // 1. Authenticate with Supabase
+      const { data: authData, error: authError } = await supabase.auth.signInWithPassword({ 
+        email, 
+        password 
+      })
+      
+      if (authError) {
+        setError(authError.message)
         setLoading(false)
         return
       }
 
-      // Being a Supabase user is not enough (clients are users too): the server checks the admin allow-list.
-      const check = await adminFetch('/api/admin/session')
-      if (!check.ok) {
-        await supabase.auth.signOut()
-        setError('This account does not have admin access.')
-        setLoading(false)
-        return
+      // 2. Check the database function
+      if (authData?.user) {
+        const { data: isAdmin, error: rpcError } = await supabase.rpc('is_admin')
+        
+        // 🚨 DEBUG LOG: Look at your browser console (F12) when you click Sign In
+        console.log("Admin Check Result:", { isAdmin, rpcError })
+
+        if (rpcError || !isAdmin) {
+          await supabase.auth.signOut()
+          setError(rpcError ? `Database Error: ${rpcError.message}` : 'This account does not have admin access.')
+          setLoading(false)
+          return
+        }
+
+        // 3. Success!
+        router.push('/admin')
       }
-      router.push('/admin')
     } catch (err: any) {
       setError("An unexpected error occurred. Check your console.")
       setLoading(false)

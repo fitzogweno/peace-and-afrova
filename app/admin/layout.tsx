@@ -4,7 +4,6 @@ import { Suspense, useEffect, useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '../utils/supabase'
-import { adminFetch } from '../../lib/admin-fetch'
 import { LayoutDashboard, Calendar, Map, Navigation, Wallet, Handshake, CheckCircle, Settings, Users, LogOut } from 'lucide-react'
 
 function AdminShell({ children }: { children: React.ReactNode }) {
@@ -17,15 +16,25 @@ function AdminShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (isLogin) { setReady(true); return }
     let active = true
+    
     async function verify() {
       const { data: { session } } = await supabase.auth.getSession()
       if (!session) { router.replace('/admin/login'); return }
-      // Client accounts are Supabase users too, so confirm this account is on the admin allow-list.
-      const res = await adminFetch('/api/admin/session')
+      
+      // 🚨 FIXED: Call the secure database function directly instead of the API route
+      const { data: isAdmin, error } = await supabase.rpc('is_admin')
+      
       if (!active) return
-      if (!res.ok) { await supabase.auth.signOut(); router.replace('/admin/login'); return }
+      
+      if (error || !isAdmin) { 
+        await supabase.auth.signOut(); 
+        router.replace('/admin/login'); 
+        return 
+      }
+      
       setReady(true)
     }
+    
     verify()
     return () => { active = false }
   }, [isLogin, router])
