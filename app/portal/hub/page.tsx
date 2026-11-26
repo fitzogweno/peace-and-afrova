@@ -15,7 +15,7 @@ function HubContent() {
 
   const [quote, setQuote] = useState<any>(null)
   const [booking, setBooking] = useState<any>(null)
-  const [nextService, setNextService] = useState<any>(null) // NEW: For VIP Pass
+  const [nextService, setNextService] = useState<any>(null) // For VIP Pass
   const [conciergeRequests, setConciergeRequests] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -77,6 +77,38 @@ function HubContent() {
     }
     fetchData()
   }, [quoteRef, router])
+
+  // ✨ PHASE 2: SUPABASE REALTIME LISTENER ✨
+  useEffect(() => {
+    if (!quote?.id) return
+
+    const channel = supabase
+      .channel(`live-dispatch-${quote.id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: 'UPDATE',
+          schema: 'public',
+          table: 'supplier_bookings',
+          filter: `quotation_id=eq.${quote.id}`
+        },
+        (payload) => {
+          // When an update hits the database, check if it's the service currently on the pass
+          setNextService((prev: any) => {
+            if (prev && prev.id === payload.new.id) {
+              return payload.new
+            }
+            return prev
+          })
+        }
+      )
+      .subscribe()
+
+    // Cleanup listener when they leave the page
+    return () => {
+      supabase.removeChannel(channel)
+    }
+  }, [quote?.id])
 
   async function handleLogout() {
     await supabase.auth.signOut()

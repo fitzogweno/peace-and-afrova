@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Plane, Car, MapPin, Calendar, Clock, QrCode, ChevronRight, CheckCircle2 } from 'lucide-react'
+import { Plane, Car, MapPin, Calendar, QrCode, ChevronRight, CheckCircle2 } from 'lucide-react'
 import QRCode from 'react-qr-code'
 
 export default function VIPPass({ booking, nextService }: { booking: any, nextService: any }) {
@@ -52,7 +52,14 @@ export default function VIPPass({ booking, nextService }: { booking: any, nextSe
 
               <div className="grid grid-cols-2 gap-4 mt-4">
                 <div>
-                  <div className="text-[10px] text-white/60 uppercase tracking-widest">Time</div>
+                  <div className="text-[10px] text-white/60 uppercase tracking-widest flex items-center gap-2">
+                    Time 
+                    {/* LIVE INDICATOR */}
+                    <span className="flex h-1.5 w-1.5 relative">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500"></span>
+                    </span>
+                  </div>
                   <div className="text-sm">{pickupTime}</div>
                 </div>
                 <div>
