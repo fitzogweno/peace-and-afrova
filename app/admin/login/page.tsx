@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../utils/supabase'
 import { adminFetch } from '../../../lib/admin-fetch'
@@ -11,12 +12,14 @@ export default function AdminLogin() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [notice, setNotice] = useState('')
 
   // This forces the button to reset if the user hits the "Back" button
   useEffect(() => {
     setLoading(false)
     setError('')
     setPassword('')
+    if (new URLSearchParams(window.location.search).get('reset') === '1') setNotice('Password updated. Sign in with your new password.')
   }, [])
 
   async function handleLogin(e: React.FormEvent) {
@@ -67,6 +70,12 @@ export default function AdminLogin() {
           <p className="text-xs tracking-[0.2em] uppercase text-[#3D8B8B] font-medium">Peace and Afrova</p>
         </div>
 
+        {notice && !error && (
+          <div className="bg-green-100 text-green-800 p-3 text-sm mb-6 text-center font-medium border border-green-200">
+            {notice}
+          </div>
+        )}
+
         {error && (
           <div className="bg-red-100 text-red-700 p-3 text-sm mb-6 text-center font-medium border border-red-200">
             {error}
@@ -101,6 +110,9 @@ export default function AdminLogin() {
           >
             {loading ? 'Authenticating...' : 'Sign In'}
           </button>
+          <div className="text-center">
+            <Link href="/admin/forgot-password" className="text-xs tracking-widest uppercase text-[#1B4D3E] underline">Forgot password?</Link>
+          </div>
         </form>
       </div>
     </main>

@@ -5,14 +5,15 @@ import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '../utils/supabase'
 import { adminFetch } from '../../lib/admin-fetch'
-import { LayoutDashboard, Calendar, Map, Navigation, Wallet, Handshake, CheckCircle, Settings, Users, LogOut, Zap } from 'lucide-react'
+import { LayoutDashboard, Calendar, Map, Navigation, Wallet, Handshake, CheckCircle, Settings, Users, LogOut, Zap, KeyRound } from 'lucide-react'
 import { TOUR_OPERATOR_ENABLED } from '../../lib/features'
 
 function AdminShell({ children }: { children: React.ReactNode }) {
   const router = useRouter()
   const pathname = usePathname()
 
-  const isLogin = pathname === '/admin/login'
+  // Pages that must open without an admin session (sign-in and the password recovery steps).
+  const isLogin = ['/admin/login', '/admin/forgot-password', '/admin/reset-password'].includes(pathname)
   // checking: asking the server. ok: signed in and on the admin list. denied: signed in but not an administrator.
   // error: the check itself failed (network or server), which is NOT treated as a refusal.
   const [access, setAccess] = useState<'checking' | 'ok' | 'denied' | 'error'>(isLogin ? 'ok' : 'checking')
@@ -72,6 +73,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
     { name: 'Manage Reviews', href: '/admin/reviews', icon: <CheckCircle size={18} /> },
     { name: 'Rate Catalog', href: '/admin/rates', icon: <Settings size={18} /> },
     { name: 'Partner Network', href: '/admin/partners', icon: <Handshake size={18} /> },
+    { name: 'Account & Security', href: '/admin/account', icon: <KeyRound size={18} /> },
   ]
 
   if (isLogin) return <>{children}</>
