@@ -23,6 +23,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: true, creditApplied: 0, unchanged: true })
     }
 
+    // Live Arrival: sharing ends with pickup, so the stored position is removed.
+    if (newStatus === 'Picked Up' || newStatus === 'Completed') {
+      await db.from('driver_locations').delete().eq('supplier_booking_id', job.id)
+    }
+
     if (newStatus === 'Picked Up') {
       const result = await completePickup(db, job.id)
       return NextResponse.json({ success: true, creditApplied: result.creditApplied })

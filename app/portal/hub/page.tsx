@@ -7,6 +7,7 @@ import { supabase } from '../../utils/supabase'
 import { FileText, Map, CheckCircle, Download, ArrowRight, ConciergeBell, X, Info, UserCheck, LogOut, Palette, UploadCloud } from 'lucide-react'
 import { adminFetch } from '../../../lib/admin-fetch'
 import VIPPass from '../../components/VIPPass'
+import LiveArrivalCard, { type LivePosition } from '../../components/LiveArrivalCard'
 
 function HubContent() {
   const searchParams = useSearchParams()
@@ -24,6 +25,9 @@ function HubContent() {
   const [requestType, setRequestType] = useState('Restaurant Reservation')
   const [requestDetails, setRequestDetails] = useState('')
   const [isSubmittingRequest, setIsSubmittingRequest] = useState(false)
+
+  // Live Arrival: the driver's position, only while they are sharing
+  const [live, setLive] = useState<LivePosition | null>(null)
 
   // Pre-Arrival Intake State
   const [showIntake, setShowIntake] = useState(false)
@@ -51,7 +55,7 @@ function HubContent() {
       // 2. One server call: it checks that this signed-in customer owns the quote before returning anything.
       const res = await adminFetch(`/api/portal/hub?ref=${encodeURIComponent(quoteRef)}`)
       if (res.ok) {
-        const { quote: quoteData, booking: bookingData, nextService: passService, requests: reqs } = await res.json()
+        const { quote: quoteData, booking: bookingData, nextService: passService, live: livePos, requests: reqs } = await res.json()
         setQuote(quoteData)
         
         if (bookingData) {
@@ -61,6 +65,7 @@ function HubContent() {
 
           // 3. The next service for the VIP Pass comes from the same server call (only the columns a guest may see).
           setNextService(passService ?? null)
+          setLive(livePos ?? null)
         }
         
         if (reqs) setConciergeRequests(reqs)
@@ -81,14 +86,15 @@ function HubContent() {
       try {
         const res = await adminFetch(`/api/portal/hub?ref=${encodeURIComponent(quoteRef)}&only=pass`)
         if (!res.ok || stopped) return
-        const { nextService: fresh } = await res.json()
-        if (!stopped) setNextService(fresh ?? null)
+        const { nextService: fresh, live: freshLive } = await res.json()
+        if (!stopped) { setNextService(fresh ?? null); setLive(freshLive ?? null) }
       } catch { /* offline or server busy: keep what is on screen */ }
     }
-    const timer = setInterval(refreshPass, 30_000)
+    // Faster while the driver is sharing, so the position stays current; relaxed otherwise.
+    const timer = setInterval(refreshPass, live ? 10_000 : 30_000)
     document.addEventListener('visibilitychange', refreshPass)
     return () => { stopped = true; clearInterval(timer); document.removeEventListener('visibilitychange', refreshPass) }
-  }, [quoteRef, booking])
+  }, [quoteRef, booking, !!live])
 
   async function handleLogout() {
     await supabase.auth.signOut()
@@ -237,6 +243,7 @@ function HubContent() {
               }} 
               nextService={nextService} 
             />
+            <LiveArrivalCard live={live} hasService={!!nextService} />
           </div>
         )}
 

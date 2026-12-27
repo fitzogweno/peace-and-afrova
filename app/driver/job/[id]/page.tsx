@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useParams } from 'next/navigation'
 import { CheckCircle, Clock, MapPin, User, Plane, AlertTriangle, Car } from 'lucide-react'
+import ShareLocation from './ShareLocation'
 
 function MagicLinkJobPageContent() {
   const params = useParams()
@@ -112,9 +113,12 @@ function MagicLinkJobPageContent() {
                 <CheckCircle size={18} /> Accept This Job
               </button>
             ) : job.job_status === 'Accepted' ? (
+              <>
+              <ShareLocation token={jobId} />
               <button onClick={() => updateStatus('Picked Up')} disabled={isUpdating} className="w-full bg-[#C9A961] text-[#1B4D3E] py-4 text-sm tracking-widest uppercase font-bold hover:bg-[#1B4D3E] hover:text-white transition disabled:opacity-50 flex justify-center items-center gap-2">
                 <User size={18} /> Mark as Picked Up
               </button>
+              </>
             ) : (
               <div className="text-center p-4 bg-green-50 border border-green-200 rounded text-green-800">
                 <CheckCircle className="mx-auto mb-2" size={24} />
