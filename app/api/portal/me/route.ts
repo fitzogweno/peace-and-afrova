@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
-import { getPortalUser } from '../../../../lib/portal-auth'
+import { getPortalUser, likeLiteral } from '../../../../lib/portal-auth'
 
 // Dashboard data for the signed-in customer. Also links the Supabase login to the customer record,
 // but only once the email address is VERIFIED (otherwise anyone could register someone else's email and claim their trips).
@@ -16,7 +16,7 @@ export async function GET(req: Request) {
 
   if (!customer) {
     const { data: existing } = await db
-      .from('customers').select('id, full_name, auth_id').ilike('email', user.email).is('auth_id', null).limit(1).maybeSingle()
+      .from('customers').select('id, full_name, auth_id').ilike('email', likeLiteral(user.email)).is('auth_id', null).limit(1).maybeSingle()
     if (existing) {
       await db.from('customers').update({ auth_id: user.id }).eq('id', existing.id)
       customer = { id: existing.id, full_name: existing.full_name }

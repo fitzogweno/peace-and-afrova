@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { Plane, Car, MapPin, Calendar, QrCode, ChevronRight, CheckCircle2 } from 'lucide-react'
 import QRCode from 'react-qr-code'
 
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://peaceandafrova.com').replace(/\/$/, '')
+
 export default function VIPPass({ booking, nextService }: { booking: any, nextService: any }) {
   const [isFlipped, setIsFlipped] = useState(false)
 
@@ -75,7 +77,12 @@ export default function VIPPass({ booking, nextService }: { booking: any, nextSe
                 <div className="font-mono text-sm">{vehiclePlate}</div>
               </div>
               <div className="bg-white p-1.5 rounded-sm">
-                <QRCode value={`https://peaceandafrova.com/driver/scan?ref=${booking.booking_ref}`} size={40} />
+                {nextService?.id ? (
+                  // The driver scans this at pickup. The scan page needs the job id (voucherId); the old link carried only the booking reference and showed "Invalid Voucher Link".
+                  <QRCode value={`${SITE}/driver/scan?voucherId=${encodeURIComponent(nextService.id)}&client=${encodeURIComponent(booking.customer_name || '')}`} size={40} />
+                ) : (
+                  <QrCode className="text-gray-300" size={40} />
+                )}
               </div>
             </div>
           </div>

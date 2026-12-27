@@ -30,3 +30,6 @@ export async function ownedQuotationId(db: SupabaseClient, userId: string, ref: 
 }
 
 export const one = <T,>(v: T | T[] | null | undefined): T | undefined => (Array.isArray(v) ? v[0] : v ?? undefined)
+
+/** Escapes % and _ so an email address is matched literally by ilike (otherwise "a_b@x.com" would also match "aXb@x.com"). */
+export const likeLiteral = (value: string) => value.replace(/[\\%_]/g, '\\$&')

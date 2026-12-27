@@ -3,40 +3,51 @@ import { esc } from '../../../lib/html'
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { sendWhatsAppMessage } from '../../../lib/whatsapp'
-import { rateLimit, clientIp } from '../../../lib/rate-limit'
+import { rateLimit } from '../../../lib/rate-limit'
 
+const REF = /^[A-Za-z0-9-]{6,40}$/
+
+// A guest sends a concierge request from the hub or the itinerary page (the itinerary is opened with the booking reference alone).
+// The reference must belong to a real booking, the client name comes from our records, and the alerts go out only after the request is saved.
 export async function POST(req: Request) {
   const limited = await rateLimit(req, 'concierge', 10, 3600)
   if (limited) return limited
+  const blocked = await rateLimit(req, 'concierge-miss', 8, 3600, { peek: true })
+  if (blocked) return blocked
   try {
-    const { bookingRef, customerName, requestType, requestDetails } = await req.json()
-    if (typeof bookingRef !== 'string' || !bookingRef || String(customerName || '').length > 120 ||
-        String(requestType || '').length > 80 || String(requestDetails || '').length > 2000) {
+    const { bookingRef: rawRef, requestType, requestDetails } = await req.json()
+    const bookingRef = typeof rawRef === 'string' ? rawRef.trim() : ''
+    if (!REF.test(bookingRef) || bookingRef.startsWith('DRAFT-') || String(requestType || '').length > 80 || String(requestDetails || '').length > 2000 ||
+        !String(requestDetails || '').trim()) {
       return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
     }
     const supabase = supabaseAdmin()
-    const resend = new Resend(process.env.RESEND_API_KEY)
 
-    // 1. Save to Database
+    const { data: booking } = await supabase.from('bookings').select('booking_ref, customer_name').eq('booking_ref', bookingRef).maybeSingle()
+    if (!booking) {
+      await rateLimit(req, 'concierge-miss', 8, 3600) // count wrong references per visitor
+      return NextResponse.json({ error: 'Booking not found' }, { status: 404 })
+    }
+    const customerName = String(booking.customer_name || 'Client').slice(0, 120)
+
     const { error } = await supabase.from('concierge_requests').insert({
-      booking_ref: bookingRef,
+      booking_ref: booking.booking_ref,
       customer_name: customerName,
       request_type: requestType,
-      request_details: requestDetails
+      request_details: requestDetails,
     })
-
     if (error) throw error
 
-    // 2. Alert Admin via Email
-    await resend.emails.send({
-      from: 'Peace and Afrova <bookings@peaceandafrova.com>',
-      to: ['hello@peaceandafrova.com'],
-      subject: `🌟 Concierge Request from ${customerName}`,
+    const resend = new Resend(process.env.RESEND_API_KEY)
+    const { error: mailError } = await resend.emails.send({
+      from: 'Peace and Afrova <concierge@peaceandafrova.com>',
+      to: [process.env.ADMIN_ALERT_EMAIL || 'hello@peaceandafrova.com'],
+      subject: `Concierge request from ${customerName.replace(/[\r\n]/g, ' ')}`,
       html: `
         <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 20px;">
           <h2 style="color: #1B4D3E;">New Concierge Request</h2>
           <p><strong>Client:</strong> ${esc(customerName)}</p>
-          <p><strong>Booking Ref:</strong> ${esc(bookingRef)}</p>
+          <p><strong>Booking Ref:</strong> ${esc(booking.booking_ref)}</p>
           <p><strong>Type:</strong> ${esc(requestType)}</p>
           <div style="background-color: #FAF7F0; padding: 20px; border-left: 4px solid #C9A961; margin: 20px 0;">
             <p style="margin: 0; font-style: italic;">"${esc(requestDetails)}"</p>
@@ -44,16 +55,16 @@ export async function POST(req: Request) {
         </div>
       `,
     })
+    // The request is already saved (and shows in the admin desk), so a mail problem is logged, not shown to the guest.
+    if (mailError) console.error('CONCIERGE EMAIL NOT SENT:', mailError)
 
-    // 3. Alert Admin via WhatsApp
-    const adminWhatsApp = process.env.ADMIN_WHATSAPP_NUMBER || ""
-    const waMessage = `🌟 *New Concierge Request*\n\nClient: ${customerName}\nRef: ${bookingRef}\nType: ${requestType}\n\nMessage: "${requestDetails}"`
-    
+    const adminWhatsApp = process.env.ADMIN_WHATSAPP_NUMBER || ''
+    const waMessage = `*New Concierge Request*\n\nClient: ${customerName}\nRef: ${booking.booking_ref}\nType: ${requestType}\n\nMessage: "${requestDetails}"`
     if (adminWhatsApp) await sendWhatsAppMessage(adminWhatsApp, waMessage)
 
     return NextResponse.json({ success: true })
-  } catch (error: any) {
-    console.error("CONCIERGE REQUEST ERROR:", error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  } catch (error) {
+    console.error('CONCIERGE REQUEST ERROR:', error)
+    return NextResponse.json({ error: 'Could not send your request. Please try again.' }, { status: 500 })
   }
 }

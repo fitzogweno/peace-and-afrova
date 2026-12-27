@@ -1,6 +1,6 @@
 import { NextResponse, after } from 'next/server'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
-import { getPortalUser } from '../../../../lib/portal-auth'
+import { getPortalUser, likeLiteral } from '../../../../lib/portal-auth'
 import { rateLimit } from '../../../../lib/rate-limit'
 import { notifyAdmin } from '../../../../lib/notify'
 
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     }
 
     const db = supabaseAdmin()
-    const { data: partner } = await db.from('partners').select('id, company_name').ilike('email', user.email).eq('status', 'active').maybeSingle()
+    const { data: partner } = await db.from('partners').select('id, company_name').ilike('email', likeLiteral(user.email)).eq('status', 'active').maybeSingle()
     if (!partner) return NextResponse.json({ error: 'Partner account not found' }, { status: 403 })
 
     // The request must have been sent to THIS partner.
