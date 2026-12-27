@@ -117,6 +117,10 @@ export default function PrivacyPage() {
                     <span className="text-[#C9A961] font-bold flex items-center gap-2 mb-1"><Database size={14}/> Financial Data</span>
                     Payment records and transaction history. (Note: We do not store full credit card numbers; these are processed by our secure PCI-DSS compliant payment partners).
                   </div>
+                  <div>
+                    <span className="text-[#C9A961] font-bold flex items-center gap-2 mb-1"><Database size={14}/> Driver Location Data</span>
+                    When a driver chooses to start sharing, the live position of the vehicle collecting you. It is shown only to you, only while the driver is on the way to you. We keep only the latest position, and delete it when the driver stops sharing or confirms your pickup. We do not collect the location of your own device.
+                  </div>
                 </div>
               </div>
 
@@ -129,6 +133,7 @@ export default function PrivacyPage() {
                   <li><strong>Fulfilling Bookings:</strong> To confirm hotels, transfers, excursions, and secure your travel arrangements.</li>
                   <li><strong>Guest Portal Operations:</strong> To manage your itinerary, process upsell requests, and display your vouchers.</li>
                   <li><strong>Communication:</strong> To send booking confirmations, pre-arrival forms, and respond to concierge requests.</li>
+                  <li><strong>Live Arrival:</strong> To let you see your driver approaching on the day of your transfer.</li>
                   <li><strong>Legal Compliance:</strong> To share passenger data with immigration authorities when required.</li>
                   <li><strong>Marketing (Optional):</strong> To send you luxury travel inspiration (you can opt out at any time).</li>
                 </ul>
