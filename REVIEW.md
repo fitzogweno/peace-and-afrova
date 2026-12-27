@@ -202,3 +202,31 @@ email is the reliable channel until templates exist. Departure transfers are dis
 This is tour operator activity, so it follows the tour switch: it stays off (404 and 403) until the licence is issued.
 
 Also changed: the marketing banner, footer and floating chat button no longer appear on admin, driver, supplier-offer and partner-dashboard screens.
+
+## Full review and fix round (27 Dec 2026)
+Verified: `tsc` clean, `next build` generates 109 pages in retail mode and with the tour switch on, and the same build passes with `SUPABASE_SERVICE_ROLE_KEY` missing.
+Live: production deploys READY on `peaceandafrova.com` (Cloudflare DNS only, Vercel certificate).
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | `next build` failed: `<TurnstileGate />` had no `children` prop (`next dev` hid it). | `children` made optional in `TurnstileGate.tsx`. |
+| 2 | Next 16.4.2 carried 7 advisories, including cross-user cache leaks relevant to Cache Components. | `next` and `eslint-config-next` pinned to 16.4.5. Remaining `npm audit` items are dev tooling only. |
+| 3 | Guest VIP pass read `supplier_bookings` straight from the browser with the public key; driver details re-locked after the trip started. | Server route `/api/portal/hub` checks the owner, hides driver name and plate until 10 days before travel (`lib/driver-unlock.ts`, no lower bound), no-store. The page polls every 30 s. |
+| 4 | Two admin lists (`ADMIN_EMAILS` for APIs, `admin_emails` table for RLS) could disagree and produce 403 on admin screens. | `/api/admin/session` is the single gate, reports a mismatch banner, login and layout use it. Both lists must contain the admin email. |
+| 5 | LIKE wildcards in the portal and partner email lookups (`%`, `_`). | `likeLiteral()` in `lib/portal-auth.ts`. |
+| 6 | `/api/send-amendment` and `/api/concierge-request` accepted any ref and any client name. | Ref format check, miss rate limit, booking must exist, name read from the database, quote must not be Accepted, errors logged and generic. |
+| 7 | VIP pass QR pointed at `?ref=` and the scan page showed "Invalid Voucher Link". | QR encodes `/driver/scan?voucherId=...&client=...`. |
+| 8 | Live Supabase (read-only audit): the public key could read supplier job links, bookings, customers, enquiries, quotations, payments and partners; 29 legacy permissive policies. `service_requests`, `partner_quotations`, `dispatch_offers` had no privilege for signed-in users. | `supabase/section-8-close-open-policies.sql` applied (rollback in `section-8-rollback.sql`). Anonymous now reads only public content; admin reads through `is_admin()`. |
+| 9 | Vercel: `SUPABASE_SERVICE_ROLE_KEY` missing; `NEXT_PUBLIC_SUPABASE_URL` held a dashboard page address. Every deploy of this round failed or could not sign in. | Both corrected; `ADMIN_EMAILS` and `ADMIN_ALERT_EMAIL` added. `NEXT_PUBLIC_TOUR_OPERATOR_ENABLED` is not set, so the tour side stays off. |
+| 10 | No password recovery. Recovery emails pointed at localhost. | `/admin/forgot-password`, `/admin/reset-password`, `/admin/account` (current password required, other sessions signed out), one rule in `lib/password-policy.ts`. Supabase Site URL and Redirect URLs set to the live domain. |
+| 11 | No security headers. | `X-Frame-Options`, `frame-ancestors 'self'`, `nosniff`, referrer and permissions policies; `X-Powered-By` removed. No full CSP yet. |
+| 12 | `/api/apply` created its service-role client at import time, so a missing key failed the whole build. | Client created per request through `lib/supabase-admin.ts`. |
+
+## Open items
+1. Create the `cvs` storage bucket as **private** before the tour side is switched on (it does not exist; careers is blocked while the switch is off).
+2. Leaked-password protection in Supabase (plan dependent).
+3. Content-Security-Policy, tested against Turnstile, Supabase and fonts.
+4. Confirm the Resend domain `peaceandafrova.com` is Verified.
+5. `npm audit fix` for dev-tooling advisories; about 289 ESLint errors (mostly `any`) do not block the build.
+6. Not built: Trip Companion (PWA, push, offline itinerary; needs `section-7-push-notifications.sql`) and Live Arrival tracking.
+7. Not tested against real Resend, WhatsApp or push services, or on real devices.
