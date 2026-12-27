@@ -1,17 +1,13 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
+import { supabaseAdmin } from '../../../lib/supabase-admin'
 import { rateLimit, clientIp } from '../../../lib/rate-limit'
-
-// Use the service role key for server-side actions
-const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
 
 export async function POST(req: Request) {
   const limited = await rateLimit(req, 'careers', 3, 3600)
   if (limited) return limited
   try {
+    // Created per request (service role, server only), so a missing key fails this request instead of the whole build.
+    const db = supabaseAdmin()
     // 1. Parse multipart/form-data (to handle the file)
     const formData = await req.formData()
     
@@ -34,7 +30,7 @@ export async function POST(req: Request) {
     }
 
     // Prevent spam/duplicate applications for the same job
-    const { data: existing } = await supabaseAdmin
+    const { data: existing } = await db
       .from('applications')
       .select('id')
       .eq('email', email)
@@ -66,7 +62,7 @@ export async function POST(req: Request) {
       const arrayBuffer = await cvFile.arrayBuffer()
       const buffer = Buffer.from(arrayBuffer)
 
-      const { error: uploadError } = await supabaseAdmin.storage
+      const { error: uploadError } = await db.storage
         .from('cvs')
         .upload(fileName, buffer, {
           contentType: allowed[fileExt],
@@ -76,7 +72,7 @@ export async function POST(req: Request) {
       if (uploadError) throw uploadError
 
       // Get the public URL to save in the database
-      const { data: publicUrlData } = supabaseAdmin.storage
+      const { data: publicUrlData } = db.storage
         .from('cvs')
         .getPublicUrl(fileName)
 
@@ -84,7 +80,7 @@ export async function POST(req: Request) {
     }
 
     // 4. Insert into Database
-    const { error: dbError } = await supabaseAdmin
+    const { error: dbError } = await db
       .from('applications')
       .insert({
         job_id,
