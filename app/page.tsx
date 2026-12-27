@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { ArrowRight, ShieldCheck, Clock, HeartHandshake, UserCheck, MapPin, Star, Accessibility } from 'lucide-react'
 import { useApp } from './context/AppContext'
 import GlobalPreferences from './components/GlobalPreferences'
+import NavLinks from './components/NavLinks'
+import MobileMenu from './components/MobileMenu'
 
 const JOURNEYS = [
   {
@@ -115,17 +117,8 @@ export default function Home() {
             />
           </Link>
 
-          <div className="hidden md:flex items-center gap-8 text-white text-xs tracking-[0.2em] uppercase font-light">
-            <Link href="/destinations" className="hover:text-[#C9A961] transition">Destinations</Link>
-            <Link href="/experiences" className="hover:text-[#C9A961] transition">{t('nav.experiences') || 'Experiences'}</Link>
-            <Link href="/bespoke" className="hover:text-[#C9A961] transition">{t('nav.bespoke') || 'Bespoke'}</Link>
-            <Link href="/about" className="hover:text-[#C9A961] transition">{t('nav.about') || 'About'}</Link>
-            <Link href="/partners" className="hover:text-[#C9A961] transition">Travel Trade</Link>
-
-            <div className="border-l border-white/30 pl-8">
-              <GlobalPreferences />
-            </div>
-          </div>
+          <NavLinks withPreferences />
+          <MobileMenu />
         </div>
       </nav>
 
@@ -215,25 +208,26 @@ export default function Home() {
           <div className="text-center mb-16">
             <div className="text-[10px] tracking-[0.3em] uppercase text-[#C9A961] mb-4 font-bold">Across the Indian Ocean</div>
             <h2 className="font-serif text-4xl text-[#1B4D3E] mb-4">Iconic Experiences</h2>
-            <p className="text-[#777777] font-light max-w-2xl mx-auto">One unforgettable highlight from each of our four destinations. Hover to explore.</p>
+            <p className="text-[#777777] font-light max-w-2xl mx-auto">One unforgettable highlight from each of our four destinations. Hover or tap to explore.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {EXPERIENCES.map((exp, index) => (
               <div 
                 key={index} 
-                className="relative aspect-[3/4] overflow-hidden rounded-lg group cursor-pointer shadow-lg hover:shadow-[0_0_40px_rgba(201,169,97,0.4)] transition-all duration-500 border border-transparent hover:border-[#C9A961]/50"
+                tabIndex={0}
+                className="relative aspect-[3/4] outline-none focus-visible:ring-2 focus-visible:ring-[#C9A961] overflow-hidden rounded-lg group cursor-pointer shadow-lg hover:shadow-[0_0_40px_rgba(201,169,97,0.4)] transition-all duration-500 border border-transparent hover:border-[#C9A961]/50"
               >
                 <Image 
                   src={exp.image} 
                   alt={exp.title} 
                   fill
                   sizes="(max-width: 768px) 100vw, 25vw"
-                  className="object-cover group-hover:scale-110 transition-transform duration-[1.5s] ease-out" 
+                  className="object-cover group-hover:scale-110 group-focus-within:scale-110 transition-transform duration-[1.5s] ease-out" 
                 />
 
                 {/* Default State: Title & Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex items-end p-6 transition-opacity duration-500 group-hover:opacity-0">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex items-end p-6 transition-opacity duration-500 group-hover:opacity-0 group-focus-within:opacity-0">
                   <div className="w-full text-center">
                     <h3 className="font-serif text-2xl text-white drop-shadow-md">{exp.title}</h3>
                     <p className="text-[10px] uppercase tracking-widest text-[#C9A961] mt-1">{exp.subtitle}</p>
@@ -241,22 +235,22 @@ export default function Home() {
                 </div>
 
                 {/* Hover State: Glassmorphism Overlay */}
-                <div className="absolute inset-0 bg-[#1B4D3E]/90 backdrop-blur-[8px] opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col items-center justify-center p-6 text-center">
+                <div className="absolute inset-0 bg-[#1B4D3E]/90 backdrop-blur-[8px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-500 flex flex-col items-center justify-center p-6 text-center">
                   
-                  <h3 className="font-serif text-2xl text-[#C9A961] mb-1 transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 delay-100">
+                  <h3 className="font-serif text-2xl text-[#C9A961] mb-1 transform translate-y-8 group-hover:translate-y-0 group-focus-within:translate-y-0 transition-all duration-500 delay-100">
                     {exp.title}
                   </h3>
-                  <p className="text-[10px] uppercase tracking-widest text-white/70 mb-4 transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 delay-100">
+                  <p className="text-[10px] uppercase tracking-widest text-white/70 mb-4 transform translate-y-8 group-hover:translate-y-0 group-focus-within:translate-y-0 transition-all duration-500 delay-100">
                     {exp.subtitle}
                   </p>
                   
-                  <div className="w-12 h-px bg-[#C9A961] mb-4 transform translate-y-8 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500 delay-200"></div>
+                  <div className="w-12 h-px bg-[#C9A961] mb-4 transform translate-y-8 group-hover:translate-y-0 group-focus-within:translate-y-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-500 delay-200"></div>
                   
-                  <p className="text-sm text-white/90 font-light leading-relaxed transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 delay-200 mb-6">
+                  <p className="text-sm text-white/90 font-light leading-relaxed transform translate-y-8 group-hover:translate-y-0 group-focus-within:translate-y-0 transition-all duration-500 delay-200 mb-6">
                     {exp.desc}
                   </p>
 
-                  <div className="transform translate-y-8 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500 delay-300">
+                  <div className="transform translate-y-8 group-hover:translate-y-0 group-focus-within:translate-y-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-500 delay-300">
                     <Link href="/experiences" className="text-[10px] uppercase tracking-widest text-[#C9A961] border border-[#C9A961] px-6 py-2 hover:bg-[#C9A961] hover:text-[#1B4D3E] transition-colors flex items-center gap-2">
                       Discover <ArrowRight size={12} />
                     </Link>

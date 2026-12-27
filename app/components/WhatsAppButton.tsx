@@ -1,11 +1,19 @@
 "use client"
 
 import { MessageCircle } from 'lucide-react'
+import { TOUR_OPERATOR_ENABLED } from '../../lib/features'
+import { usePathname } from 'next/navigation'
+import { isUtilityPath } from './nav-items'
 
 export default function WhatsAppButton() {
+  const pathname = usePathname()
   const phoneNumber = "23057400125" // Your WhatsApp number without the +
-  const message = encodeURIComponent("Hello Peace and Afrova, I am interested in a bespoke trip to Mauritius.")
+  const message = encodeURIComponent(TOUR_OPERATOR_ENABLED
+    ? "Hello Peace and Afrova, I am interested in a bespoke trip to Mauritius."
+    : "Hello Peace and Afrova, I would like help choosing hair or beauty products.")
   const whatsappLink = `https://wa.me/${phoneNumber}?text=${message}`
+
+  if (isUtilityPath(pathname)) return null
 
   return (
     <a

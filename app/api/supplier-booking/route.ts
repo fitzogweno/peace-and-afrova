@@ -39,6 +39,11 @@ export async function POST(req: Request) {
       .single()
     if (error) throw error
 
+    // A hand-booked supplier ends any automatic dispatch for this job. Best effort: ignored if Section 6 has not been run yet.
+    const dbx = supabaseAdmin()
+    await dbx.from('dispatch_offers').update({ status: 'cancelled' }).eq('job_id', String(job.id)).eq('status', 'sent')
+    await dbx.from('supplier_bookings').update({ dispatch_status: 'assigned' }).eq('id', job.id)
+
     const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin
     const jobLink = `${origin}/driver/job/${job.access_token}`
     const authHeader = req.headers.get('authorization') || ''

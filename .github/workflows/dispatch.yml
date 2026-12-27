@@ -1,0 +1,17 @@
+# Free scheduler for automatic dispatch: expires unanswered supplier offers and offers the job to the next supplier.
+# Accepting and declining already move jobs on instantly, so this only matters when a supplier stays silent.
+# Repository secrets needed: SITE_URL and CRON_SECRET (same as the flight-watch workflow).
+name: dispatch
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch: {}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run dispatch
+        run: |
+          curl --fail --silent --show-error --max-time 60 \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.SITE_URL }}/api/cron/dispatch"

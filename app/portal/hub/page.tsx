@@ -51,7 +51,7 @@ function HubContent() {
       // 2. One server call: it checks that this signed-in customer owns the quote before returning anything.
       const res = await adminFetch(`/api/portal/hub?ref=${encodeURIComponent(quoteRef)}`)
       if (res.ok) {
-        const { quote: quoteData, booking: bookingData, requests: reqs } = await res.json()
+        const { quote: quoteData, booking: bookingData, nextService: passService, requests: reqs } = await res.json()
         setQuote(quoteData)
         
         if (bookingData) {
@@ -59,16 +59,8 @@ function HubContent() {
           setBrandName(bookingData.client_brand_name || '')
           setWelcomeMsg(bookingData.client_welcome_message || '')
 
-          // 3. Fetch the NEXT upcoming service for the VIP Pass
-          const { data: sData } = await supabase
-            .from('supplier_bookings')
-            .select('*')
-            .eq('quotation_id', quoteData.id)
-            .order('pickup_time', { ascending: true })
-            .limit(1)
-            .maybeSingle()
-          
-          if (sData) setNextService(sData)
+          // 3. The next service for the VIP Pass comes from the same server call (only the columns a guest may see).
+          setNextService(passService ?? null)
         }
         
         if (reqs) setConciergeRequests(reqs)
@@ -78,37 +70,25 @@ function HubContent() {
     fetchData()
   }, [quoteRef, router])
 
-  // ✨ PHASE 2: SUPABASE REALTIME LISTENER ✨
+  // Keeps the VIP pass current. This used to be a browser-side realtime subscription to supplier_bookings, which would
+  // have exposed that table to every visitor (or shown nothing once the database lockdown is applied). It now asks the
+  // server every 30 seconds, only while the page is visible and a booking exists.
   useEffect(() => {
-    if (!quote?.id) return
-
-    const channel = supabase
-      .channel(`live-dispatch-${quote.id}`)
-      .on(
-        'postgres_changes',
-        {
-          event: 'UPDATE',
-          schema: 'public',
-          table: 'supplier_bookings',
-          filter: `quotation_id=eq.${quote.id}`
-        },
-        (payload) => {
-          // When an update hits the database, check if it's the service currently on the pass
-          setNextService((prev: any) => {
-            if (prev && prev.id === payload.new.id) {
-              return payload.new
-            }
-            return prev
-          })
-        }
-      )
-      .subscribe()
-
-    // Cleanup listener when they leave the page
-    return () => {
-      supabase.removeChannel(channel)
+    if (!quoteRef || !booking) return
+    let stopped = false
+    async function refreshPass() {
+      if (document.visibilityState !== 'visible') return
+      try {
+        const res = await adminFetch(`/api/portal/hub?ref=${encodeURIComponent(quoteRef)}&only=pass`)
+        if (!res.ok || stopped) return
+        const { nextService: fresh } = await res.json()
+        if (!stopped) setNextService(fresh ?? null)
+      } catch { /* offline or server busy: keep what is on screen */ }
     }
-  }, [quote?.id])
+    const timer = setInterval(refreshPass, 30_000)
+    document.addEventListener('visibilitychange', refreshPass)
+    return () => { stopped = true; clearInterval(timer); document.removeEventListener('visibilitychange', refreshPass) }
+  }, [quoteRef, booking])
 
   async function handleLogout() {
     await supabase.auth.signOut()

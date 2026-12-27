@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { ArrowLeft, Compass, ShieldCheck, Heart, PlaneTakeoff, Key, Sparkles, MapPin } from 'lucide-react'
+import NavLinks from '../components/NavLinks'
+import MobileMenu from '../components/MobileMenu'
 
 export default function AboutPage() {
   const destinations = [
@@ -41,13 +43,8 @@ export default function AboutPage() {
             <div className="text-xs tracking-[0.3em] uppercase opacity-90 font-light">Peace and Afrova</div>
             <div className="text-xl font-serif tracking-wide">Group Company Ltd</div>
           </Link>
-          <div className="hidden md:flex items-center gap-12 text-white text-xs tracking-[0.2em] uppercase font-light">
-            <Link href="/destinations" className="hover:text-[#C9A961] transition-colors">Destinations</Link>
-            <Link href="/experiences" className="hover:text-[#C9A961] transition-colors">Experiences</Link>
-            <Link href="/bespoke" className="hover:text-[#C9A961] transition-colors">Bespoke Travel</Link>
-            <Link href="/about" className="text-[#C9A961]">About</Link>
-            <Link href="/contact" className="hover:text-[#C9A961] transition-colors">Contact</Link>
-          </div>
+          <NavLinks />
+          <MobileMenu />
         </div>
       </nav>
 

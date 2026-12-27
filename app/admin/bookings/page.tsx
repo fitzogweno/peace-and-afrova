@@ -69,6 +69,33 @@ export default function BookingsOperations() {
     return Array.isArray(enquiries) ? enquiries[0] : enquiries;
   }
 
+  const handleAutoDispatch = async (booking: any, item: any, opts: { pickupTime?: string; force?: boolean } = {}) => {
+    setProcessingItemId(item.id)
+    try {
+      const res = await adminFetch('/api/dispatch/start', {
+        method: 'POST',
+        body: JSON.stringify({ quotationId: booking.quotation_id, itemId: item.id, pickupTime: opts.pickupTime, force: opts.force }),
+      })
+      const out = await res.json().catch(() => ({} as any))
+      if (res.status === 409 && out.needsPickupTime) {
+        const t = prompt('Pickup time (24h, HH:MM). It could not be worked out from the flight:')
+        if (t) return await handleAutoDispatch(booking, item, { ...opts, pickupTime: t.trim() })
+      } else if (res.status === 409 && out.depositRequired) {
+        if (confirm(out.error + '\n\nStart dispatch anyway?')) return await handleAutoDispatch(booking, item, { ...opts, force: true })
+      } else if (!res.ok) {
+        alert(out.error || 'Could not start dispatch')
+      } else if (out.state === 'escalated') {
+        alert('Dispatch started, but no transport supplier is eligible. Turn on auto-dispatch for a supplier in Admin > Auto-Dispatch.')
+        window.location.reload()
+      } else {
+        alert(`Dispatch started for ${out.pickupTime}. The best-ranked supplier has been offered the job at MUR ${Number(out.price).toLocaleString()}.`)
+        window.location.reload()
+      }
+    } finally {
+      setProcessingItemId(null)
+    }
+  }
+
   const handleBookSupplier = async (booking: any, item: any) => {
     setProcessingItemId(item.id)
     const confNumber = prompt(`Enter the ATS Confirmation Number for:\n${item.description}`)
@@ -322,7 +349,8 @@ export default function BookingsOperations() {
                               ) : (
                                 <div className="flex items-center gap-3">
                                   <span className="flex items-center gap-1 text-xs font-medium text-orange-600 bg-orange-100 px-3 py-1 rounded-full"><Clock size={14} /> Pending</span>
-                                  <button onClick={() => handleBookSupplier(booking, item)} disabled={isProcessing} className={`text-sm font-medium underline underline-offset-4 transition ${isProcessing ? 'text-gray-400 cursor-not-allowed' : 'text-[#3D8B8B] hover:text-[#1B4D3E]'}`}>{isProcessing ? 'Processing...' : 'Mark as Booked'}</button>
+                                  <button onClick={() => handleAutoDispatch(booking, item)} disabled={processingItemId === item.id} className="text-sm font-medium bg-[#1B4D3E] text-white px-3 py-1 rounded-sm hover:bg-[#C9A961] hover:text-[#1B4D3E] transition disabled:opacity-50">Auto-dispatch</button>
+                            <button onClick={() => handleBookSupplier(booking, item)} disabled={isProcessing} className={`text-sm font-medium underline underline-offset-4 transition ${isProcessing ? 'text-gray-400 cursor-not-allowed' : 'text-[#3D8B8B] hover:text-[#1B4D3E]'}`}>{isProcessing ? 'Processing...' : 'Mark as Booked'}</button>
                                 </div>
                               )}
                             </div>

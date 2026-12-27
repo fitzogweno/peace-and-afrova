@@ -114,7 +114,7 @@ export default function PartnerRequests() {
                     <button onClick={() => {
                       const q = req.partner_quotations?.[0]
                       setQuotingId(quotingId === req.id ? null : req.id)
-                      setAmount(q ? String(q.net_amount) : ''); setCurrency(q?.currency || 'MUR'); setInclusions(q?.inclusions || ''); setValidUntil(q?.valid_until || '')
+                      setAmount(q ? String(q.net_amount) : ''); setCurrency(q?.currency || 'MUR'); setInclusions(q?.inclusions || ''); setValidUntil(q?.validity_date || '')
                     }} className="bg-[#1B4D3E] text-white px-6 py-2 text-xs uppercase tracking-widest font-bold hover:bg-[#C9A961] transition">
                       {req.partner_quotations?.length ? 'Revise Quotation' : 'Submit Quotation'}
                     </button>

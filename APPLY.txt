@@ -1,0 +1,2 @@
+Apply on top of peace-and-afrova-polished: copy these folders into your project root, replacing files with the same name.
+Then: 1) run supabase/section-6-auto-dispatch.sql in Supabase, 2) npm run build, 3) see REVIEW.md (Phase 7).

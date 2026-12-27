@@ -23,10 +23,7 @@ export default function PartnerInvoices() {
           // In the future, this will join a dedicated 'partner_invoices' table.
           const { data, error } = await supabase
             .from('supplier_bookings')
-            .select(`
-              *,
-              partner_quotations ( net_amount, currency )
-            `)
+            .select('*')
             .eq('partner_id', partner.id)
             .in('job_status', ['Completed', 'Picked Up'])
             .order('created_at', { ascending: false })
@@ -70,7 +67,7 @@ export default function PartnerInvoices() {
             </thead>
             <tbody className="text-sm text-[#4A4A4A] font-light">
               {invoices.map((invoice) => {
-                const quote = Array.isArray(invoice.partner_quotations) ? invoice.partner_quotations[0] : invoice.partner_quotations;
+                const quote = invoice.cost_amount != null ? { net_amount: Number(invoice.cost_amount), currency: invoice.cost_currency } : null;
                 
                 return (
                   <tr key={invoice.id} className="border-b border-[#E5DFD3] hover:bg-[#FAF7F0] transition">
@@ -83,7 +80,7 @@ export default function PartnerInvoices() {
                       </span>
                     </td>
                     <td className="p-4 text-right font-serif text-lg text-[#1B4D3E]">
-                      {quote ? `${quote.currency === 'MUR' ? 'Rs ' : '€'}${quote.net_amount.toLocaleString()}` : 'TBC'}
+                      {quote ? `${quote.currency} ${quote.net_amount.toLocaleString()}` : 'TBC'}
                     </td>
                     <td className="p-4 text-center">
                       <button 

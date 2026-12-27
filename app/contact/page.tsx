@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Mail, MapPin, MessageCircle, ChevronDown, Star } from 'lucide-react'
 import { supabase } from '../utils/supabase'
+import NavLinks from '../components/NavLinks'
+import MobileMenu from '../components/MobileMenu'
 
 export default function ContactPage() {
   const [faqs, setFaqs] = useState<any[]>([])
@@ -28,11 +30,8 @@ export default function ContactPage() {
           <Link href="/" className="flex items-center">
             <img src="/logo-light.png" alt="Peace and Afrova" className="h-12 w-auto" />
           </Link>
-          <div className="hidden md:flex items-center gap-12 text-white text-xs tracking-[0.2em] uppercase font-light">
-            <Link href="/experiences" className="hover:text-[#C9A961] transition-colors">Experiences</Link>
-            <Link href="/bespoke" className="hover:text-[#C9A961] transition-colors">Bespoke Travel</Link>
-            <Link href="/contact" className="text-[#C9A961]">Contact</Link>
-          </div>
+          <NavLinks />
+          <MobileMenu />
         </div>
       </nav>
 

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../utils/supabase'
+import { adminFetch } from '../../../lib/admin-fetch'
 
 export default function AdminLogin() {
   const router = useRouter()
@@ -36,16 +37,15 @@ export default function AdminLogin() {
         return
       }
 
-      // 2. Check the database function
+      // 2. Ask the server whether this account is an administrator (the same ADMIN_EMAILS rule every admin action uses).
       if (authData?.user) {
-        const { data: isAdmin, error: rpcError } = await supabase.rpc('is_admin')
-        
-        // 🚨 DEBUG LOG: Look at your browser console (F12) when you click Sign In
-        console.log("Admin Check Result:", { isAdmin, rpcError })
+        const res = await adminFetch('/api/admin/session')
 
-        if (rpcError || !isAdmin) {
+        if (!res.ok) {
           await supabase.auth.signOut()
-          setError(rpcError ? `Database Error: ${rpcError.message}` : 'This account does not have admin access.')
+          setError(res.status === 403 || res.status === 401
+            ? 'This account does not have admin access.'
+            : 'Could not check admin access. Please try again.')
           setLoading(false)
           return
         }

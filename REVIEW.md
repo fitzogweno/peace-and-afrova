@@ -116,3 +116,89 @@ Open points for you:
   partner price should replace the line cost for linked trips.
 - The partner has no screen yet to enter the driver and vehicle for an accepted job; for now assign it from the Dispatch Board.
 - Competing quotes in different currencies are not compared (no price conversion), by design.
+
+## Phase 5 (done): the website now matches what the bank was told
+The business plan sent to the bank says there is no tour operator activity and that tour, transfer, booking and deposit features stay off
+until the Tourism Authority issues a Tourism Enterprise Licence. The live site sold helicopter tours and took deposits, which contradicts that.
+Verified with `tsc`, a full `next build` (97 pages) and real requests against both modes. Not tested on Vercel.
+
+One switch controls it: `NEXT_PUBLIC_TOUR_OPERATOR_ENABLED` (see `lib/features.ts` and `proxy.ts`). **It is OFF unless set to `true`.**
+
+While OFF:
+- `/` is a retail home page (hair, perfumery and cosmetics, WhatsApp ordering). `/about`, `/contact`, `/policies/terms` and `/policies/privacy`
+  show retail content (terms of sale, returns, privacy, company details with the BRN).
+- `/destinations`, `/experiences`, `/bespoke`, `/journeys`, `/portal`, `/partners`, `/reviews`, `/driver` and `/careers` return 404.
+- Every tour-related API route (enquiries, quotes, accept, payments, partner requests, driver, portal, flight tools) returns 403.
+- The scheduled jobs answer "skipped" instead of failing. The announcement marquee, tour footer links and WhatsApp tour message are gone.
+- The admin area still works (login, finance, dispatch pages). Its sidebar shows "Tour operator mode: OFF (licence pending)".
+
+To switch the DMC side on after the licence is issued: set `NEXT_PUBLIC_TOUR_OPERATOR_ENABLED=true` in Vercel and redeploy. The value is baked in at build
+time, so a redeploy is required. The retail pages stay available at `/shop`.
+
+To test the tour features yourself in the meantime (partner requests, quotes, portal), put `NEXT_PUBLIC_TOUR_OPERATOR_ENABLED=true` in `.env.local`
+and restart `npm run dev`. Do not set it on Vercel before the licence.
+
+Review before publishing: the retail Terms of Sale and Privacy Policy are sensible defaults (7-day returns on unused sealed items, no returns on worn or opened
+hygiene items, faulty items replaced or refunded). Check them against your intentions and, ideally, have a lawyer read them.
+Not built yet: a product catalogue, cart and card checkout. Orders currently go through WhatsApp.
+
+## Phase 6 (done): polish, without removing any feature
+Built on your uploaded project (your newer home page and journeys designs are untouched). Verified with `tsc`, full production builds in both
+modes (tour switch ON and OFF, 99 pages each) and a real headless browser at phone, tablet and desktop widths.
+
+- **Navigation.** Phones had no menu at all: the links were hidden below 768px and nothing replaced them. There is now a full-screen mobile menu
+  (opens from a hamburger, closes with Escape, the close button or a link tap, locks background scrolling, includes language and currency and a
+  WhatsApp button). Every page now shows the same seven links with the current page highlighted (before, each page showed a different subset).
+  Tablets use the menu below 1024px. The retail shop header has its own menu.
+- **Announcement bar.** The fallback messages mentioned an offer that expired on October 31 and a route that is no longer news. They are now
+  evergreen. Your live marquee from the database is unchanged.
+- **Home page.** The Iconic Experiences cards work with keyboard and touch as well as hover, and the label says "Hover or tap to explore".
+- **Search and sharing.** Each page has its own title and description (previously every page had the same title), the root has social-sharing tags,
+  a theme colour for phone browsers and structured data, plus `sitemap.xml` and `robots.txt`. Both follow the tour switch: while it is OFF only the
+  retail pages are listed, and admin, portal, driver and API paths are never indexed.
+- **Branded 404, error and loading screens** replace the plain defaults.
+- **Accessibility.** Visible gold keyboard focus on every control, and animation (the marquees) pauses for visitors whose device asks for reduced motion.
+- **Merged the pending fixes** that your upload was missing: the partner quotation fix, the tour operator switch (`proxy.ts`, `lib/features.ts`), the SQL files and the flight-watch workflow.
+
+Optional clean-up: these files in `public/` are not used anywhere in the code and can be deleted (about 0.9 MB):
+`logo.png.png`, `logo-light.png.png`, `logo-light2.png`, `logo.png.jpg`, `file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`.
+
+Not changed on purpose: gold text on light backgrounds is below recommended contrast in places. Your theme already has a darker gold
+(`gold-dark`) for this; use it on light sections when you next edit those pages.
+
+## Phase 7 (done): the transport Auto-Dispatch engine
+The first piece of the "airport to departure" engine: a transfer is offered to your best licensed supplier automatically, and if they decline
+or stay silent it moves to the next one, with no phone calls from you. It builds on the quote lines, the flight watcher and the driver job cards you already have.
+
+**How it works**
+1. In Operations & Bookings, press **Auto-dispatch** on a transfer line. The price offered to suppliers is that line's own net cost (cost x passengers), the
+   pickup time comes from the client's flight (or you type it once), and it only starts once the client's deposit is in (you can override).
+2. The engine ranks eligible suppliers: 55% on-time record, 30% acceptance record, 15% fairness (who has waited longest for work). New suppliers start neutral.
+   A supplier is eligible only if they are active, of type transport, switched on for auto-dispatch, their vehicle class fits, and the earliest expiry of their
+   licence, insurance and vehicle papers is after the pickup date. Expired papers remove them from the list automatically.
+3. The best supplier gets a WhatsApp or email with a private link. The reply window shrinks as pickup approaches: 3 hours (more than 3 days out), 60 minutes
+   (1 to 3 days), 20 minutes (6 to 24 hours), 10 minutes (under 6 hours).
+4. On the offer page the supplier sees route, time, passengers, flight, child seat and price, enters the driver name, phone and plate, and accepts or declines.
+   Accepting assigns the job in one step, records the price and the supplier, and sends the driver their job card link. Declining offers it to the next supplier at once.
+5. If nobody answers, the 5-minute scheduler expires the offer and offers the next supplier. If no supplier is left, or the pickup is less than 2 hours away and the
+   job is still unassigned, you are alerted once (email and WhatsApp when configured).
+6. Admin > **Auto-Dispatch** shows every job, who it is with, who declined, and lets you Nudge, Stop or Restart. It is also where you switch suppliers on, set their
+   papers expiry and vehicle classes, and see each supplier's on-time and acceptance record. The Dispatch Board shows "Offered, awaiting reply" or "Needs you".
+
+**Set up (in this order)**
+1. Run `supabase/section-6-auto-dispatch.sql` in the Supabase SQL editor (after Section 5). It also adds `supplier_bookings.driver_email`, which the manual booking
+   route and the flight watcher write and read but your table did not have.
+2. In B2B Partners make sure your transport suppliers have partner type `transport` and status active. Then open Admin > Auto-Dispatch, tick auto-dispatch, enter
+   the papers expiry date and (optionally) vehicle classes, and save.
+3. Add the `dispatch.yml` workflow (it uses the same `SITE_URL` and `CRON_SECRET` secrets as flight watch).
+4. Test with one fake booking and two test suppliers before using it for real.
+
+**Tested:** the dispatch decisions run in PostgreSQL and passed 11 scenario tests on a mock of your real table layout (best supplier first, no double offers, decline
+cascade, expiry and escalation, expired offer links refused, accept assigns everything, double accept refused, vehicle class filter, papers expiring before the
+pickup date, cancel). The offer page was tested in a phone-size browser with mocked data. Not tested against your live database, Resend or WhatsApp.
+
+**Limits:** suppliers are paid the fixed offered price (no bidding yet). WhatsApp text to a supplier who has not messaged you in 24 hours needs an approved template, so
+email is the reliable channel until templates exist. Departure transfers are dispatched the same way but are not created automatically from the departure flight yet.
+This is tour operator activity, so it follows the tour switch: it stays off (404 and 403) until the licence is issued.
+
+Also changed: the marketing banner, footer and floating chat button no longer appear on admin, driver, supplier-offer and partner-dashboard screens.

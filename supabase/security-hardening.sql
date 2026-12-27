@@ -71,6 +71,7 @@ create policy public_read on public.services for select to anon, authenticated u
 drop policy if exists public_read on public.reviews;
 create policy public_read on public.reviews for select to anon, authenticated using (is_approved = true);
 
+-- (Run Section 5 before this section: it adds supplier_bookings.partner_id that these policies use.)
 -- Partner portal (partners sign in with Supabase Auth; matched by email, as the pages already do).
 -- VERIFY the column names marked (?) against your schema before running; a wrong name makes the statement fail loudly.
 drop policy if exists partner_self on public.partners;
@@ -87,8 +88,7 @@ create policy partner_own_requests on public.service_requests for select to auth
 
 drop policy if exists partner_own_quotes on public.partner_quotations;
 create policy partner_own_quotes on public.partner_quotations for select to authenticated
-  using (service_request_id in (select id from public.service_requests
-         where partner_id in (select id from public.partners where lower(email) = lower(coalesce(auth.jwt() ->> 'email', '')))));
+  using (partner_id in (select id from public.partners where lower(email) = lower(coalesce(auth.jwt() ->> 'email', ''))));
 
 -- The partner bookings page also shows the quote reference, travel date and client name for its own jobs.
 drop policy if exists partner_job_quotations on public.quotations;
@@ -158,16 +158,15 @@ drop policy if exists admin_all on public.flight_events;
 create policy admin_all on public.flight_events for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 -- ===== Section 5: partner requests, quotations and one-click accept ======================================
--- Run before deploying the accept-quote code. It first CHECKS that the columns the code relies on exist and stops with a
--- readable message if not (paste that message to me and I will adjust). New columns carry no foreign keys on purpose, so they
--- cannot create a second relationship that confuses the existing `partner_quotations(*)` embeds.
+-- Matched to your real schema (partner_quotations.request_id and validity_date; supplier_bookings had no partner_id).
+-- Run before deploying the accept-quote code. It first CHECKS the columns it relies on and stops with a readable message if any are missing.
 do $$
 declare
   missing text := '';
   need jsonb := '{
     "service_requests": ["id","partner_id","destination","service_type","travel_date","party_size","details","status"],
-    "partner_quotations": ["id","service_request_id","net_amount","currency","inclusions"],
-    "supplier_bookings": ["id","partner_id","quotation_id","service_description","supplier_name","confirmation_number","status","job_status"],
+    "partner_quotations": ["id","request_id","partner_id","net_amount","currency","inclusions"],
+    "supplier_bookings": ["id","quotation_id","service_description","supplier_name","confirmation_number","status","job_status"],
     "partners": ["id","company_name","email"]
   }';
   t text; c text;
@@ -187,24 +186,41 @@ begin
   end if;
 end $$;
 
--- quotation_id must have the same type as quotations.id (uuid or bigint), so build the column from it.
+-- Columns whose type must match another table's id (uuid or bigint): build them from the real type.
 do $$
-declare qtype text;
+declare qtype text; ptype text;
 begin
-  select format_type(a.atttypid, a.atttypmod) into qtype
-  from pg_attribute a where a.attrelid = 'public.quotations'::regclass and a.attname = 'id';
+  select format_type(a.atttypid, a.atttypmod) into qtype from pg_attribute a where a.attrelid = 'public.quotations'::regclass and a.attname = 'id';
+  select format_type(a.atttypid, a.atttypmod) into ptype from pg_attribute a where a.attrelid = 'public.partners'::regclass and a.attname = 'id';
   execute format('alter table public.service_requests add column if not exists quotation_id %s', qtype);
+  execute format('alter table public.supplier_bookings add column if not exists partner_id %s', ptype);   -- partner pages already filter on this
 end $$;
+
 alter table public.service_requests   add column if not exists rfq_group uuid;           -- requests sent together to compete
 alter table public.service_requests   add column if not exists accepted_at timestamptz;
 alter table public.partner_quotations add column if not exists status text not null default 'submitted';
-alter table public.partner_quotations add column if not exists valid_until date;
 alter table public.partner_quotations add column if not exists submitted_at timestamptz default now();
 alter table public.supplier_bookings  add column if not exists service_date date;       -- for partner jobs with no client trip
 alter table public.supplier_bookings  add column if not exists cost_amount numeric;     -- accepted partner net price
 alter table public.supplier_bookings  add column if not exists cost_currency text;
 alter table public.supplier_bookings  add column if not exists source_partner_quotation_id text;
 create index if not exists service_requests_rfq_group_idx on public.service_requests (rfq_group);
+create index if not exists supplier_bookings_partner_id_idx on public.supplier_bookings (partner_id);
+
+-- The admin and partner pages embed `partner_quotations(*)` from service_requests and `service_requests(...)` from partner_quotations.
+-- Those need a foreign key; create it only if none exists between the two tables.
+do $$
+begin
+  if not exists (select 1 from pg_constraint where contype = 'f' and conrelid = 'public.partner_quotations'::regclass
+                 and confrelid = 'public.service_requests'::regclass) then
+    begin
+      alter table public.partner_quotations
+        add constraint partner_quotations_request_id_fkey foreign key (request_id) references public.service_requests (id) on delete cascade;
+    exception when others then
+      raise notice 'Could not add the foreign key partner_quotations.request_id -> service_requests.id (%). Existing rows may point to missing requests.', sqlerrm;
+    end;
+  end if;
+end $$;
 
 create or replace function public.accept_partner_quote(p_request_id text, p_quote_id text, p_confirmation text)
 returns jsonb language plpgsql security definer set search_path = public as $$
@@ -217,12 +233,12 @@ declare
 begin
   select * into r from public.service_requests where id::text = p_request_id for update;   -- serialises double clicks
   if not found then raise exception 'REQUEST_NOT_FOUND'; end if;
-  select * into q from public.partner_quotations where id::text = p_quote_id and service_request_id::text = r.id::text;
+  select * into q from public.partner_quotations where id::text = p_quote_id and request_id::text = r.id::text;
   if not found then raise exception 'QUOTE_NOT_FOUND'; end if;
 
   if r.status = 'accepted' then
-    select id::text into v_job from public.supplier_bookings where source_partner_quotation_id::text = q.id::text limit 1;
-    return jsonb_build_object('alreadyAccepted', true, 'job_id', v_job);
+    select id::text into v_job from public.supplier_bookings where source_partner_quotation_id = q.id::text limit 1;
+    return jsonb_build_object('alreadyAccepted', true, 'job_id', v_job, 'partner_id', r.partner_id::text, 'closed', '[]'::jsonb);
   end if;
   if r.status = 'closed' then raise exception 'REQUEST_CLOSED'; end if;
 
@@ -237,7 +253,7 @@ begin
   returning id::text into v_job;
 
   update public.partner_quotations set status = 'accepted' where id = q.id;
-  update public.partner_quotations set status = 'declined' where service_request_id = r.id and id <> q.id;
+  update public.partner_quotations set status = 'declined' where request_id = r.id and id <> q.id;
   update public.service_requests   set status = 'accepted', accepted_at = now() where id = r.id;
 
   if r.rfq_group is not null then
@@ -248,7 +264,7 @@ begin
     select coalesce(jsonb_agg(jsonb_build_object('request_id', closed.id::text, 'partner_id', closed.partner_id::text)), '[]'::jsonb)
       into v_closed from closed;
     update public.partner_quotations set status = 'declined'
-    where service_request_id in (select id from public.service_requests where rfq_group = r.rfq_group and id <> r.id);
+    where request_id in (select id from public.service_requests where rfq_group = r.rfq_group and id <> r.id);
   end if;
 
   return jsonb_build_object('alreadyAccepted', false, 'job_id', v_job, 'confirmation_number', p_confirmation,
@@ -256,3 +272,210 @@ begin
 end $$;
 revoke all on function public.accept_partner_quote(text, text, text) from public, anon, authenticated;
 grant execute on function public.accept_partner_quote(text, text, text) to service_role;
+
+-- ===== Section 6: automatic transport dispatch (offer waterfall) ==========================================
+-- Run AFTER Section 5 (it adds supplier_bookings.partner_id, cost_amount, cost_currency, service_date).
+-- It first checks the columns it relies on and stops with a readable message if any are missing.
+do $$
+declare
+  missing text := '';
+  need jsonb := '{
+    "partners": ["id","company_name","contact_name","email","phone","partner_type","status"],
+    "supplier_bookings": ["id","quotation_id","service_description","supplier_name","confirmation_number","driver_name","driver_phone",
+                          "vehicle_plate","pickup_time","job_status","access_token","partner_id","service_date",
+                          "cost_amount","cost_currency","driver_minutes_late"]
+  }';
+  t text; c text;
+begin
+  for t in select jsonb_object_keys(need) loop
+    for c in select jsonb_array_elements_text(need -> t) loop
+      if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = t and column_name = c) then
+        missing := missing || format(' %s.%s', t, c);
+      end if;
+    end loop;
+  end loop;
+  if missing <> '' then
+    raise exception 'Section 6 stopped. Missing columns:% . Run Section 5 first, then try again.', missing;
+  end if;
+end $$;
+
+-- driver_email is written by the manual supplier booking and read by the flight watcher; some databases never had it.
+alter table public.supplier_bookings add column if not exists driver_email text;
+alter table public.partners add column if not exists dispatch_enabled boolean not null default false;  -- opt-in per transport supplier
+alter table public.partners add column if not exists vehicle_classes text[];                           -- null = any class
+alter table public.partners add column if not exists compliance_expires_at date;                       -- earliest expiry of licence / insurance / vehicle papers
+alter table public.supplier_bookings add column if not exists dispatch_status text;                   -- null = manual; pending, offered, assigned, escalated, cancelled
+alter table public.supplier_bookings add column if not exists dispatch_price numeric;                 -- what suppliers are offered for the job
+alter table public.supplier_bookings add column if not exists dispatch_currency text default 'MUR';
+alter table public.supplier_bookings add column if not exists vehicle_class text;
+alter table public.supplier_bookings add column if not exists pax int;
+alter table public.supplier_bookings add column if not exists dispatch_alerted_at timestamptz;        -- admin has been told this job needs a human
+
+create table if not exists public.dispatch_offers (
+  id bigint generated always as identity primary key,
+  job_id text not null,                      -- supplier_bookings.id (text so any id type works)
+  partner_id text not null,                  -- partners.id
+  token uuid not null default gen_random_uuid() unique,   -- the supplier's private link
+  rank int not null default 1,
+  status text not null default 'sent' check (status in ('sent','accepted','declined','expired','cancelled')),
+  price numeric,
+  currency text,
+  sent_at timestamptz not null default now(),
+  expires_at timestamptz not null,
+  responded_at timestamptz
+);
+create index if not exists dispatch_offers_job_idx on public.dispatch_offers (job_id);
+create index if not exists dispatch_offers_partner_idx on public.dispatch_offers (partner_id);
+alter table public.dispatch_offers enable row level security;
+drop policy if exists admin_all on public.dispatch_offers;
+create policy admin_all on public.dispatch_offers for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+-- Offers the next best supplier for a job, or reports that none is left. Safe to call repeatedly:
+-- it expires old offers, never has two offers open at once and never offers a job twice to the same supplier.
+create or replace function public.dispatch_next(p_job text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  j public.supplier_bookings%rowtype;
+  v_pickup timestamptz;
+  v_minutes numeric;
+  v_window interval;
+  v_pid text;
+  v_company text; v_contact text; v_email text; v_phone text;
+  v_offer public.dispatch_offers%rowtype;
+begin
+  select * into j from public.supplier_bookings where id::text = p_job for update;
+  if not found then raise exception 'JOB_NOT_FOUND'; end if;
+  if coalesce(j.dispatch_status, 'manual') not in ('pending', 'offered') then
+    return jsonb_build_object('state', coalesce(j.dispatch_status, 'manual'));
+  end if;
+
+  update public.dispatch_offers set status = 'expired', responded_at = now()
+   where job_id = p_job and status = 'sent' and expires_at <= now();
+
+  if j.service_date is not null and j.pickup_time is not null then
+    v_pickup := (j.service_date::text || ' ' || j.pickup_time::text)::timestamp at time zone 'Indian/Mauritius';
+    v_minutes := extract(epoch from (v_pickup - now())) / 60;
+  end if;
+
+  if exists (select 1 from public.dispatch_offers where job_id = p_job and status = 'sent') then
+    update public.supplier_bookings set dispatch_status = 'offered' where id = j.id;
+    return jsonb_build_object('state', 'waiting', 'minutes_to_pickup', v_minutes);
+  end if;
+
+  -- Rank eligible suppliers: 55% on-time record, 30% acceptance record, 15% fairness (time since last offer).
+  -- On-time and acceptance use a prior (90% and 75%) so a new supplier starts neutral and is not judged on one job.
+  select x.pid, x.company_name, x.contact_name, x.email, x.phone into v_pid, v_company, v_contact, v_email, v_phone
+  from (
+    select p.id::text as pid, p.company_name, p.contact_name, p.email, p.phone,
+      0.55 * ((coalesce((select count(*) filter (where coalesce(sb.driver_minutes_late, 0) <= 10) from public.supplier_bookings sb
+                         where sb.partner_id::text = p.id::text and sb.job_status in ('Picked Up', 'Completed')), 0) + 4.5)
+            / (coalesce((select count(*) from public.supplier_bookings sb
+                         where sb.partner_id::text = p.id::text and sb.job_status in ('Picked Up', 'Completed')), 0) + 5.0))
+    + 0.30 * (((select count(*) from public.dispatch_offers o where o.partner_id = p.id::text and o.status = 'accepted') + 1.5)
+            / ((select count(*) from public.dispatch_offers o where o.partner_id = p.id::text and o.status in ('accepted', 'declined', 'expired')) + 2.0))
+    + 0.15 * least(extract(epoch from (now() - coalesce((select max(o.sent_at) from public.dispatch_offers o where o.partner_id = p.id::text),
+                                                         now() - interval '72 hours'))) / 3600.0 / 72.0, 1.0) as score
+    from public.partners p
+    where p.status = 'active'
+      and p.dispatch_enabled
+      and p.partner_type = 'transport'
+      and p.compliance_expires_at is not null
+      and (v_pickup is null or p.compliance_expires_at >= (v_pickup at time zone 'Indian/Mauritius')::date)
+      and (j.vehicle_class is null or p.vehicle_classes is null or j.vehicle_class = any (p.vehicle_classes))
+      and not exists (select 1 from public.dispatch_offers o where o.job_id = p_job and o.partner_id = p.id::text)
+  ) x
+  order by x.score desc, x.pid
+  limit 1;
+
+  if v_pid is null then
+    update public.supplier_bookings set dispatch_status = 'escalated' where id = j.id;
+    return jsonb_build_object('state', 'escalated', 'minutes_to_pickup', v_minutes);
+  end if;
+
+  v_window := case
+    when v_minutes is null then interval '60 minutes'
+    when v_minutes < 360   then interval '10 minutes'
+    when v_minutes < 1440  then interval '20 minutes'
+    when v_minutes < 4320  then interval '60 minutes'
+    else interval '180 minutes' end;
+
+  insert into public.dispatch_offers (job_id, partner_id, rank, price, currency, expires_at)
+  values (p_job, v_pid, (select count(*) + 1 from public.dispatch_offers where job_id = p_job),
+          j.dispatch_price, coalesce(j.dispatch_currency, 'MUR'), now() + v_window)
+  returning * into v_offer;
+
+  update public.supplier_bookings set dispatch_status = 'offered' where id = j.id;
+
+  return jsonb_build_object('state', 'offered', 'offer_id', v_offer.id, 'token', v_offer.token, 'expires_at', v_offer.expires_at,
+    'minutes_to_pickup', v_minutes,
+    'partner', jsonb_build_object('id', v_pid, 'company_name', v_company, 'contact_name', v_contact, 'email', v_email, 'phone', v_phone));
+end $$;
+
+-- A supplier answers an offer through their private link. Accepting assigns the job in the same transaction.
+create or replace function public.dispatch_respond(p_token uuid, p_action text, p_driver_name text, p_driver_phone text,
+                                                   p_vehicle_plate text, p_driver_email text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  o public.dispatch_offers%rowtype;
+  j public.supplier_bookings%rowtype;
+  v_company text;
+begin
+  select * into o from public.dispatch_offers where token = p_token for update;
+  if not found then return jsonb_build_object('error', 'OFFER_NOT_FOUND'); end if;
+  if o.status <> 'sent' then return jsonb_build_object('error', 'OFFER_CLOSED', 'status', o.status); end if;
+  if o.expires_at <= now() then
+    update public.dispatch_offers set status = 'expired', responded_at = now() where id = o.id;
+    return jsonb_build_object('error', 'OFFER_EXPIRED', 'job_id', o.job_id);
+  end if;
+
+  select * into j from public.supplier_bookings where id::text = o.job_id for update;
+  if not found or coalesce(j.dispatch_status, 'manual') not in ('pending', 'offered') then
+    update public.dispatch_offers set status = 'cancelled', responded_at = now() where id = o.id;
+    return jsonb_build_object('error', 'JOB_TAKEN');
+  end if;
+
+  if p_action = 'decline' then
+    update public.dispatch_offers set status = 'declined', responded_at = now() where id = o.id;
+    return jsonb_build_object('declined', true, 'job_id', o.job_id);
+  end if;
+
+  if p_action <> 'accept' then return jsonb_build_object('error', 'BAD_ACTION'); end if;
+  if coalesce(btrim(p_driver_name), '') = '' or coalesce(btrim(p_driver_phone), '') = '' or coalesce(btrim(p_vehicle_plate), '') = '' then
+    return jsonb_build_object('error', 'DRIVER_DETAILS_REQUIRED');
+  end if;
+
+  select company_name into v_company from public.partners where id::text = o.partner_id;
+
+  update public.dispatch_offers set status = 'accepted', responded_at = now() where id = o.id;
+  update public.dispatch_offers set status = 'cancelled', responded_at = now() where job_id = o.job_id and status = 'sent' and id <> o.id;
+
+  update public.supplier_bookings set
+    partner_id = (select id from public.partners where id::text = o.partner_id),
+    supplier_name = v_company,
+    driver_name = btrim(p_driver_name),
+    driver_phone = btrim(p_driver_phone),
+    driver_email = nullif(btrim(coalesce(p_driver_email, '')), ''),
+    vehicle_plate = upper(btrim(p_vehicle_plate)),
+    cost_amount = o.price,
+    cost_currency = o.currency,
+    status = 'Booked',
+    dispatch_status = 'assigned'
+  where id = j.id;
+
+  return jsonb_build_object('accepted', true, 'job_id', o.job_id, 'access_token', j.access_token, 'company_name', v_company);
+end $$;
+
+-- Admin stops automatic dispatch for a job (for example to book a supplier by hand).
+create or replace function public.dispatch_cancel(p_job text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  update public.dispatch_offers set status = 'cancelled', responded_at = now() where job_id = p_job and status = 'sent';
+  update public.supplier_bookings set dispatch_status = 'cancelled' where id::text = p_job and coalesce(dispatch_status, '') in ('pending', 'offered', 'escalated');
+end $$;
+
+revoke all on function public.dispatch_next(text) from public, anon, authenticated;
+revoke all on function public.dispatch_respond(uuid, text, text, text, text, text) from public, anon, authenticated;
+revoke all on function public.dispatch_cancel(text) from public, anon, authenticated;
+grant execute on function public.dispatch_next(text) to service_role;
+grant execute on function public.dispatch_respond(uuid, text, text, text, text, text) to service_role;
+grant execute on function public.dispatch_cancel(text) to service_role;

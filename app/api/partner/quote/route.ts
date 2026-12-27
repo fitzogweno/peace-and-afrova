@@ -36,11 +36,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'This request is no longer open for quotations' }, { status: 409 })
     }
 
-    const fields = { net_amount: amount, currency, inclusions, valid_until: validUntil, status: 'submitted', submitted_at: new Date().toISOString() }
-    const { data: existing } = await db.from('partner_quotations').select('id').eq('service_request_id', request.id).maybeSingle()
+    const fields = { net_amount: amount, currency, inclusions, validity_date: validUntil, status: 'submitted', submitted_at: new Date().toISOString() }
+    const { data: existing } = await db.from('partner_quotations').select('id').eq('request_id', request.id).maybeSingle()
     const { error } = existing
       ? await db.from('partner_quotations').update(fields).eq('id', existing.id)
-      : await db.from('partner_quotations').insert({ service_request_id: request.id, ...fields })
+      : await db.from('partner_quotations').insert({ request_id: request.id, partner_id: partner.id, ...fields })
     if (error) throw error
 
     await db.from('service_requests').update({ status: 'quoted' }).eq('id', request.id)

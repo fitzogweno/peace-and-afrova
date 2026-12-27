@@ -1,9 +1,7 @@
 import { NextResponse, connection } from 'next/server'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
-import { mauritiusToday } from '../../../../lib/service-guarantee'
+import { driverUnlocked } from '../../../../lib/driver-unlock'
 import { rateLimit } from '../../../../lib/rate-limit'
-
-const DRIVER_UNLOCK_DAYS = 10
 
 export async function GET(req: Request) {
   await connection() // request-time only: never prerender at build (the limiter below catches errors)
@@ -31,12 +29,9 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: 'Not found' }, { status: 404 })
   }
 
-  // Business rule enforced on the server: driver contact details unlock 10 days before arrival.
+  // Business rule enforced on the server: driver contact details unlock 10 days before arrival (lib/driver-unlock.ts).
   // Quote line items are limited to id and description, so net rates and margins never leave the server.
-  const today = Date.parse(mauritiusToday() + 'T00:00:00Z')
-  const travel = data.travel_start ? Date.parse(String(data.travel_start).slice(0, 10) + 'T00:00:00Z') : NaN
-  const daysToGo = Number.isNaN(travel) ? Infinity : Math.round((travel - today) / 86_400_000)
-  const unlocked = daysToGo <= DRIVER_UNLOCK_DAYS && daysToGo >= 0
+  const unlocked = driverUnlocked(data.travel_start)
 
   const q: any = Array.isArray(data.quotations) ? data.quotations[0] : data.quotations
   if (q && !unlocked) {

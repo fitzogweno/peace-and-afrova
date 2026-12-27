@@ -3,15 +3,20 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { supabase } from '../utils/supabase'
+import { TOUR_OPERATOR_ENABLED } from '../../lib/features'
+import { usePathname } from 'next/navigation'
+import { isUtilityPath } from './nav-items'
 
 export default function AnnouncementBar() {
+  const pathname = usePathname()
   const [messages, setMessages] = useState<any[]>([
-    "Special Offer: Book a private catamaran before October 31st and receive a complimentary spa session.",
-    "New Route Added: We now offer private transfers from SSR Airport to Le Morne.",
+    "Private transfers, helicopter flights and bespoke journeys across the Indian Ocean.",
+    "One concierge, one invoice, from landing to departure.",
     "Travel Partners: Register your DMC or hotel today to collaborate with us."
   ])
 
   useEffect(() => {
+    if (!TOUR_OPERATOR_ENABLED) return
     async function fetchMarquee() {
       try {
         const { data, error } = await supabase
@@ -67,6 +72,8 @@ export default function AnnouncementBar() {
     }
     fetchMarquee()
   }, [])
+
+  if (!TOUR_OPERATOR_ENABLED || isUtilityPath(pathname)) return null
 
   return (
     <div className="bg-[#C9A961] text-[#1B4D3E] py-2.5 text-xs tracking-widest uppercase overflow-hidden relative z-50 font-medium">

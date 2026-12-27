@@ -6,6 +6,8 @@ import { ArrowRight, X, CheckCircle, Compass, Send, MapPin, Plane, Car, Hotel, S
 import { supabase } from '../utils/supabase'
 import { useApp } from '../context/AppContext'
 import { takeTurnstileToken } from '../../lib/turnstile-client'
+import NavLinks from '../components/NavLinks'
+import MobileMenu from '../components/MobileMenu'
 
 export default function ExperiencesPage() {
   const [experiences, setExperiences] = useState<any[]>([])
@@ -137,13 +139,8 @@ export default function ExperiencesPage() {
             <div className="text-xs tracking-[0.3em] uppercase opacity-90 font-light">Peace and Afrova</div>
             <div className="text-xl font-serif tracking-wide">Group Company Ltd</div>
           </Link>
-          <div className="hidden md:flex items-center gap-12 text-white text-xs tracking-[0.2em] uppercase font-light">
-            <Link href="/destinations" className="hover:text-[#C9A961] transition-colors">Destinations</Link>
-            <Link href="/experiences" className="text-[#C9A961]">Experiences</Link>
-            <Link href="/bespoke" className="hover:text-[#C9A961] transition-colors">Bespoke Travel</Link>
-            <Link href="/about" className="hover:text-[#C9A961] transition-colors">About</Link>
-            <Link href="/contact" className="hover:text-[#C9A961] transition-colors">Contact</Link>
-          </div>
+          <NavLinks />
+          <MobileMenu />
         </div>
       </nav>
 

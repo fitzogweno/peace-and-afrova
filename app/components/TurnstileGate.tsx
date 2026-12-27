@@ -3,7 +3,7 @@
 import { useEffect, ReactNode } from 'react'
 
 // Invisible bot check. Renders nothing unless NEXT_PUBLIC_TURNSTILE_SITE_KEY is set; real visitors normally never see a challenge.
-export default function TurnstileGate({ children }: { children: ReactNode }) {
+export default function TurnstileGate({ children }: { children?: ReactNode }) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 
   useEffect(() => {
