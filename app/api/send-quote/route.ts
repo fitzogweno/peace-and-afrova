@@ -1,6 +1,7 @@
 import { requireAdmin } from '../../../lib/auth-admin'
 import { supabaseAdmin } from '../../../lib/supabase-admin'
 import { esc, isEmail } from '../../../lib/html'
+import { emailLayout } from '../../../lib/email-layout'
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 
@@ -32,39 +33,29 @@ export async function POST(req: Request) {
       ? "Merci d'avoir choisi Peace and Afrova. Veuillez trouver votre proposition de voyage personnalisée prête pour votre examen."
       : "Thank you for choosing Peace and Afrova. Please find your personalised travel proposal ready for your review."
     const cta = lang === 'FR' ? "Voir Votre Proposition" : "View Your Proposal"
-    const signoff = lang === 'FR' ? "Cordialement," : "Warm regards,"
 
     // The proposal opens straight from this link with no sign-in. The reference in the link is the guest's private key.
     // Their portal account (pre-arrival forms, VIP pass) is optional and comes after they accept.
     const clientPortalLink = `https://peaceandafrova.com/portal/quote?ref=${encodeURIComponent(body.quoteRef)}`
 
+    const fr = lang === 'FR'
+    const html = emailLayout({
+      lang: fr ? 'FR' : 'EN',
+      preheader: fr ? `Votre proposition de voyage est prête. Réf. ${body.quoteRef}` : `Your travel proposal is ready to review. Ref. ${body.quoteRef}`,
+      heading: fr ? 'Votre proposition de voyage est prête' : 'Your travel proposal is ready',
+      bodyHtml: `<p style="margin:0 0 14px 0;">${esc(greeting)}</p><p style="margin:0 0 14px 0;">${esc(intro)}</p><p style="margin:0;color:#6B6B6B;font-size:13px;">${fr ? 'Référence' : 'Reference'}: <strong style="color:#1B4D3E;">${esc(body.quoteRef)}</strong></p>`,
+      button: { label: cta, url: clientPortalLink },
+      afterButtonHtml: fr
+        ? "Ce lien s'ouvre directement, sans compte ni mot de passe. Gardez-le privé : il donne accès à votre proposition."
+        : 'This link opens your proposal directly, with no account or password. Please keep it private, as it gives access to your proposal.',
+      showFallbackLink: false, showSafetyBox: true,
+    })
+
     const { error } = await resend.emails.send({
       from: 'Peace and Afrova <bookings@peaceandafrova.com>',
       to: [body.clientEmail],
       subject: subject,
-      html: `
-        <div style="font-family: Georgia, serif; color: #1A1A1A; max-width: 600px; margin: 0 auto; padding: 40px 20px; background-color: #F5F0E6;">
-          <div style="text-align: center; margin-bottom: 40px;">
-            <h1 style="color: #1B4D3E; font-size: 32px; margin-bottom: 10px; font-weight: normal;">Peace and Afrova</h1>
-            <div style="width: 50px; height: 1px; background-color: #C9A961; margin: 0 auto;"></div>
-          </div>
-          
-          <div style="background-color: #FFFFFF; padding: 40px; border: 1px solid #E5DFD3;">
-            <p style="font-size: 16px; line-height: 1.6;">${esc(greeting)}</p>
-            <p style="font-size: 16px; line-height: 1.6;">${esc(intro)}</p>
-            
-            <div style="margin: 40px 0; text-align: center;">
-              <a href="${esc(clientPortalLink)}" style="background-color: #C9A961; color: #1B4D3E; padding: 14px 28px; text-decoration: none; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; display: inline-block;">
-                ${esc(cta)}
-              </a>
-            </div>
-          </div>
-
-          <div style="margin-top: 40px; text-align: center; font-size: 12px; color: #8A8A8A;">
-            <p>${esc(signoff)}<br/>The Peace and Afrova Team<br/>Curepipe Forest Side, Mauritius</p>
-          </div>
-        </div>
-      `,
+      html,
     })
 
     if (error) return NextResponse.json({ error: 'Email could not be sent' }, { status: 500 })

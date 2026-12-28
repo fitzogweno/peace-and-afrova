@@ -6,6 +6,7 @@ import { Resend } from 'resend'
 import { rateLimit, clientIp } from '../../../lib/rate-limit'
 import { verifyTurnstile } from '../../../lib/turnstile'
 import { buildEstimate, sanitizeInput, toQuoteItems } from '../../../lib/estimator'
+import { emailLayout } from '../../../lib/email-layout'
 
 export async function POST(req: Request) {
   const limited = await rateLimit(req, 'enquiry', 5, 3600)
@@ -149,44 +150,28 @@ export async function POST(req: Request) {
 
     // 5. Send Auto-Responder to CLIENT
     try {
+      const first = String(data.name).split(' ')[0]
       await resend.emails.send({
         from: 'Peace and Afrova <hello@peaceandafrova.com>',
         to: [data.email],
-        subject: `We have received your journey request, ${data.name.split(' ')[0]}`,
-        html: `
-          <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 40px 20px; background-color: #F5F0E6;">
-            <div style="text-align: center; margin-bottom: 40px;">
-              <h1 style="color: #1B4D3E; font-size: 28px; font-weight: normal; margin-bottom: 10px;">Peace & Afrova</h1>
-              <div style="width: 50px; height: 1px; background-color: #C9A961; margin: 0 auto;"></div>
-            </div>
-            
-            <div style="background-color: #FFFFFF; padding: 40px; border: 1px solid #E5DFD3;">
-              <h2 style="color: #1B4D3E; font-size: 22px; margin-top: 0;">Your journey has begun.</h2>
-              
-              <p style="color: #1A1A1A; font-size: 15px; line-height: 1.6;">Dear ${data.name.split(' ')[0]},</p>
-              
-              <p style="color: #1A1A1A; font-size: 15px; line-height: 1.6;">Thank you for sharing your vision with us. We are delighted that you are considering Peace & Afrova for your Indian Ocean escape.</p>
-              
-              <p style="color: #1A1A1A; font-size: 15px; line-height: 1.6;">Our Journey Designers are currently reviewing your preferences and details. We are meticulously crafting a bespoke proposal tailored to your exact desires.</p>
-
-              <div style="background-color: #FAF7F0; padding: 20px; border-left: 4px solid #C9A961; margin: 30px 0;">
-                <p style="margin: 0; color: #4A4A4A; font-size: 14px;"><strong>Your Request Summary:</strong></p>
-                <p style="margin: 10px 0 0 0; color: #1A1A1A; font-size: 14px;">
-                  Destinations: ${esc(data.destination)}<br/>
-                  Travel Date: ${esc(data.travel_start)}<br/>
-                  Party: ${esc(data.party_size)}
-                </p>
-              </div>
-              
-              <p style="color: #1A1A1A; font-size: 15px; line-height: 1.6;">You can expect to hear from us within <strong>24 to 48 hours</strong> with a personalised itinerary and quotation.</p>
-              
-              <p style="color: #1A1A1A; font-size: 15px; line-height: 1.6;">If you have any immediate questions or wish to add further details to your request, simply reply to this email or reach us on WhatsApp.</p>
-              
-              <p style="color: #1A1A1A; font-size: 15px; line-height: 1.6; margin-top: 40px;">Warm regards,</p>
-              <p style="color: #1A1A1A; font-size: 15px; line-height: 1.6;"><strong>Your Journey Designers</strong><br/>Peace & Afrova</p>
-            </div>
-          </div>
-        `
+        subject: `We have received your journey request, ${first}`,
+        html: emailLayout({
+          preheader: 'Your Journey Designers are preparing your proposal. Expect to hear from us within 24 to 48 hours.',
+          heading: 'Your journey has begun',
+          bodyHtml: `
+            <p style="margin:0 0 14px 0;">Dear ${esc(first)},</p>
+            <p style="margin:0 0 14px 0;">Thank you for sharing your vision with us. Our Journey Designers are reviewing your preferences and preparing a tailored proposal.</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0;"><tr><td style="background:#FAF7F0;border-left:3px solid #C9A961;padding:16px 18px;font-size:14px;line-height:1.7;">
+              <strong style="color:#1B4D3E;">Your request</strong><br>
+              Destinations: ${esc(data.destination)}<br>
+              Travel date: ${esc(data.travel_start)}<br>
+              Party: ${esc(data.party_size)}
+            </td></tr></table>
+            <p style="margin:0 0 14px 0;">You can expect your personalised itinerary and quotation within <strong>24 to 48 hours</strong>.</p>
+            <p style="margin:0 0 14px 0;">To add anything to your request, reply to this email or message us on WhatsApp.</p>
+            <p style="margin:24px 0 0 0;">Warm regards,<br><strong>Your Journey Designers</strong><br>Peace and Afrova</p>`,
+          showSafetyBox: true,
+        }),
       })
     } catch (err) {
       console.error("Client auto-responder failed:", err)
