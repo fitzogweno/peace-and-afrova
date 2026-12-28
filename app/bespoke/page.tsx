@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { ArrowLeft, ArrowRight, CheckCircle, Accessibility, Sparkles } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { takeTurnstileToken } from '../../lib/turnstile-client'
+import { buildEstimate, sanitizeInput } from '../../lib/estimator'
 
 function BespokeForm() {
   const router = useRouter()
@@ -21,23 +22,6 @@ function BespokeForm() {
 
   const hotelRanges = [10000, 20000, 40000, 75000]
   const totalRanges = [150000, 250000, 500000, 1000000]
-
-  // 🧠 BASE ESTIMATOR RATES (in MUR)
-  const estimatorRates = {
-    accommodation: { 
-      '5-Star Resort': 15000, 
-      'Boutique Hotel': 10000, 
-      'Private Villa': 30000, 
-      'Eco-Lodge': 8000 
-    },
-    experiences: { 
-      'Helicopter Tours': 25000, 
-      'Private Experiences': 15000, 
-      'Ocean & Sailing': 10000, 
-      'Wellness & Spa': 8000 
-    },
-    transfers: 5000
-  }
 
   const [formData, setFormData] = useState({
     destinations: [] as string[],
@@ -130,19 +114,27 @@ function BespokeForm() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  // 🧠 LIVE ESTIMATOR LOGIC
-  const estimatedNights = Number(formData.duration) || 7;
-  const baseAccommodation = formData.accommodation_type ? estimatorRates.accommodation[formData.accommodation_type as keyof typeof estimatorRates.accommodation] : 15000;
-  
-  let estimatedExperienceCost = 0;
-  formData.experiences.forEach(exp => {
-    if (estimatorRates.experiences[exp as keyof typeof estimatorRates.experiences]) {
-      estimatedExperienceCost += estimatorRates.experiences[exp as keyof typeof estimatorRates.experiences];
-    }
-  });
-
-  const estimatedTransferCost = formData.needs_transfers ? estimatorRates.transfers : 0;
-  const liveEstimate = (baseAccommodation * estimatedNights) + estimatedExperienceCost + estimatedTransferCost;
+  // LIVE ESTIMATOR: the same function the server uses to prepare the draft quote (lib/estimator.ts), so the two always agree.
+  const hotelBudgetOptions = [
+    `${formatPrice(hotelRanges[0])} - ${formatPrice(hotelRanges[1])}`,
+    `${formatPrice(hotelRanges[1])} - ${formatPrice(hotelRanges[2])}`,
+    `${formatPrice(hotelRanges[2])} - ${formatPrice(hotelRanges[3])}`,
+    `${formatPrice(hotelRanges[3])}+`,
+  ]
+  const selections = {
+    destinations: formData.destinations,
+    nights: Number(formData.duration) || 7,
+    adults: Number(formData.adults) || 1,
+    children: Number(formData.children) || 0,
+    hasHotel: formData.has_hotel === 'yes',
+    accommodationStyle: formData.accommodation_type,
+    nightlyBudgetIdx: hotelBudgetOptions.indexOf(formData.hotel_budget),
+    experiences: formData.experiences,
+    transfers: formData.needs_transfers,
+    chauffeur: formData.needs_chauffeur,
+  }
+  const estimate = buildEstimate(sanitizeInput(selections))
+  const liveEstimate = estimate.total
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -185,11 +177,8 @@ function BespokeForm() {
       hotel_vibe: formData.accommodation_type, 
       product_interest: activityParam,
       
-      // 🧠 YC INNOVATION: Send Draft Data to Backend
-      draft_estimate_mur: liveEstimate,
-      draft_nights: estimatedNights,
-      draft_accommodation: formData.accommodation_type,
-      draft_experiences: formData.experiences
+      // The server rebuilds the estimate from these choices (it never trusts a price sent from the browser)
+      selections,
     }
 
     try {
@@ -543,7 +532,7 @@ function BespokeForm() {
                   </label>
                 </div>
 
-                {/* 🧠 LIVE ESTIMATOR PANEL */}
+                {/* LIVE ESTIMATOR PANEL */}
                 <div className="bg-[#FAF7F0] border border-[#C9A961] p-6 mt-8 shadow-inner animate-in zoom-in-95 duration-300">
                   <div className="flex items-center gap-2 mb-2">
                     <Sparkles className="text-[#C9A961]" size={18} />
@@ -551,12 +540,33 @@ function BespokeForm() {
                   </div>
                   <div className="flex justify-between items-end">
                     <div className="text-sm text-gray-600 font-light">Based on your selections</div>
-                    <div className="text-3xl font-serif text-[#1B4D3E]">{formatPrice(liveEstimate)}</div>
+                    <div className="text-right">
+                      <div className="text-3xl font-serif text-[#1B4D3E]">{formatPrice(estimate.low)} to {formatPrice(estimate.high)}</div>
+                      <div className="text-[10px] text-gray-500 mt-1">Midpoint {formatPrice(estimate.total)} incl. VAT</div>
+                    </div>
                   </div>
+                  {estimate.lines.length > 0 && (
+                    <ul className="mt-4 pt-4 border-t border-[#E5DFD3] space-y-1 text-xs text-[#4A4A4A]">
+                      {estimate.lines.map(l => (
+                        <li key={l.key} className="flex justify-between gap-4">
+                          <span>{l.label}</span>
+                          <span className="font-medium text-[#1B4D3E] whitespace-nowrap">{formatPrice(l.qty * l.unit)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {estimate.notes.map(n => <p key={n} className="text-[10px] text-gray-500 mt-2">{n}</p>)}
                   <p className="text-[10px] text-gray-500 italic text-right mt-2">
-                    * This is a preliminary estimate. Your Journey Designer will refine this into a final quotation.
+                    * This is a preliminary estimate. Your Journey Designer will refine this into a final quotation, keeping everything you selected.
                   </p>
                 </div>
+              </div>
+            )}
+
+            {step > 1 && step < totalSteps && (
+              <div className="mt-8 flex items-center justify-between bg-[#FAF7F0] border border-[#E5DFD3] px-4 py-3 text-xs">
+                <span className="uppercase tracking-widest text-[#1B4D3E] font-bold flex items-center gap-2"><Sparkles size={14} className="text-[#C9A961]" /> Running estimate</span>
+                <span className="font-serif text-base text-[#1B4D3E]">{formatPrice(estimate.low)} to {formatPrice(estimate.high)}</span>
               </div>
             )}
 

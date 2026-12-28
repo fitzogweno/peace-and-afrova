@@ -67,13 +67,16 @@ function BuilderContent() {
       // 🧠 3. CHECK FOR EXISTING DRAFT QUOTE
       const { data: draftData } = await supabase
         .from('quotations')
-        .select(`id, booking_ref, quote_status, quotation_items (*)`)
+        .select(`id, booking_ref, quote_status, currency, quotation_items (*)`)
         .eq('enquiry_id', enquiryId)
-        .eq('quote_status', 'Draft')
+        .in('quote_status', ['Draft', 'Sent'])
+        .order('created_at', { ascending: false })
+        .limit(1)
         .maybeSingle()
 
       if (draftData) {
         setSavedRef(draftData.booking_ref)
+        if (draftData.currency) setQuoteCurrency(draftData.currency)
         if (draftData.quotation_items && draftData.quotation_items.length > 0) {
           const mappedItems = draftData.quotation_items.map((item: any) => ({
             id: item.id,
@@ -104,7 +107,11 @@ function BuilderContent() {
   }
 
   const addItem = () => setItems([...items, { id: Date.now(), desc: '', pax: 1, cost: 0, sell: 0 }])
-  const removeItem = (id: number) => setItems(items.filter(item => item.id !== id))
+  const removeItem = (id: number) => {
+    const line = items.find(item => item.id === id)
+    if (line && line.desc.trim() && !window.confirm(`Remove "${line.desc}" from this quote? The client may have chosen it.`)) return
+    setItems(items.filter(item => item.id !== id))
+  }
   const updateItem = (id: number, field: string, value: any) => setItems(items.map(item => item.id === id ? { ...item, [field]: value } : item))
 
   const rawSubtotal = items.reduce((acc, item) => acc + (item.sell * item.pax), 0)
@@ -114,6 +121,16 @@ function BuilderContent() {
   const totalMUR = discountedSubtotal + vat
 
   const currentRate = rates[quoteCurrency] || 1
+
+  // What the guest picked, read from the brief, checked against the lines now in the quote.
+  const chosen: { label: string; match: string }[] = []
+  const brief = enquiryDetails?.interests || ''
+  const expLine = brief.match(/EXPERIENCES:\s*([^\n]*)/i)?.[1] || ''
+  expLine.replace(/\.$/, '').split(',').map((x: string) => x.trim()).filter((x: string) => x && !/^none selected/i.test(x)).forEach((x: string) => chosen.push({ label: x, match: x.split(/[ &]+/)[0] }))
+  if (/Needs Transfers/i.test(brief)) chosen.push({ label: 'Airport transfers', match: 'transfer' })
+  if (/Needs Chauffeur/i.test(brief)) chosen.push({ label: 'Private chauffeur', match: 'chauffeur' })
+  if (enquiryDetails && enquiryDetails.has_hotel !== 'yes') chosen.push({ label: `Accommodation${enquiryDetails.hotel_vibe ? ` (${enquiryDetails.hotel_vibe})` : ''}`, match: 'accommodation' })
+  const inQuote = (m: string) => items.some(it => it.desc.toLowerCase().includes(m.toLowerCase()))
 
   const formatPrice = (amountInMUR: number) => {
     if (quoteCurrency === 'MUR') return `Rs ${amountInMUR.toLocaleString()}`
@@ -153,7 +170,7 @@ function BuilderContent() {
   }
 
   async function handleSendEmail() {
-    if (!savedRef) return alert("Please save the Proforma Invoice first.")
+    if (!savedRef || savedRef.startsWith('DRAFT-')) return alert("Please press Save first. Saving gives the quote the reference the client's link needs.")
     setIsSending(true)
     const res = await adminFetch('/api/send-quote', {
       method: 'POST',
@@ -193,7 +210,7 @@ function BuilderContent() {
             </select>
           </div>
           <button onClick={handleSave} disabled={isSaving} className="flex items-center gap-2 bg-[#C9A961] text-[#1B4D3E] px-6 py-2 text-sm font-medium hover:bg-white transition disabled:opacity-50"><Save size={16} /> {isSaving ? 'Saving...' : 'Save'}</button>
-          <button onClick={handleSendEmail} disabled={isSending || !savedRef} className="flex items-center gap-2 bg-[#3D8B8B] text-white px-6 py-2 text-sm font-medium hover:bg-[#2C6B6B] transition disabled:opacity-50"><Send size={16} /> {isSending ? 'Sending...' : 'Send to Client'}</button>
+          <button onClick={handleSendEmail} disabled={isSending || !savedRef || savedRef.startsWith('DRAFT-')} className="flex items-center gap-2 bg-[#3D8B8B] text-white px-6 py-2 text-sm font-medium hover:bg-[#2C6B6B] transition disabled:opacity-50"><Send size={16} /> {isSending ? 'Sending...' : 'Send to Client'}</button>
           <button onClick={() => window.print()} className="flex items-center gap-2 border border-white/30 text-white px-6 py-2 text-sm font-medium hover:bg-white/10 transition"><Printer size={16} /> Print</button>
         </div>
       </nav>
@@ -235,6 +252,22 @@ function BuilderContent() {
                   <span>Vibe: {enquiryDetails.hotel_vibe || 'Any'}</span>
                 </div>
               )}
+            </div>
+          </div>
+        )}
+
+        {chosen.length > 0 && (
+          <div className="print:hidden mb-8 border border-[#E5DFD3] bg-white p-4">
+            <div className="text-xs uppercase tracking-widest text-[#1B4D3E] font-bold mb-3">Client's choices in this quote</div>
+            <div className="flex flex-wrap gap-2">
+              {chosen.map(c => inQuote(c.match) ? (
+                <span key={c.label} className="text-xs px-3 py-1 bg-green-50 text-green-800 border border-green-200">In quote: {c.label}</span>
+              ) : (
+                <button key={c.label} type="button" onClick={() => setItems([...items, { id: Date.now(), desc: c.label, pax: 1, cost: 0, sell: 0 }])}
+                  className="text-xs px-3 py-1 bg-orange-50 text-orange-800 border border-orange-300 hover:bg-orange-100">
+                  Missing: {c.label} (click to add a line)
+                </button>
+              ))}
             </div>
           </div>
         )}
@@ -321,10 +354,11 @@ function BuilderContent() {
           <div className="grid grid-cols-2 gap-6 text-sm text-gray-700">
             <div>
               <p className="font-medium text-[#1B4D3E] mb-1">Bank Transfer</p>
-              <p>Bank: [Your Bank Name - MCB / SBM]</p>
-              <p>Account Name: Peace and Afrova Group Ltd</p>
-              <p>Account No: [To be added]</p>
-              <p>SWIFT / BIC: [To be added]</p>
+              <p>Bank: Mauritius Commercial Bank (MCB)</p>
+              <p>Account Name: Peace and Afrova Group Company Ltd</p>
+              <p>Account No: 000456908943</p>
+              <p>SWIFT / BIC: MCBLMUMU</p>
+              <p>Account Currency: USD</p>
             </div>
             
             <div className="border-t border-[#E5DFD3] mt-4 pt-4 md:border-none md:mt-0 md:pt-0">

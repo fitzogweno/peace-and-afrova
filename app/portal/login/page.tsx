@@ -14,6 +14,26 @@ export default function ClientLogin() {
   const [isRegistering, setIsRegistering] = useState(false)
   const [loading, setLoading] = useState(false)
 
+  // Where to go after signing in. Only paths inside the portal are accepted, so the link cannot send a guest elsewhere.
+  function nextPath() {
+    const n = new URLSearchParams(window.location.search).get('next') || ''
+    return n.startsWith('/portal/') && !n.startsWith('//') && !n.includes('\\') ? n : '/portal/dashboard'
+  }
+
+  // Passwordless: a one-time link to the guest's email. Opening it signs them in, so there is no password to create or forget.
+  async function sendMagicLink() {
+    setError(''); setNotice('')
+    if (!email) { setError('Enter your email address first, then tap the sign-in link button.'); return }
+    setLoading(true)
+    const { error: otpError } = await supabase.auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: `${window.location.origin}${nextPath()}` },
+    })
+    setLoading(false)
+    if (otpError) setError(otpError.message)
+    else setNotice('Check your email. We sent a secure sign-in link. Open it on this device to continue.')
+  }
+
   async function handleAuth(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
@@ -35,7 +55,7 @@ export default function ClientLogin() {
           setLoading(false)
           return
         }
-        router.push('/portal/dashboard')
+        router.push(nextPath())
         
       } else {
         // SECURE LOGIN
@@ -45,7 +65,7 @@ export default function ClientLogin() {
         })
 
         if (error) throw error
-        router.push('/portal/dashboard')
+        router.push(nextPath())
       }
     } catch (err: any) {
       setError(err.message || "Invalid email or password.")
@@ -83,6 +103,13 @@ export default function ClientLogin() {
             {loading ? 'Processing...' : isRegistering ? 'Create Account' : 'Sign In'}
           </button>
         </form>
+
+        <div className="mt-6 pt-6 border-t border-[#E5DFD3] text-center">
+          <button type="button" onClick={sendMagicLink} disabled={loading} className="w-full border border-[#1B4D3E] text-[#1B4D3E] py-3 text-xs tracking-widest uppercase hover:bg-[#1B4D3E] hover:text-white transition disabled:opacity-50">
+            Email me a sign-in link instead
+          </button>
+          <p className="text-[11px] text-gray-400 mt-2">No password needed. Use the email address you gave us.</p>
+        </div>
 
         <div className="mt-8 text-center space-y-4">
           <button onClick={() => { setIsRegistering(!isRegistering); setError('') }} className="text-xs text-[#3D8B8B] underline block mx-auto">

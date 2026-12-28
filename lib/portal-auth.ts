@@ -33,3 +33,16 @@ export const one = <T,>(v: T | T[] | null | undefined): T | undefined => (Array.
 
 /** Escapes % and _ so an email address is matched literally by ilike (otherwise "a_b@x.com" would also match "aXb@x.com"). */
 export const likeLiteral = (value: string) => value.replace(/[\\%_]/g, '\\$&')
+
+/**
+ * Links a verified sign-in to the customer record that has the same email address (never to an unverified one, otherwise anyone
+ * could register someone else's email and claim their trips). Lets a guest arrive from an email link and go straight to their trip.
+ */
+export async function linkCustomerByEmail(db: SupabaseClient, user: PortalUser): Promise<void> {
+  if (!user.confirmed) return
+  const { data: linked } = await db.from('customers').select('id').eq('auth_id', user.id).limit(1).maybeSingle()
+  if (linked) return
+  const { data: existing } = await db
+    .from('customers').select('id').ilike('email', likeLiteral(user.email)).is('auth_id', null).limit(1).maybeSingle()
+  if (existing) await db.from('customers').update({ auth_id: user.id }).eq('id', existing.id)
+}

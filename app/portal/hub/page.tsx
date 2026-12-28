@@ -46,7 +46,7 @@ function HubContent() {
       // 1. SECURE: Ensure the user is logged in
       const { data: { session } } = await supabase.auth.getSession()
       if (!session) {
-        router.push('/portal/login')
+        router.push(`/portal/login?next=${encodeURIComponent(`/portal/hub?ref=${quoteRef}`)}`)
         return
       }
 

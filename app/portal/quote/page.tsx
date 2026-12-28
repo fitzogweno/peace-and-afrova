@@ -205,8 +205,11 @@ function PortalContent() {
             <div className="mb-6">
               <h4 className="text-xs tracking-widest uppercase text-[#1B4D3E] mb-3 font-medium">Payment Instructions</h4>
               <ul className="text-sm text-gray-700 space-y-1 bg-[#FAF7F0] p-4">
-                <li><strong>Bank:</strong> [Your Bank Name - MCB / SBM]</li>
-                <li><strong>Account Name:</strong> Peace and Afrova Group Ltd</li>
+                <li><strong>Bank:</strong> Mauritius Commercial Bank (MCB)</li>
+                <li><strong>Account Name:</strong> Peace and Afrova Group Company Ltd</li>
+                <li><strong>Account No:</strong> 000456908943</li>
+                <li><strong>SWIFT / BIC:</strong> MCBLMUMU</li>
+                <li><strong>Account Currency:</strong> USD</li>
                 <li><strong>Reference:</strong> {quote.booking_ref}</li>
               </ul>
             </div>

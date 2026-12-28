@@ -230,3 +230,14 @@ Live: production deploys READY on `peaceandafrova.com` (Cloudflare DNS only, Ver
 5. `npm audit fix` for dev-tooling advisories; about 289 ESLint errors (mostly `any`) do not block the build.
 6. Not built: Trip Companion (PWA, push, offline itinerary; needs `section-7-push-notifications.sql`) and Live Arrival tracking.
 7. Not tested against real Resend, WhatsApp or push services, or on real devices.
+
+## Journey estimate, draft quote and guest link (28 Dec 2026)
+
+Found from a real booking test:
+1. The instant estimate priced only 4 of 9 experiences, ignored a hotel the guest already had, party size, chauffeur and extra islands. Fixed: one shared `lib/estimator.ts` used by the form and the server. Rates marked "(set)" were already yours; the others are starting values to replace.
+2. The automatic draft quote saved no lines: `quotation_items` requires `vat_amount` and `total_line`, which the code omitted, and the error was swallowed. Fixed, and a failed draft is now reported in the admin email. The server rebuilds the estimate from the guest's choices and no longer trusts a price from the browser.
+3. Save in the Quote Builder created a new quote each time (`existing_ref` was ignored) and left the draft behind. Fixed: Save updates the same quote and gives a DRAFT- reference its client reference. A quote already accepted cannot be edited.
+4. The builder now shows which of the guest's choices are in the quote and which are missing, and asks before removing a line.
+5. The emailed link opened the sign-in-only hub. It now opens the proposal (`/portal/quote?ref=`) with no sign-in. The sign-in page gained "Email me a sign-in link" (no password) and returns the guest to the page they wanted. `/api/send-quote` refuses a DRAFT- reference.
+
+Open: replace the bank placeholders shown to guests (`[Your Bank Name - MCB / SBM]`, `[To be added]`); Supabase Redirect URLs must allow `https://peaceandafrova.com/portal/**`; Supabase's built-in email sender is rate limited, so connect Resend as custom SMTP before guests rely on sign-in links.

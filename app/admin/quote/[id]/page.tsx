@@ -329,10 +329,11 @@ export default function QuotationBuilder() {
           <div className="grid grid-cols-2 gap-6 text-sm text-gray-700">
             <div>
               <p className="font-medium text-[#1B4D3E] mb-1">Bank Transfer</p>
-              <p>Bank: [Your Bank Name - MCB / SBM]</p>
-              <p>Account Name: Peace and Afrova Group Ltd</p>
-              <p>Account No: [To be added]</p>
-              <p>SWIFT / BIC: [To be added]</p>
+              <p>Bank: Mauritius Commercial Bank (MCB)</p>
+              <p>Account Name: Peace and Afrova Group Company Ltd</p>
+              <p>Account No: 000456908943</p>
+              <p>SWIFT / BIC: MCBLMUMU</p>
+              <p>Account Currency: USD</p>
             </div>
             <div>
               <p className="font-medium text-[#1B4D3E] mb-1">Terms</p>

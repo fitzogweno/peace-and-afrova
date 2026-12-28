@@ -5,6 +5,7 @@ import { createClient } from '@supabase/supabase-js'
 import { Resend } from 'resend'
 import { rateLimit, clientIp } from '../../../lib/rate-limit'
 import { verifyTurnstile } from '../../../lib/turnstile'
+import { buildEstimate, sanitizeInput, toQuoteItems } from '../../../lib/estimator'
 
 export async function POST(req: Request) {
   const limited = await rateLimit(req, 'enquiry', 5, 3600)
@@ -70,56 +71,56 @@ export async function POST(req: Request) {
     if (enquiryError) throw enquiryError
 
     // =====================================================================
-    // 🧠 YC INNOVATION: INSTANT AUTO-QUOTE ENGINE
+    // DRAFT QUOTE: one line for every choice the guest made. The estimate is rebuilt here from their selections,
+    // never taken from the browser. The DRAFT- prefix cannot be accepted by the client (see /api/accept-quote).
     // =====================================================================
-    // The estimate comes from the browser, so it is only a starting point for the admin. It can never be accepted by the client
-    // (the DRAFT- prefix is rejected by /api/accept-quote) and must be a sane number.
-    const estimate = Number(data.draft_estimate_mur)
-    if (Number.isFinite(estimate) && estimate > 0 && estimate < 50_000_000 && data.draft_nights) {
-      try {
-        const draftRef = makeRef('DRAFT')
+    let draftSummary = 'No draft quotation could be generated. Please build one from the brief.'
+    try {
+      const est = buildEstimate(sanitizeInput(data.selections))
+      if (est.lines.length > 0) {
+        const items = toQuoteItems(est.lines)
+        const subtotal = Math.round(items.reduce((a, it) => a + it.sell_price * it.pax, 0) * 100) / 100
+        const vat = Math.round(subtotal * 0.15 * 100) / 100
+        const total = Math.round((subtotal + vat) * 100) / 100
 
-        // Calculate VAT (15% is included in the estimate, so we reverse-calculate subtotal)
-        const total = estimate;
-        const subtotal = total / 1.15;
-        const vat = total - subtotal;
-
-        // Create the Draft Quote
         const { data: draftQuote, error: quoteError } = await supabase
           .from('quotations')
           .insert({
-            booking_ref: draftRef,
+            booking_ref: makeRef('DRAFT'),
             enquiry_id: enquiry.id,
+            customer_id: customerId,
             travel_start: data.travel_start,
-            subtotal: subtotal,
-            vat: vat,
-            total: total,
+            subtotal, vat, total,
             currency: 'MUR',
             quote_status: 'Draft'
           })
           .select('id')
           .single()
-
         if (quoteError) throw quoteError
 
-        // Create a baseline line item so the Quote Builder opens cleanly
-        if (draftQuote && data.draft_accommodation) {
-          const numPax = parseInt(data.party_size.split(' ')[0]) || 2;
-          
-          await supabase.from('quotation_items').insert({
+        // vat_amount and total_line are required columns: leaving them out is what used to drop every line silently.
+        const { error: itemsError } = await supabase.from('quotation_items').insert(
+          items.map(it => ({
             quotation_id: draftQuote.id,
-            description: `Estimated Accommodation (${data.draft_nights} Nights) - ${data.draft_accommodation}`,
-            pax: numPax,
-            supplier_cost: (subtotal * 0.6) / numPax, // Rough DMC estimate for cost
-            sell_price: subtotal / numPax, // Sell price to match the subtotal
-          })
+            description: it.description,
+            pax: it.pax,
+            supplier_cost: it.supplier_cost,
+            sell_price: it.sell_price,
+            vat_amount: Math.round(it.sell_price * it.pax * 0.15 * 100) / 100,
+            total_line: Math.round(it.sell_price * it.pax * 100) / 100,
+          }))
+        )
+        if (itemsError) {
+          await supabase.from('quotations').delete().eq('id', draftQuote.id) // never leave an empty draft behind
+          throw itemsError
         }
-      } catch (autoQuoteError) {
-        // If the auto-quote fails, we log it but DO NOT fail the whole enquiry
-        console.error("Auto-Quote Generation Failed:", autoQuoteError)
+        draftSummary = `A draft quotation with ${items.length} line${items.length === 1 ? '' : 's'} (about Rs ${Math.round(total).toLocaleString('en-US')} incl. VAT) was prepared from the guest's choices.`
       }
+    } catch (autoQuoteError) {
+      // The enquiry itself is already saved, so a failed draft never loses the guest's request.
+      console.error("Auto-Quote Generation Failed:", autoQuoteError)
+      draftSummary = 'The automatic draft quotation FAILED. Build it by hand from the brief below.'
     }
-    // =====================================================================
 
     // 4. Send Email to YOU (Admin Alert)
     try {
@@ -137,8 +138,8 @@ export async function POST(req: Request) {
             <div style="background-color: #FAF7F0; padding: 15px; border-left: 4px solid #C9A961; margin: 20px 0;">
               <p style="margin: 0; white-space: pre-wrap;">${esc(data.interests)}</p>
             </div>
-            <p style="color: #3D8B8B; font-weight: bold;">✨ A Draft Quotation has been automatically generated for this enquiry.</p>
-            <a href="https://peaceandafrova.com/admin" style="background-color: #1B4D3E; color: white; padding: 10px 20px; text-decoration: none; display: inline-block;">Open Admin Dashboard</a>
+            <p style="color: #3D8B8B; font-weight: bold;">${esc(draftSummary)}</p>
+            <a href="https://peaceandafrova.com/admin/quote?id=${esc(enquiry.id)}" style="background-color: #1B4D3E; color: white; padding: 10px 20px; text-decoration: none; display: inline-block;">Open the Quote Builder</a>
           </div>
         `
       })

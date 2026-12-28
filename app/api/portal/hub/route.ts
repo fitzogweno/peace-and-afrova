@@ -1,6 +1,6 @@
 import { NextResponse, connection } from 'next/server'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
-import { getPortalUser, ownedQuotationId, one } from '../../../../lib/portal-auth'
+import { getPortalUser, ownedQuotationId, linkCustomerByEmail, one } from '../../../../lib/portal-auth'
 import { driverUnlocked } from '../../../../lib/driver-unlock'
 import { SHARING_STATUSES, LIVE_FRESH_SECONDS } from '../../../../lib/live-location'
 
@@ -42,6 +42,7 @@ export async function GET(req: Request) {
   const ref = (params.get('ref') || '').trim()
 
   const db = supabaseAdmin()
+  await linkCustomerByEmail(db, user) // a guest arriving from an email link has not opened the dashboard yet
   const quotationId = await ownedQuotationId(db, user.id, ref)
   if (!quotationId) return NextResponse.json({ error: 'Not found' }, { status: 404 })
   const noStore = { 'Cache-Control': 'no-store' }

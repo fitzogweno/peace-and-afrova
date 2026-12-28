@@ -15,6 +15,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'A valid client email and quote reference are required' }, { status: 400 })
     }
     
+    // A DRAFT- reference is internal and the portal refuses it, so the guest would get a dead link. Save the quote first.
+    if (body.quoteRef.startsWith('DRAFT-')) {
+      return NextResponse.json({ error: 'Save the quote first so it gets its client reference, then send it.' }, { status: 400 })
+    }
+
     // Default to English if no language provided
     const lang = body.language || 'EN'
     
@@ -29,8 +34,9 @@ export async function POST(req: Request) {
     const cta = lang === 'FR' ? "Voir Votre Proposition" : "View Your Proposal"
     const signoff = lang === 'FR' ? "Cordialement," : "Warm regards,"
 
-    // UPDATED: Now points to the Client Portal Hub
-    const clientPortalLink = `https://peaceandafrova.com/portal/hub?ref=${body.quoteRef}`
+    // The proposal opens straight from this link with no sign-in. The reference in the link is the guest's private key.
+    // Their portal account (pre-arrival forms, VIP pass) is optional and comes after they accept.
+    const clientPortalLink = `https://peaceandafrova.com/portal/quote?ref=${encodeURIComponent(body.quoteRef)}`
 
     const { error } = await resend.emails.send({
       from: 'Peace and Afrova <bookings@peaceandafrova.com>',
