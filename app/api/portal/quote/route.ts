@@ -15,12 +15,15 @@ export async function GET(req: Request) {
 
   const { data, error } = await supabaseAdmin()
     .from('quotations')
-    .select('*, enquiries ( customers (full_name) ), bookings ( service_credit )')
+    .select('*, enquiries ( customers (full_name) ), bookings ( service_credit ), quotation_items ( description, service_date, pax, total_line, created_at )')
     .eq('booking_ref', ref)
     .single()
   if (error || !data) {
     await rateLimit(req, 'portal-miss', 15, 3600) // count wrong references per visitor
     return NextResponse.json({ error: 'Not found' }, { status: 404 })
   }
+  // Guests see what they are paying for, never what it costs us: only these sell-side columns are selected above.
+  const q = data as any
+  q.quotation_items = (q.quotation_items || []).sort((a: any, b: any) => String(a.created_at).localeCompare(String(b.created_at))).map((i: any) => ({ description: i.description, service_date: i.service_date, pax: i.pax, total_line: i.total_line }))
   return NextResponse.json({ quote: data, guest_code: guestCode(ref) }, { headers: { 'Cache-Control': 'no-store' } })
 }

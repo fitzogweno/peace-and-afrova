@@ -21,6 +21,7 @@ function BuilderContent() {
   const [isSaving, setIsSaving] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [savedRef, setSavedRef] = useState('')
+  const [guestRequest, setGuestRequest] = useState('') // set while the guest's tailor request is still open
   const [today, setToday] = useState('')
   useEffect(() => { setToday(new Date().toLocaleDateString()) }, [])
   
@@ -65,7 +66,7 @@ function BuilderContent() {
       // 🧠 3. CHECK FOR EXISTING DRAFT QUOTE
       const { data: draftData } = await supabase
         .from('quotations')
-        .select(`id, booking_ref, quote_status, currency, quotation_items (*)`)
+        .select(`id, booking_ref, quote_status, currency, counter_offer_status, amendment_request, quotation_items (*)`)
         .eq('enquiry_id', enquiryId)
         .in('quote_status', ['Draft', 'Sent'])
         .order('created_at', { ascending: false })
@@ -74,6 +75,7 @@ function BuilderContent() {
 
       if (draftData) {
         setSavedRef(draftData.booking_ref)
+        if (draftData.counter_offer_status === 'Pending') setGuestRequest(draftData.amendment_request || 'The guest asked for changes.')
         if (draftData.currency) setQuoteCurrency(draftData.currency)
         if (draftData.quotation_items && draftData.quotation_items.length > 0) {
           const mappedItems = draftData.quotation_items.map((item: any) => ({
@@ -174,7 +176,11 @@ function BuilderContent() {
       method: 'POST',
       body: JSON.stringify({ quoteRef: savedRef, clientEmail: customerEmail, clientName: customerName, currency: quoteCurrency, language: 'EN' })
     })
-    if (res.ok) alert(`Proforma Invoice successfully sent to ${customerEmail}!`)
+    if (res.ok) {
+      const j = await res.json().catch(() => ({}))
+      if (j.tailored) { setGuestRequest(''); alert(`Tailored proposal sent to ${customerEmail}. Their request is now closed and they were alerted.`) }
+      else alert(`Proforma Invoice successfully sent to ${customerEmail}!`)
+    }
     else alert('Failed to send email.')
     setIsSending(false)
   }
@@ -212,6 +218,12 @@ function BuilderContent() {
           <button onClick={() => window.print()} className="flex items-center gap-2 border border-white/30 text-white px-6 py-2 text-sm font-medium hover:bg-white/10 transition"><Printer size={16} /> Print</button>
         </div>
       </nav>
+      {guestRequest && (
+        <div className="bg-amber-50 border-b border-amber-300 text-amber-900 px-6 py-3 text-sm print:hidden" role="status">
+          <strong>The guest asked for changes:</strong> {guestRequest}
+          <div className="text-xs mt-1">Edit the lines, press Save, then Send. Sending emails and alerts the guest with the updated total, and closes their request automatically.</div>
+        </div>
+      )}
 
       <main className="flex-1 max-w-5xl w-full mx-auto p-6 md:p-12 my-8 bg-white shadow-lg print:shadow-none print:my-0 print:p-0">
         

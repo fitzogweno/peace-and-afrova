@@ -6,6 +6,7 @@ import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { errMsg } from '../../../lib/errors'
 import { guestCode } from '../../../lib/guest-code'
+import { notifyProposalResult } from '../../../lib/proposal-update'
 
 export async function POST(req: Request) {
   const auth = await requireAdmin(req)
@@ -21,6 +22,18 @@ export async function POST(req: Request) {
     // A DRAFT- reference is internal and the portal refuses it, so the guest would get a dead link. Save the quote first.
     if (body.quoteRef.startsWith('DRAFT-')) {
       return NextResponse.json({ error: 'Save the quote first so it gets its client reference, then send it.' }, { status: 400 })
+    }
+
+    // If the guest asked for changes, sending the revised proposal IS the answer: they get the tailored-proposal email and alert,
+    // and the request closes itself. Nobody has to remember a second step.
+    const { data: open } = await supabaseAdmin().from('quotations').select('id, counter_offer_status').eq('booking_ref', body.quoteRef).maybeSingle()
+    if (open?.counter_offer_status === 'Pending') {
+      const told = await notifyProposalResult(open.id, 'updated')
+      if (!told.emailed) return NextResponse.json({ error: 'Email could not be sent. The guest request is still open.' }, { status: 500 })
+      await supabaseAdmin().from('quotations')
+        .update({ counter_offer_status: 'Accepted', quote_status: 'Sent', sent_at: new Date().toISOString(), recovery_email_sent_at: null })
+        .eq('id', open.id)
+      return NextResponse.json({ success: true, tailored: true })
     }
 
     // Default to English if no language provided

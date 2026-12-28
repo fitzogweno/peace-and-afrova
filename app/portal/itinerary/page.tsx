@@ -7,6 +7,7 @@ import QRCode from 'react-qr-code'
 import TripCompanion from '../../components/TripCompanion'
 import GuestCodeCard from '../../components/GuestCodeCard'
 import TripCountdown from '../../components/TripCountdown'
+import RouteMap from '../../components/RouteMap'
 import type { ScheduleChange } from '../../../lib/trip-countdown'
 
 function ItineraryContent() {
@@ -148,6 +149,7 @@ function ItineraryContent() {
       )}
       <div className="max-w-4xl mx-auto">
         <TripCountdown travelStart={booking.travel_start} paymentStatus={booking.payment_status} intakeSubmitted={booking.intake_submitted} change={change} />
+        <RouteMap bookingRef={booking.booking_ref} />
         <GuestCodeCard code={code} />
         <TripCompanion bookingRef={booking.booking_ref} savedAt={savedAt} />
       </div>

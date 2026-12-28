@@ -22,6 +22,7 @@ export async function sendGuestAck(o: {
   intro: string
   details: AckDetail[]
   button: { label: string; path: string }
+  footer?: string // replaces the closing line; the default says nothing more is needed
 }): Promise<boolean> {
   try {
     if (!o.to || !process.env.RESEND_API_KEY) return false
@@ -39,7 +40,7 @@ export async function sendGuestAck(o: {
         bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(o.name || 'guest')},</p>
           <p style="margin:0 0 14px 0;">${esc(o.intro)}</p>
           ${rows ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0;"><tr><td style="background:#FAF7F0;border-left:3px solid #C9A961;padding:14px 18px;font-size:14px;line-height:1.6;">${rows}</td></tr></table>` : ''}
-          <p style="margin:0;">Reference <strong style="color:#1B4D3E;">${esc(o.bookingRef)}</strong>. There is nothing else you need to do.</p>`,
+          <p style="margin:0;">Reference <strong style="color:#1B4D3E;">${esc(o.bookingRef)}</strong>. ${esc(o.footer || 'There is nothing else you need to do.')}</p>`,
         button: { label: o.button.label, url: `${SITE}${o.button.path}` },
         showSafetyBox: true,
         guestCode: guestCode(o.bookingRef),

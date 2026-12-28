@@ -48,3 +48,6 @@ next-env.d.ts
 .tc-fix.tgz
 .mc-patch.tgz
 .tl-patch.tgz
+
+.pm-patch.tgz
+.pu-patch.tgz

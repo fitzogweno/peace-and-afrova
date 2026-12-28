@@ -7,6 +7,10 @@
     {
       "path": "/api/cron/abandoned-quotes",
       "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/tailor-watch",
+      "schedule": "0 4 * * *"
     }
   ]
 }

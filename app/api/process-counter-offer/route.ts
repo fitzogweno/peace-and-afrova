@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireAdmin } from '../../../lib/auth-admin'
 import { supabaseAdmin } from '../../../lib/supabase-admin'
 import { MAX_COUNTER_DISCOUNT, round2 } from '../../../lib/pricing'
+import { notifyProposalResult } from '../../../lib/proposal-update'
 
 export async function POST(req: Request) {
   const auth = await requireAdmin(req)
@@ -38,7 +39,9 @@ export async function POST(req: Request) {
 
     const { error } = await supabase.from('quotations').update(update).eq('id', quoteId)
     if (error) throw error
-    return NextResponse.json({ success: true })
+    // The guest hears about the outcome automatically. If the email fails the admin is told, so nobody has to remember to write.
+    const told = await notifyProposalResult(quoteId, action === 'accept' ? 'updated' : 'declined')
+    return NextResponse.json({ success: true, emailed: told.emailed, pushed: told.pushed })
   } catch (error) {
     console.error('COUNTER OFFER ERROR:', error)
     return NextResponse.json({ error: 'Could not process the request' }, { status: 500 })

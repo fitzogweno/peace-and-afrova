@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { Handshake, AlertCircle, ShieldCheck } from 'lucide-react'
 import TripCompanion from '../../components/TripCompanion'
 import GuestCodeCard from '../../components/GuestCodeCard'
+import { formatQuoteMoney } from '../../../lib/quote-money'
 
 function PortalContent() {
   const searchParams = useSearchParams()
@@ -35,27 +36,7 @@ function PortalContent() {
     fetchQuote()
   }, [quoteRef])
 
-  const formatQuotePrice = (amountInMUR: number) => {
-    const curr = quote?.currency || 'MUR'
-    if (curr === 'MUR') return `Rs ${amountInMUR.toLocaleString()}`
-    
-    const rate = quote?.exchange_rate
-    
-    // Safety guard: If it's null, fallback to MUR to avoid displaying wrong foreign numbers
-    if (!rate || rate <= 0) {
-      console.warn('Missing exchange_rate for quote', quote?.booking_ref)
-      return `Rs ${amountInMUR.toLocaleString()}`
-    }
-
-    // SMART FIX: Math is Division because the rate is stored as 45/49
-    const converted = amountInMUR / rate
-    
-    return new Intl.NumberFormat('en-US', { 
-      style: 'currency', 
-      currency: curr, 
-      maximumFractionDigits: 0 
-    }).format(converted)
-  }
+  const formatQuotePrice = (amountInMUR: number) => formatQuoteMoney(amountInMUR, quote?.currency, quote?.exchange_rate)
 
   async function handleAccept() {
     setIsAccepting(true)
@@ -109,6 +90,9 @@ function PortalContent() {
   // Calculate the Adjusted Total
   const originalTotal = quote.total
   const adjustedTotal = originalTotal - serviceCredit
+  const lineItems: any[] = Array.isArray(quote.quotation_items) ? quote.quotation_items : []
+  const itemsSum = lineItems.reduce((a, it) => a + (Number(it.total_line) || 0), 0)
+  const discountAmt = Math.max(0, itemsSum - (Number(quote.subtotal) || itemsSum))
 
   const departureDate = quote.travel_start ? new Date(quote.travel_start) : new Date()
   const balanceDueDate = new Date(departureDate)
@@ -142,6 +126,43 @@ function PortalContent() {
         <GuestCodeCard code={code} />
         <TripCompanion bookingRef={quote.booking_ref} kind="quote" />
 
+        {quote.counter_offer_status === 'Pending' && (
+          <div className="mb-8 bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900" role="status">
+            <strong>We are tailoring your proposal.</strong> Your request is with our team. We will email you and send an alert the moment the updated proposal is ready, so there is nothing to do for now.
+          </div>
+        )}
+        {quote.counter_offer_status === 'Accepted' && quote.amendment_request && !paymentData && (
+          <div className="mb-8 bg-green-50 border border-green-200 p-4 text-sm text-green-900" role="status">
+            <strong>Updated following your request.</strong> The details and total below reflect the changes we made.
+          </div>
+        )}
+
+        {lineItems.length > 0 && (
+          <div className="mb-8 border border-[#E5DFD3]">
+            <div className="bg-[#1B4D3E] text-white px-5 py-3 text-xs tracking-[0.2em] uppercase">What is included</div>
+            <ul className="divide-y divide-[#E5DFD3]">
+              {lineItems.map((it: any, i: number) => (
+                <li key={i} className="px-5 py-3 flex justify-between gap-4 text-sm">
+                  <div>
+                    <div className="text-[#1A1A1A]">{it.description}</div>
+                    <div className="text-xs text-gray-500 mt-0.5">
+                      {it.service_date ? `${it.service_date} · ` : ''}{it.pax} {Number(it.pax) === 1 ? 'guest / unit' : 'guests / units'}
+                    </div>
+                  </div>
+                  <div className="font-medium text-[#1B4D3E] whitespace-nowrap">{formatQuotePrice(Number(it.total_line) || 0)}</div>
+                </li>
+              ))}
+            </ul>
+            <div className="bg-[#FAF7F0] px-5 py-4 text-sm space-y-1">
+              <div className="flex justify-between"><span className="text-gray-600">Services</span><span>{formatQuotePrice(itemsSum)}</span></div>
+              {discountAmt > 0.5 && <div className="flex justify-between text-green-700"><span>Discount</span><span>- {formatQuotePrice(discountAmt)}</span></div>}
+              <div className="flex justify-between"><span className="text-gray-600">VAT (15%)</span><span>{formatQuotePrice(Number(quote.vat) || 0)}</span></div>
+              {serviceCredit > 0 && <div className="flex justify-between text-green-700"><span>Service guarantee credit</span><span>- {formatQuotePrice(serviceCredit)}</span></div>}
+              <div className="flex justify-between pt-2 border-t border-[#E5DFD3] font-medium text-[#1B4D3E]"><span>Total</span><span>{formatQuotePrice(adjustedTotal)}</span></div>
+            </div>
+          </div>
+        )}
+
         {/* --- SERVICE GUARANTEE BANNER --- */}
         {serviceCredit > 0 && (
           <div className="bg-green-50 border border-green-200 p-4 mb-8 flex items-start gap-3 rounded-sm animate-in fade-in slide-in-from-top-4">
@@ -155,7 +176,7 @@ function PortalContent() {
           </div>
         )}
 
-        {!paymentData && !showAmendment && !offerSuccess && (
+        {!paymentData && !showAmendment && !offerSuccess && quote.counter_offer_status !== 'Pending' && (
           <div className="flex flex-col md:flex-row gap-4 justify-center mt-12">
             <button onClick={handleAccept} disabled={isAccepting} className="bg-[#1B4D3E] text-white px-8 py-4 text-sm tracking-widest uppercase hover:bg-[#2A6B58] transition disabled:opacity-50">
               {isAccepting ? 'PROCESSING...' : 'ACCEPT & PAY DEPOSIT'}

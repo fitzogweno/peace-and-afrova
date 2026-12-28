@@ -84,11 +84,15 @@ export default function AdminDashboard() {
 
   async function handleTailor(quoteId: string, action: 'accept' | 'decline', newTotal?: number) {
     const verb = action === 'accept' ? (newTotal ? 'update the price and mark this request as handled' : 'mark this request as handled') : 'decline this request'
-    if (!confirm(`Are you sure you want to ${verb}? The guest can accept the proposal again once it is handled.`)) return
+    if (!confirm(`Are you sure you want to ${verb}? The guest is emailed automatically and can accept the proposal again once it is handled.`)) return
     setBusyQuote(quoteId)
     try {
       const res = await adminFetch('/api/process-counter-offer', { method: 'POST', body: JSON.stringify({ quoteId, action, newTotal }) })
-      if (res.ok) setTailorRequests((list) => list.filter((q) => q.id !== quoteId))
+      if (res.ok) {
+        setTailorRequests((list) => list.filter((q) => q.id !== quoteId))
+        const j = await res.json().catch(() => ({}))
+        if (j.emailed === false) alert('Request closed, but the email to the guest could not be sent. Please contact the guest directly.')
+      }
       else alert((await res.json().catch(() => ({}))).error || 'Could not process the request.')
     } catch {
       alert('Could not process the request.')

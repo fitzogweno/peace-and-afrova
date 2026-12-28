@@ -309,3 +309,20 @@ Open: replace the bank placeholders shown to guests (`[Your Bank Name - MCB / SB
 ### Tailor requests now show on the admin dashboard (28 Dec 2026)
 
 - A guest's "Tailor this proposal" request was saved but only visible on the Operations & Bookings page, which lists paid bookings. A proposal that is not accepted yet never appears there, and Pending requests also block the guest from accepting. The admin dashboard now has a red card per pending request (client, reference, wording, quoted total) with Open quote, Adjust price, Mark handled and Decline. Handling it lets the guest accept again.
+
+## Full proposal breakdown, USD total fix and airport route map
+- `app/api/portal/quote/route.ts`: the guest proposal now includes the quote lines (description, service date, guests, line total). Whitelisted fields only, so `supplier_cost`, `sell_price` and `vat_amount` never leave the server.
+- `app/portal/quote/page.tsx`: new "What is included" list with services, discount, VAT, service credit and total.
+- Currency bug: the builder stores `exchange_rate` as MUR to foreign (0.021079 for USD) but the guest page divided by it, so a USD proposal showed about 4.35 million. It now multiplies. Older quotes that stored foreign to MUR (rate above 1 for USD, EUR, GBP) still divide.
+- Live data check for `PA-2026-RVQP833P`: the database total did change after the adjustment (90,034.51 to 91,752.72 MUR, babysitting line added, 1 percent discount). The page was showing it wrongly, not the builder saving wrongly.
+- `lib/route-estimate.ts`, `app/api/portal/route/route.ts`, `app/components/RouteMap.tsx`: airport to stay drive estimate on the itinerary. Hotel is looked up on OpenStreetMap Nominatim, the road route comes from OSRM (both free, server side only, so the CSP is unchanged). If either fails it falls back to a straight-line estimate marked "rough estimate". Guests with no hotel on file pick an area. Drawn as an offline SVG, with Google Maps, Waze and Apple Maps links, and cached on the phone.
+- Not tested against the live OSRM and Nominatim services (the sandbox cannot reach them): response shapes follow their public docs and are covered by mocks.
+
+## Tailor requests answer themselves (28 Dec 2026)
+- `lib/proposal-update.ts`: `notifyProposalResult` emails the guest (address from our records, with their security code and a link to the proposal) and sends a push alert if they turned alerts on. Outcomes: updated, or declined (polite reply, original quote stands).
+- `app/api/send-quote/route.ts`: pressing Send on a quote with an open request IS the reply. The guest gets the "tailored proposal is ready" email and alert, the request closes (`counter_offer_status` Accepted), `sent_at` is refreshed and the abandoned-quote clock restarts. If the email fails, the request stays open and the admin sees an error.
+- `app/api/process-counter-offer/route.ts` and `app/admin/page.tsx`: Mark handled, Adjust price and Decline now email the guest as well, and the dashboard warns if that email could not be sent.
+- `app/admin/quote/ClientBuilder.tsx`: amber banner with the guest's request while one is open.
+- `app/portal/quote/page.tsx`: while a request is open the guest sees "We are tailoring your proposal" and the Accept and Tailor buttons are hidden (the server already refused acceptance). After it closes they see "Updated following your request". Price formatting moved to `lib/quote-money.ts`, shared with the email.
+- `app/api/cron/tailor-watch/route.ts` and `vercel.json`: 04:00 UTC (08:00 Mauritius) each day, one email to the admin listing any request still open. Stops by itself once closed. Needs the existing `CRON_SECRET`; uses `ADMIN_ALERT_EMAIL` or hello@peaceandafrova.com.
+- Tested with mocks: 14 API checks, 5 browser checks, and the earlier dashboard test still passes. Not tested: real Resend delivery and a real phone push for this alert.
