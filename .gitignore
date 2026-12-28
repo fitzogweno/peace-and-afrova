@@ -43,3 +43,5 @@ next-env.d.ts
 # scratch checksum file
 .devsha.tmp
 .lint-patch.tgz
+.tc-patch.tgz
+.gc-patch.tgz

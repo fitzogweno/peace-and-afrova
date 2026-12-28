@@ -3,6 +3,7 @@ import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { getPortalUser, ownedQuotationId, linkCustomerByEmail, one } from '../../../../lib/portal-auth'
 import { driverUnlocked } from '../../../../lib/driver-unlock'
 import { SHARING_STATUSES, LIVE_FRESH_SECONDS } from '../../../../lib/live-location'
+import { guestCode } from '../../../../lib/guest-code'
 
 // The guest sees only these columns of their next service. Cost, supplier, driver phone and internal status stay on the server.
 const PASS_COLUMNS = 'id, service_description, pickup_time, driver_name, vehicle_plate'
@@ -64,5 +65,5 @@ export async function GET(req: Request) {
 
   const live = await liveFor(db, nextService?.id, travelStart)
 
-  return NextResponse.json({ quote, booking, nextService, live, requests: requests || [] }, { headers: noStore })
+  return NextResponse.json({ quote, booking, nextService, live, requests: requests || [], guest_code: guestCode(ref) }, { headers: noStore })
 }

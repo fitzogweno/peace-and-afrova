@@ -4,6 +4,8 @@ import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Printer, MapPin, CheckCircle, Clock, Compass, Phone, Mail, Car, CloudSun, MessageCircle, Lock, ShieldCheck, Sparkles, Utensils, PartyPopper, Send, X } from 'lucide-react'
 import QRCode from 'react-qr-code'
+import TripCompanion from '../../components/TripCompanion'
+import GuestCodeCard from '../../components/GuestCodeCard'
 
 function ItineraryContent() {
   const searchParams = useSearchParams()
@@ -13,6 +15,9 @@ function ItineraryContent() {
   const [loading, setLoading] = useState(true)
   const [weather, setWeather] = useState<any>(null)
   const [isDriverUnlocked, setIsDriverUnlocked] = useState(false)
+  const [savedAt, setSavedAt] = useState<number | null>(null)
+  const [code, setCode] = useState('')
+  const [offline, setOffline] = useState(false)
 
   // --- UPSELL / REQUEST STATE ---
   const [showRequestModal, setShowRequestModal] = useState(false)
@@ -35,13 +40,37 @@ function ItineraryContent() {
         console.error("Failed to load weather", err)
       }
     }
+    const cacheKey = `pa-itinerary:${quoteRef}`
     async function fetchBooking() {
-      const res = await fetch(`/api/portal/itinerary?ref=${encodeURIComponent(quoteRef)}`, { cache: 'no-store' })
-      if (res.ok) {
-        const { booking: data, driverUnlocked } = await res.json()
-        setBooking(data)
-        fetchWeather(data)
-        setIsDriverUnlocked(!!driverUnlocked) // decided by the server; driver details are not sent before the unlock date
+      try {
+        const res = await fetch(`/api/portal/itinerary?ref=${encodeURIComponent(quoteRef)}`, { cache: 'no-store' })
+        if (res.ok) {
+          const { booking: data, driverUnlocked, guest_code } = await res.json()
+          setBooking(data)
+          setCode(guest_code || '')
+          fetchWeather(data)
+          setIsDriverUnlocked(!!driverUnlocked) // decided by the server; driver details are not sent before the unlock date
+          // Saved on this device so the trip still opens with no signal (Trip Companion).
+          try { localStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), booking: data, driverUnlocked: !!driverUnlocked, guestCode: guest_code || '' })) } catch { /* storage full or blocked */ }
+          try { setSavedAt(Date.now()) } catch { /* ignore */ }
+        } else if (res.status >= 500) {
+          throw new Error('server unavailable')
+        } else {
+          try { localStorage.removeItem(cacheKey) } catch { /* ignore */ } // not found any more: do not keep an old copy
+        }
+      } catch {
+        // No signal or the server is down: show the last saved copy, clearly marked.
+        try {
+          const raw = localStorage.getItem(cacheKey)
+          if (raw) {
+            const saved = JSON.parse(raw)
+            setBooking(saved.booking)
+            setIsDriverUnlocked(!!saved.driverUnlocked)
+            setCode(saved.guestCode || '')
+            setSavedAt(saved.savedAt || null)
+            setOffline(true)
+          }
+        } catch { /* no usable copy */ }
       }
       setLoading(false)
     }
@@ -105,6 +134,16 @@ function ItineraryContent() {
         <button onClick={() => window.print()} className="flex items-center gap-2 bg-[#1B4D3E] text-white px-6 py-3 text-sm uppercase tracking-widest hover:bg-[#C9A961] hover:text-[#1B4D3E] transition">
           <Printer size={16} /> Print / Save as PDF
         </button>
+      </div>
+
+      {offline && (
+        <div className="max-w-4xl mx-auto mb-4 bg-amber-50 border border-amber-200 text-amber-800 text-sm p-3 print:hidden" role="status">
+          You are offline. This is the copy saved on {savedAt ? new Date(savedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'this phone'}. Times and driver details may have changed since.
+        </div>
+      )}
+      <div className="max-w-4xl mx-auto">
+        <GuestCodeCard code={code} />
+        <TripCompanion bookingRef={booking.booking_ref} savedAt={savedAt} />
       </div>
 
       <div className="max-w-4xl mx-auto bg-white shadow-xl border border-[#E5DFD3] print:shadow-none print:border-none p-8 md:p-12">

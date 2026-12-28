@@ -3,8 +3,10 @@ import { Resend } from 'resend'
 import { sendWhatsAppMessage } from './whatsapp'
 import { esc } from './html'
 import { emailLayout } from './email-layout'
+import { sendTripPush } from './push'
 import { scheduledPickupMs, mauritiusToday } from './service-guarantee'
 import { errMsg } from './errors'
+import { guestCode } from './guest-code'
 
 const TZ = 'Indian/Mauritius'
 const MIN_CHANGE_MINUTES = 15      // ignore flight-time noise smaller than this
@@ -161,6 +163,16 @@ export async function checkBooking(db: SupabaseClient, quotation: any, flightOve
       }).catch((e) => console.error('Driver email failed', e))
     }
 
+    // Trip Companion alert on the guest's phone (does nothing unless they turned alerts on).
+    if (delay >= CLIENT_NOTIFY_MINUTES && !backOnTime) {
+      await sendTripPush(quotation.booking_ref, {
+        title: 'Your arrival time has changed',
+        body: `Flight ${flightNumber} is now expected at ${eta}. We have already adjusted your chauffeur.`,
+        url: `/portal/itinerary?ref=${encodeURIComponent(quotation.booking_ref)}`,
+        tag: 'flight-delay',
+      })
+    }
+
     if (customer?.email && process.env.RESEND_API_KEY && delay >= CLIENT_NOTIFY_MINUTES && !backOnTime) {
       await new Resend(process.env.RESEND_API_KEY).emails.send({
         from: 'Peace and Afrova <concierge@peaceandafrova.com>', to: [customer.email],
@@ -171,6 +183,7 @@ export async function checkBooking(db: SupabaseClient, quotation: any, flightOve
           bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(customer.full_name)},</p>
             <p style="margin:0 0 14px 0;">We can see that flight ${esc(flightNumber)} is now expected at <strong style="color:#1B4D3E;">${esc(eta)}</strong>. We have already adjusted your chauffeur, so there is nothing you need to do.</p>
             <p style="margin:0;">Your driver will be waiting for you when you arrive.</p>`,
+          guestCode: guestCode(quotation.booking_ref),
         }),
       }).catch((e) => console.error('Client email failed', e))
     }

@@ -18,6 +18,8 @@ const FOOTER = {
     safe: 'Peace and Afrova will never ask for your password, card details or a bank transfer to a new account by email. Genuine emails come only from an address ending @peaceandafrova.com.',
     safeTitle: 'Stay safe',
     fallback: 'If the button does not work, copy this link into your browser:',
+    codeTitle: 'Your security code',
+    codeText: 'Every genuine email and alert about this booking shows this code. If a message about your booking does not, do not pay or reply. Write to hello@peaceandafrova.com instead.',
   },
   FR: {
     auto: 'Ceci est un message automatique. Merci de ne pas y répondre. Pour toute aide, écrivez à',
@@ -26,6 +28,8 @@ const FOOTER = {
     safe: "Peace and Afrova ne vous demandera jamais votre mot de passe, vos données de carte ou un virement vers un nouveau compte par e-mail. Les messages authentiques proviennent uniquement d'une adresse se terminant par @peaceandafrova.com.",
     safeTitle: 'Restez prudent',
     fallback: "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
+    codeTitle: 'Votre code de sécurité',
+    codeText: "Chaque message authentique concernant cette réservation affiche ce code. S'il est absent, ne payez pas et ne répondez pas. Écrivez-nous à hello@peaceandafrova.com.",
   },
 } as const
 
@@ -38,6 +42,7 @@ export type EmailOptions = {
   afterButtonHtml?: string   // small print under the button
   showFallbackLink?: boolean // print the raw link under the button
   showSafetyBox?: boolean    // the "Stay safe" panel (on by default for sign-in emails)
+  guestCode?: string         // the booking's security code (lib/guest-code.ts); shown in its own panel when given
 }
 
 export function emailLayout(o: EmailOptions): string {
@@ -50,6 +55,14 @@ export function emailLayout(o: EmailOptions): string {
         </table>` : ''
   const fallback = o.button && o.showFallbackLink ? `
         <p style="margin:18px 0 0 0;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted};">${esc(L.fallback)}<br><a href="${esc(o.button.url)}" style="color:${C.green};word-break:break-all;">${esc(o.button.url)}</a></p>` : ''
+  const code = o.guestCode ? `
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:28px;">
+          <tr><td style="background:${C.warn};border-left:3px solid ${C.green};padding:16px 18px;">
+            <p style="margin:0 0 6px 0;font-family:${SANS};font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${C.green};">${esc(L.codeTitle)}</p>
+            <p style="margin:0 0 8px 0;font-family:'Courier New',Courier,monospace;font-size:22px;letter-spacing:4px;font-weight:700;color:${C.green};">${esc(o.guestCode)}</p>
+            <p style="margin:0;font-family:${SANS};font-size:13px;line-height:1.6;color:#4A4A4A;">${esc(L.codeText)}</p>
+          </td></tr>
+        </table>` : ''
   const safety = o.showSafetyBox ? `
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:32px;">
           <tr><td style="background:${C.warn};border-left:3px solid ${C.gold};padding:16px 18px;">
@@ -78,7 +91,7 @@ export function emailLayout(o: EmailOptions): string {
       <tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;padding:40px 40px 36px 40px;border-left:1px solid ${C.line};border-right:1px solid ${C.line};">
         <h1 style="margin:0 0 18px 0;font-family:${SERIF};font-size:26px;line-height:1.25;font-weight:normal;color:${C.green};">${esc(o.heading)}</h1>
         <div style="font-family:${SANS};font-size:15px;line-height:1.7;color:${C.ink};">${o.bodyHtml}</div>${button}${o.afterButtonHtml ? `
-        <div style="font-family:${SANS};font-size:13px;line-height:1.6;color:${C.muted};">${o.afterButtonHtml}</div>` : ''}${fallback}${safety}
+        <div style="font-family:${SANS};font-size:13px;line-height:1.6;color:${C.muted};">${o.afterButtonHtml}</div>` : ''}${fallback}${code}${safety}
       </td></tr>
       <tr><td style="padding:24px 40px 8px 40px;border:1px solid ${C.line};border-top:0;background:#FFFFFF;">
         <p style="margin:0;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted};">${esc(L.auto)} <a href="mailto:hello@peaceandafrova.com" style="color:${C.green};">hello@peaceandafrova.com</a>.</p>

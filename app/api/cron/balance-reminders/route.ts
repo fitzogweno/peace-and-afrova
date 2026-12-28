@@ -5,6 +5,8 @@ import { esc } from '../../../../lib/html'
 import { emailLayout } from '../../../../lib/email-layout'
 import { BALANCE_DUE_DAYS } from '../../../../lib/pricing'
 import { errMsg } from '../../../../lib/errors'
+import { guestCode } from '../../../../lib/guest-code'
+import { sendTripPush } from '../../../../lib/push'
 
 export async function GET(request: Request) {
   const authHeader = request.headers.get('authorization')
@@ -72,7 +74,15 @@ export async function GET(request: Request) {
           button: { label: 'Go to your portal', url: `https://peaceandafrova.com/portal/hub?ref=${encodeURIComponent(booking.booking_ref)}` },
           afterButtonHtml: 'You will be asked to sign in. Choose "Email me a sign-in link" and use the email address you gave us. No password is needed.',
           showSafetyBox: true,
+          guestCode: guestCode(booking.booking_ref),
         }),
+      })
+
+      await sendTripPush(booking.booking_ref, {
+        title: 'Your final balance is due',
+        body: `Trip ${booking.booking_ref} departs in ${BALANCE_DUE_DAYS} days. Tap to complete your payment.`,
+        url: `/portal/hub?ref=${encodeURIComponent(booking.booking_ref)}`,
+        tag: 'balance-due',
       })
 
       const { error: markErr } = await supabase

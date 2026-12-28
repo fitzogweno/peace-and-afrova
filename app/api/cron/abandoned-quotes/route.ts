@@ -4,6 +4,8 @@ import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { esc } from '../../../../lib/html'
 import { emailLayout } from '../../../../lib/email-layout'
 import { errMsg } from '../../../../lib/errors'
+import { guestCode } from '../../../../lib/guest-code'
+import { sendTripPush } from '../../../../lib/push'
 
 export async function GET(request: Request) {
   const authHeader = request.headers.get('authorization')
@@ -63,7 +65,16 @@ export async function GET(request: Request) {
           button: { label: 'Review your proposal', url: `https://peaceandafrova.com/portal/quote?ref=${encodeURIComponent(quote.booking_ref)}` },
           afterButtonHtml: 'Questions? Message us on WhatsApp or write to hello@peaceandafrova.com. This link opens your proposal directly, with no account needed.',
           showSafetyBox: true,
+          guestCode: guestCode(quote.booking_ref),
         }),
+      })
+
+      // Same reminder on the guest's phone if they turned alerts on from the proposal page. Never blocks the email.
+      await sendTripPush(quote.booking_ref, {
+        title: 'Your proposal is still waiting',
+        body: `Proposal ${quote.booking_ref} is ready to review. Tap to open it.`,
+        url: `/portal/quote?ref=${encodeURIComponent(quote.booking_ref)}`,
+        tag: 'quote-reminder',
       })
 
       await supabase.from('quotations').update({ recovery_email_sent_at: new Date().toISOString() }).eq('id', (quote as any).id)

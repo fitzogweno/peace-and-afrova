@@ -7,6 +7,8 @@ import { supabase } from '../../utils/supabase'
 import { FileText, Map, CheckCircle, Download, ArrowRight, ConciergeBell, X, Info, UserCheck, LogOut, Palette, UploadCloud } from 'lucide-react'
 import { adminFetch } from '../../../lib/admin-fetch'
 import VIPPass from '../../components/VIPPass'
+import TripCompanion from '../../components/TripCompanion'
+import GuestCodeCard from '../../components/GuestCodeCard'
 import LiveArrivalCard, { type LivePosition } from '../../components/LiveArrivalCard'
 
 function HubContent() {
@@ -15,6 +17,7 @@ function HubContent() {
   const quoteRef = searchParams.get('ref') || ''
 
   const [quote, setQuote] = useState<any>(null)
+  const [code, setCode] = useState('')
   const [booking, setBooking] = useState<any>(null)
   const [nextService, setNextService] = useState<any>(null) // For VIP Pass
   const [conciergeRequests, setConciergeRequests] = useState<any[]>([])
@@ -55,8 +58,9 @@ function HubContent() {
       // 2. One server call: it checks that this signed-in customer owns the quote before returning anything.
       const res = await adminFetch(`/api/portal/hub?ref=${encodeURIComponent(quoteRef)}`)
       if (res.ok) {
-        const { quote: quoteData, booking: bookingData, nextService: passService, live: livePos, requests: reqs } = await res.json()
+        const { quote: quoteData, booking: bookingData, nextService: passService, live: livePos, requests: reqs, guest_code } = await res.json()
         setQuote(quoteData)
+        setCode(guest_code || '')
         
         if (bookingData) {
           setBooking(bookingData)
@@ -231,6 +235,9 @@ function HubContent() {
             </button>
           </div>
         </div>
+
+        <GuestCodeCard code={code} />
+        <TripCompanion bookingRef={quote.booking_ref} />
 
         {/* ✨ NEW: DIGITAL VIP PASS ✨ */}
         {isDepositPaid && (

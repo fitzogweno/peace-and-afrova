@@ -273,3 +273,20 @@ Open: replace the bank placeholders shown to guests (`[Your Bank Name - MCB / SB
 - Bug found and fixed on the way: the guest itinerary weather card always used Mauritius, because it read the destination before the booking had loaded.
 - Kept as warnings (not errors) in `eslint.config.mjs`: `no-explicit-any` (146, Supabase rows are untyped; the proper fix is a generated, typed Supabase client) and `set-state-in-effect` (19, load-on-open pattern). `<img>` warnings (19) are left: images come from Unsplash and Cloudinary.
 - Re-tested on the new versions: type check, production build, 21 careers checks, 19 policy pages with zero CSP violations, 19 guest and admin checks, 16 Live Arrival checks, journey form and magic-link browser tests.
+
+## Trip Companion (28 Dec 2026)
+
+- Installable app: `app/manifest.ts` (standalone, brand colours), icons in `public/icons/` and `app/apple-icon.png` cut from the square logo. Guests see an "Add to your home screen" button (Android and desktop) or the Share-sheet instruction (iPhone).
+- Offline itinerary: `public/sw.js` keeps the guest portal pages and static files; the itinerary page also saves the last loaded booking on the device and, with no signal, shows it with a clear "You are offline" banner. A booking that no longer exists is never served from the saved copy.
+- Push alerts (free, `web-push` library, no third-party service): guests turn them on from the Trip Companion card on the itinerary and hub pages. Alerts sent: flight delay (from the flight watch) and "Your driver is on the way" (first shared position of a trip). Dead devices are removed automatically; at most 5 devices per booking.
+- Database: `supabase/section-7-push-notifications.sql` (`push_subscriptions`, row security on, no policies: server only).
+- Needs two environment variables in Vercel: `NEXT_PUBLIC_VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` (generate with `npx web-push generate-vapid-keys`). Optional: `VAPID_SUBJECT` (defaults to `mailto:hello@peaceandafrova.com`). Without them the alerts button is hidden and nothing else changes.
+- Tested: 14 push API checks (subscribe, validation, real encrypted and signed delivery to a local push endpoint, 410 clean-up, device limit, unsubscribe, driver first-position alert only once), browser test of the card, service worker and offline itinerary, plus all earlier suites. Not tested: real phones, real push services (Google, Apple), iOS home-screen install.
+
+## Quote and payment alerts, guest security code (28 Dec 2026)
+
+- Idea taken from how Jumia uses web push to win back abandoned carts (web.dev case study). The Trip Companion card now also appears on the proposal page ("Remind me about my proposal"). The abandoned-quote and balance-reminder jobs send a phone alert next to the email for guests who turned it on. The email stays the fallback. Same `push_subscriptions` table and keys, no database change. A quote reference (not only a booking) can now subscribe, with the same credential the proposal page already uses.
+- Security code: `lib/guest-code.ts` works out a short code per booking (for example `K7M-Q4R`) from the reference with a server secret, so nothing is stored. It is shown on the proposal, itinerary and hub pages and printed in the quote, abandoned-quote, balance-reminder, balance-received, update and flight-delay emails and in every push alert. A message about a booking without the code is not from us.
+- The secret is `GUEST_CODE_SECRET`, or the Supabase service key if that is not set. Optional: set `GUEST_CODE_SECRET` in Vercel (Sensitive) so the codes do not change if the service key is ever rotated. Changing it changes every guest's code.
+- Not covered: sign-in emails sent by Supabase itself (no booking to attach a code to), the driver and admin-only emails, send-amendment, concierge and partner emails.
+- Tested: 15 checks on the new paths (codes stable and different per booking, proposal subscribe, real encrypted alerts decrypted and read back, both cron emails and pushes carry the code, no repeat sends) plus all earlier suites. Not tested: real phones and push services.

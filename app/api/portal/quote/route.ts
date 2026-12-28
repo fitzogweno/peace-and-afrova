@@ -1,6 +1,7 @@
 import { NextResponse, connection } from 'next/server'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { rateLimit } from '../../../../lib/rate-limit'
+import { guestCode } from '../../../../lib/guest-code'
 
 // The emailed link carries the quote reference, which acts as the client's key (8 random characters for new quotes).
 export async function GET(req: Request) {
@@ -21,5 +22,5 @@ export async function GET(req: Request) {
     await rateLimit(req, 'portal-miss', 15, 3600) // count wrong references per visitor
     return NextResponse.json({ error: 'Not found' }, { status: 404 })
   }
-  return NextResponse.json({ quote: data }, { headers: { 'Cache-Control': 'no-store' } })
+  return NextResponse.json({ quote: data, guest_code: guestCode(ref) }, { headers: { 'Cache-Control': 'no-store' } })
 }

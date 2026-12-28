@@ -4,6 +4,7 @@ import { emailLayout } from '../../../lib/email-layout'
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { errMsg } from '../../../lib/errors'
+import { guestCode } from '../../../lib/guest-code'
 
 export async function POST(req: Request) {
   const auth = await requireAdmin(req)
@@ -33,6 +34,7 @@ export async function POST(req: Request) {
         bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(clientName)},</p><p style="margin:0;">${messageMap[updateType] || 'There is an update on your trip.'}</p>`,
         button: { label: 'View your updated itinerary', url: `https://peaceandafrova.com/portal/quote?ref=${encodeURIComponent(bookingRef)}` },
         showSafetyBox: true,
+        guestCode: guestCode(bookingRef),
       }),
     })
 

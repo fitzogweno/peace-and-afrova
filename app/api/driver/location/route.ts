@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { isUuid } from '../../../../lib/html'
 import { rateLimit } from '../../../../lib/rate-limit'
+import { sendTripPush } from '../../../../lib/push'
 import { SHARING_STATUSES, LIVE_PURGE_HOURS, parsePoint } from '../../../../lib/live-location'
 
 const noStore = { 'Cache-Control': 'no-store' }
@@ -17,7 +18,7 @@ export async function POST(req: Request) {
     if (!isUuid(token)) return NextResponse.json({ error: 'Not found' }, { status: 404, headers: noStore })
     const db = supabaseAdmin()
 
-    const { data: job } = await db.from('supplier_bookings').select('id, job_status').eq('access_token', token).maybeSingle()
+    const { data: job } = await db.from('supplier_bookings').select('id, job_status, quotation_id').eq('access_token', token).maybeSingle()
     if (!job) return NextResponse.json({ error: 'Not found' }, { status: 404, headers: noStore })
 
     if (body.stop === true) {
@@ -34,12 +35,27 @@ export async function POST(req: Request) {
     const point = parsePoint(body)
     if (!point) return NextResponse.json({ error: 'Invalid position' }, { status: 400, headers: noStore })
 
+    // The first position of a trip means the driver has just set off: that is the moment worth an alert on the guest's phone.
+    const { data: already } = await db.from('driver_locations').select('supplier_booking_id').eq('supplier_booking_id', job.id).maybeSingle()
+
     const { error } = await db.from('driver_locations').upsert({
       supplier_booking_id: job.id,
       ...point,
       recorded_at: new Date().toISOString(),
     })
     if (error) throw error
+
+    if (!already && job.quotation_id) {
+      const { data: q } = await db.from('quotations').select('booking_ref').eq('id', job.quotation_id).maybeSingle()
+      if (q?.booking_ref) {
+        await sendTripPush(q.booking_ref, {
+          title: 'Your driver is on the way',
+          body: 'Open your itinerary to see where they are.',
+          url: `/portal/hub?ref=${encodeURIComponent(q.booking_ref)}`,
+          tag: 'driver-on-the-way',
+        })
+      }
+    }
 
     // Housekeeping: now and then remove leftovers from jobs that never stopped sharing.
     if (Math.random() < 0.05) {

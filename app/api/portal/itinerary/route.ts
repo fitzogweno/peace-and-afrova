@@ -2,6 +2,7 @@ import { NextResponse, connection } from 'next/server'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { driverUnlocked } from '../../../../lib/driver-unlock'
 import { rateLimit } from '../../../../lib/rate-limit'
+import { guestCode } from '../../../../lib/guest-code'
 
 export async function GET(req: Request) {
   await connection() // request-time only: never prerender at build (the limiter below catches errors)
@@ -39,5 +40,5 @@ export async function GET(req: Request) {
       id: s.id, service_description: s.service_description, confirmation_number: s.confirmation_number,
     }))
   }
-  return NextResponse.json({ booking: data, driverUnlocked: unlocked }, { headers: { 'Cache-Control': 'no-store' } })
+  return NextResponse.json({ booking: data, driverUnlocked: unlocked, guest_code: guestCode(ref) }, { headers: { 'Cache-Control': 'no-store' } })
 }

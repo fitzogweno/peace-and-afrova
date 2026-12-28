@@ -4,12 +4,15 @@ import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Handshake, AlertCircle, ShieldCheck } from 'lucide-react'
+import TripCompanion from '../../components/TripCompanion'
+import GuestCodeCard from '../../components/GuestCodeCard'
 
 function PortalContent() {
   const searchParams = useSearchParams()
   const quoteRef = searchParams.get('ref') || ''
 
   const [quote, setQuote] = useState<any>(null)
+  const [code, setCode] = useState('')
   const [loading, setLoading] = useState(true)
   const [isAccepting, setIsAccepting] = useState(false)
   const [paymentData, setPaymentData] = useState<any>(null)
@@ -26,7 +29,7 @@ function PortalContent() {
     async function fetchQuote() {
       // Fetching the service_credit from the linked bookings table
       const res = await fetch(`/api/portal/quote?ref=${encodeURIComponent(quoteRef)}`, { cache: 'no-store' })
-      if (res.ok) setQuote((await res.json()).quote)
+      if (res.ok) { const j = await res.json(); setQuote(j.quote); setCode(j.guest_code || '') }
       setLoading(false)
     }
     fetchQuote()
@@ -135,6 +138,9 @@ function PortalContent() {
             <div className="text-2xl font-serif text-[#1B4D3E]">{formatQuotePrice(adjustedTotal)}</div>
           </div>
         </div>
+
+        <GuestCodeCard code={code} />
+        <TripCompanion bookingRef={quote.booking_ref} kind="quote" />
 
         {/* --- SERVICE GUARANTEE BANNER --- */}
         {serviceCredit > 0 && (

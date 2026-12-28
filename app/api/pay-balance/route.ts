@@ -4,6 +4,7 @@ import { requireAdmin } from '../../../lib/auth-admin'
 import { supabaseAdmin } from '../../../lib/supabase-admin'
 import { esc } from '../../../lib/html'
 import { emailLayout } from '../../../lib/email-layout'
+import { guestCode } from '../../../lib/guest-code'
 
 // Admin records that the final balance has been received. Previously anyone could call this and mark a trip Paid.
 export async function POST(req: Request) {
@@ -48,6 +49,7 @@ export async function POST(req: Request) {
             </td></tr></table>`,
           button: { label: 'View your final itinerary', url: `https://peaceandafrova.com/portal/itinerary?ref=${encodeURIComponent(ref)}` },
           showSafetyBox: true,
+          guestCode: guestCode(ref),
         }),
       })
     }

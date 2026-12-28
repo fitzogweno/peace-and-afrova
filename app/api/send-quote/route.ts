@@ -5,6 +5,7 @@ import { emailLayout } from '../../../lib/email-layout'
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { errMsg } from '../../../lib/errors'
+import { guestCode } from '../../../lib/guest-code'
 
 export async function POST(req: Request) {
   const auth = await requireAdmin(req)
@@ -50,6 +51,7 @@ export async function POST(req: Request) {
         ? "Ce lien s'ouvre directement, sans compte ni mot de passe. Gardez-le privé : il donne accès à votre proposition."
         : 'This link opens your proposal directly, with no account or password. Please keep it private, as it gives access to your proposal.',
       showFallbackLink: false, showSafetyBox: true,
+      guestCode: guestCode(body.quoteRef),
     })
 
     const { error } = await resend.emails.send({
