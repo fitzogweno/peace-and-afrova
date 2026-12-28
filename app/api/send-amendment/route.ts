@@ -3,6 +3,7 @@ import { esc } from '../../../lib/html'
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { rateLimit } from '../../../lib/rate-limit'
+import { sendGuestAck } from '../../../lib/guest-ack'
 
 const REF = /^[A-Za-z0-9-]{6,40}$/
 
@@ -24,7 +25,7 @@ export async function POST(req: Request) {
 
     const { data: quote } = await supabase
       .from('quotations')
-      .select('id, quote_status, enquiries ( customers ( full_name ) )')
+      .select('id, quote_status, enquiries ( customers ( full_name, email ) )')
       .eq('booking_ref', quoteRef)
       .maybeSingle()
     if (!quote) {
@@ -81,6 +82,21 @@ export async function POST(req: Request) {
     })
     // The request is already saved (and shows in the admin desk), so a mail problem is logged, not shown to the guest.
     if (mailError) console.error('AMENDMENT EMAIL NOT SENT:', mailError)
+
+    // The guest gets a confirmation too, so they know it arrived. The address is the one on our records.
+    await sendGuestAck({
+      to: c?.email, name: c?.full_name, bookingRef: quoteRef,
+      from: 'Peace and Afrova <bookings@peaceandafrova.com>',
+      subject: `We have your request for proposal ${quoteRef}`,
+      heading: 'We have your request',
+      intro: `Thank you. We have received your request to tailor proposal ${quoteRef}, and a member of our team will come back to you by email.`,
+      details: [
+        { label: 'Requested change', value: String(body.adjustmentType || '') },
+        { label: 'Target budget', value: String(body.targetBudget || '') },
+        { label: 'Your message', value: String(body.message || '') },
+      ],
+      button: { label: 'Back to your proposal', path: `/portal/quote?ref=${encodeURIComponent(quoteRef)}` },
+    })
 
     return NextResponse.json({ success: true })
   } catch (error) {

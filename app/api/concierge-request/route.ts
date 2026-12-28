@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { sendWhatsAppMessage } from '../../../lib/whatsapp'
 import { rateLimit } from '../../../lib/rate-limit'
+import { sendGuestAck } from '../../../lib/guest-ack'
 
 const REF = /^[A-Za-z0-9-]{6,40}$/
 
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
     }
     const supabase = supabaseAdmin()
 
-    const { data: booking } = await supabase.from('bookings').select('booking_ref, customer_name').eq('booking_ref', bookingRef).maybeSingle()
+    const { data: booking } = await supabase.from('bookings').select('booking_ref, customer_name, quotations ( enquiries ( customers ( email ) ) )').eq('booking_ref', bookingRef).maybeSingle()
     if (!booking) {
       await rateLimit(req, 'concierge-miss', 8, 3600) // count wrong references per visitor
       return NextResponse.json({ error: 'Booking not found' }, { status: 404 })
@@ -57,6 +58,23 @@ export async function POST(req: Request) {
     })
     // The request is already saved (and shows in the admin desk), so a mail problem is logged, not shown to the guest.
     if (mailError) console.error('CONCIERGE EMAIL NOT SENT:', mailError)
+
+    // Confirmation to the guest, to the address on our records.
+    const bq: any = Array.isArray(booking.quotations) ? booking.quotations[0] : booking.quotations
+    const be: any = Array.isArray(bq?.enquiries) ? bq.enquiries[0] : bq?.enquiries
+    const bc: any = Array.isArray(be?.customers) ? be.customers[0] : be?.customers
+    await sendGuestAck({
+      to: bc?.email, name: customerName, bookingRef: booking.booking_ref,
+      from: 'Peace and Afrova <concierge@peaceandafrova.com>',
+      subject: `We have your concierge request (${booking.booking_ref})`,
+      heading: 'Your concierge request is in',
+      intro: 'Thank you. We have received your request, and your concierge will come back to you shortly.',
+      details: [
+        { label: 'Request', value: String(requestType || '') },
+        { label: 'Details', value: String(requestDetails || '') },
+      ],
+      button: { label: 'Open your itinerary', path: `/portal/itinerary?ref=${encodeURIComponent(booking.booking_ref)}` },
+    })
 
     const adminWhatsApp = process.env.ADMIN_WHATSAPP_NUMBER || ''
     const waMessage = `*New Concierge Request*\n\nClient: ${customerName}\nRef: ${booking.booking_ref}\nType: ${requestType}\n\nMessage: "${requestDetails}"`

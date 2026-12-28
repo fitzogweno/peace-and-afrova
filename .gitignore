@@ -46,3 +46,4 @@ next-env.d.ts
 .tc-patch.tgz
 .gc-patch.tgz
 .tc-fix.tgz
+.mc-patch.tgz

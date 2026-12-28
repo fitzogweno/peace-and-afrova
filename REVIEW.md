@@ -290,3 +290,18 @@ Open: replace the bank placeholders shown to guests (`[Your Bank Name - MCB / SB
 - The secret is `GUEST_CODE_SECRET`, or the Supabase service key if that is not set. Optional: set `GUEST_CODE_SECRET` in Vercel (Sensitive) so the codes do not change if the service key is ever rotated. Changing it changes every guest's code.
 - Not covered: sign-in emails sent by Supabase itself (no booking to attach a code to), the driver and admin-only emails, send-amendment, concierge and partner emails.
 - Tested: 15 checks on the new paths (codes stable and different per booking, proposal subscribe, real encrypted alerts decrypted and read back, both cron emails and pushes carry the code, no repeat sends) plus all earlier suites. Not tested: real phones and push services.
+
+### Lessons from the Trip Companion launch (28 Dec 2026)
+
+- A new table in this project starts with no permission for the server role. Every new table script must end with `grant ... to service_role` (see `supabase/section-7-push-notifications.sql`), or the first live write fails with "permission denied" while local tests pass.
+- The alerts card now shows "on" only after the server confirms the device is saved (`TripCompanion.tsx`), so a stale browser subscription cannot show a false "on".
+- Confirmed on a real phone: proposal alert subscribes and the test alert arrives with the security code.
+
+## Mission clock and guest confirmations (28 Dec 2026)
+
+- Idea from how SpaceX broadcasts keep one mission-elapsed tile on screen and show slips honestly. `app/components/TripCountdown.tsx` sits at the top of the itinerary and hub pages: days to arrival, five booking steps (Accepted, Deposit, Preferences, Balance, Driver details), the next thing the guest has to do, and a plain "Flight change: your pickup moved from 14:10 to 15:05" line when the flight watch moved the pickup. The rules are pure functions in `lib/trip-countdown.ts` (Mauritius date, not UTC). No database change.
+- The tile is hidden two weeks after arrival because a booking has no end date. The flight-change line shows on the itinerary only (the hub does not load pickup times).
+- The itinerary API no longer sends raw pickup fields to the browser; it sends the computed `schedule_change` only.
+- Guests now get a confirmation email (with their security code) after "Tailor this proposal" and after a concierge request: `lib/guest-ack.ts`. The address comes from our records, never from the request. Admin copies are unchanged. A missing address or a mail failure never fails the request.
+- Not done: sign-in emails still come from Supabase without a booking code (see the discussion in chat).
+- Tested: 14 rule checks (dates, steps, timezone edge, change detection), 12 API checks (both confirmations, escaping, no-address case, admin copies unchanged, pickup fields stripped, driver details still locked), browser screenshot of the tile, plus all earlier suites.

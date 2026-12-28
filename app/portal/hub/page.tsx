@@ -9,6 +9,7 @@ import { adminFetch } from '../../../lib/admin-fetch'
 import VIPPass from '../../components/VIPPass'
 import TripCompanion from '../../components/TripCompanion'
 import GuestCodeCard from '../../components/GuestCodeCard'
+import TripCountdown from '../../components/TripCountdown'
 import LiveArrivalCard, { type LivePosition } from '../../components/LiveArrivalCard'
 
 function HubContent() {
@@ -236,6 +237,7 @@ function HubContent() {
           </div>
         </div>
 
+        {booking && <TripCountdown travelStart={booking.travel_start ?? quote.enquiries?.travel_start} paymentStatus={booking.payment_status} intakeSubmitted={booking.intake_submitted} />}
         <GuestCodeCard code={code} />
         <TripCompanion bookingRef={quote.booking_ref} />
 

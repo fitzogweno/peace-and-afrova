@@ -6,6 +6,8 @@ import { Printer, MapPin, CheckCircle, Clock, Compass, Phone, Mail, Car, CloudSu
 import QRCode from 'react-qr-code'
 import TripCompanion from '../../components/TripCompanion'
 import GuestCodeCard from '../../components/GuestCodeCard'
+import TripCountdown from '../../components/TripCountdown'
+import type { ScheduleChange } from '../../../lib/trip-countdown'
 
 function ItineraryContent() {
   const searchParams = useSearchParams()
@@ -17,6 +19,7 @@ function ItineraryContent() {
   const [isDriverUnlocked, setIsDriverUnlocked] = useState(false)
   const [savedAt, setSavedAt] = useState<number | null>(null)
   const [code, setCode] = useState('')
+  const [change, setChange] = useState<ScheduleChange | null>(null)
   const [offline, setOffline] = useState(false)
 
   // --- UPSELL / REQUEST STATE ---
@@ -45,13 +48,14 @@ function ItineraryContent() {
       try {
         const res = await fetch(`/api/portal/itinerary?ref=${encodeURIComponent(quoteRef)}`, { cache: 'no-store' })
         if (res.ok) {
-          const { booking: data, driverUnlocked, guest_code } = await res.json()
+          const { booking: data, driverUnlocked, guest_code, schedule_change } = await res.json()
           setBooking(data)
           setCode(guest_code || '')
+          setChange(schedule_change || null)
           fetchWeather(data)
           setIsDriverUnlocked(!!driverUnlocked) // decided by the server; driver details are not sent before the unlock date
           // Saved on this device so the trip still opens with no signal (Trip Companion).
-          try { localStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), booking: data, driverUnlocked: !!driverUnlocked, guestCode: guest_code || '' })) } catch { /* storage full or blocked */ }
+          try { localStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), booking: data, driverUnlocked: !!driverUnlocked, guestCode: guest_code || '', change: schedule_change || null })) } catch { /* storage full or blocked */ }
           try { setSavedAt(Date.now()) } catch { /* ignore */ }
         } else if (res.status >= 500) {
           throw new Error('server unavailable')
@@ -67,6 +71,7 @@ function ItineraryContent() {
             setBooking(saved.booking)
             setIsDriverUnlocked(!!saved.driverUnlocked)
             setCode(saved.guestCode || '')
+            setChange(saved.change || null)
             setSavedAt(saved.savedAt || null)
             setOffline(true)
           }
@@ -142,6 +147,7 @@ function ItineraryContent() {
         </div>
       )}
       <div className="max-w-4xl mx-auto">
+        <TripCountdown travelStart={booking.travel_start} paymentStatus={booking.payment_status} intakeSubmitted={booking.intake_submitted} change={change} />
         <GuestCodeCard code={code} />
         <TripCompanion bookingRef={booking.booking_ref} savedAt={savedAt} />
       </div>
