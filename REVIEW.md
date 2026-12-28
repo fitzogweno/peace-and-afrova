@@ -305,3 +305,7 @@ Open: replace the bank placeholders shown to guests (`[Your Bank Name - MCB / SB
 - Guests now get a confirmation email (with their security code) after "Tailor this proposal" and after a concierge request: `lib/guest-ack.ts`. The address comes from our records, never from the request. Admin copies are unchanged. A missing address or a mail failure never fails the request.
 - Not done: sign-in emails still come from Supabase without a booking code (see the discussion in chat).
 - Tested: 14 rule checks (dates, steps, timezone edge, change detection), 12 API checks (both confirmations, escaping, no-address case, admin copies unchanged, pickup fields stripped, driver details still locked), browser screenshot of the tile, plus all earlier suites.
+
+### Tailor requests now show on the admin dashboard (28 Dec 2026)
+
+- A guest's "Tailor this proposal" request was saved but only visible on the Operations & Bookings page, which lists paid bookings. A proposal that is not accepted yet never appears there, and Pending requests also block the guest from accepting. The admin dashboard now has a red card per pending request (client, reference, wording, quoted total) with Open quote, Adjust price, Mark handled and Decline. Handling it lets the guest accept again.
