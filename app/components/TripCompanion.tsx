@@ -44,13 +44,19 @@ export default function TripCompanion({ bookingRef, savedAt, kind = 'trip' }: { 
       if (supported) {
         setDenied(Notification.permission === 'denied')
         const existing = await reg.pushManager.getSubscription()
-        if (active) setSubscribed(!!existing && Notification.permission === 'granted')
+        if (existing && Notification.permission === 'granted') {
+          // The phone may hold a subscription our server never saved (an earlier failed attempt) or has since dropped.
+          // Say "on" only once the server confirms it; saving again is harmless and repairs a lost device.
+          const res = await post('subscribe', existing).catch(() => null)
+          if (active) setSubscribed(!!res && res.ok)
+        }
       }
     }).catch(() => { /* the page works without the service worker */ })
 
     const onPrompt = (e: Event) => { e.preventDefault(); setInstallEvent(e as InstallEvent) }
     window.addEventListener('beforeinstallprompt', onPrompt)
     return () => { active = false; window.removeEventListener('beforeinstallprompt', onPrompt) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   async function install() {

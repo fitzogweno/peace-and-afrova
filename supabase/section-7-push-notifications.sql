@@ -12,3 +12,7 @@ create table if not exists public.push_subscriptions (
 );
 create index if not exists push_subscriptions_ref_idx on public.push_subscriptions (booking_ref);
 alter table public.push_subscriptions enable row level security;
+
+-- Server-only access: the service role reads and writes, the public roles get nothing. (Applied live as push_subscriptions_service_role_grants.)
+revoke all on public.push_subscriptions from anon, authenticated;
+grant select, insert, update, delete on public.push_subscriptions to service_role;
