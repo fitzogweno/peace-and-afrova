@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { Resend } from 'resend'
 import { sendWhatsAppMessage } from './whatsapp'
 import { esc } from './html'
+import { emailLayout } from './email-layout'
 import { scheduledPickupMs, mauritiusToday } from './service-guarantee'
 
 const TZ = 'Indian/Mauritius'
@@ -163,12 +164,13 @@ export async function checkBooking(db: SupabaseClient, quotation: any, flightOve
       await new Resend(process.env.RESEND_API_KEY).emails.send({
         from: 'Peace and Afrova <concierge@peaceandafrova.com>', to: [customer.email],
         subject: 'A quick update on your arrival',
-        html: `<div style="font-family:Georgia,serif;color:#1A1A1A;max-width:560px;margin:0 auto;padding:24px;background:#F5F0E6">
-          <h2 style="color:#1B4D3E;font-weight:normal">Peace and Afrova</h2>
-          <p>Dear ${esc(customer.full_name)},</p>
-          <p>We can see that flight ${esc(flightNumber)} is now expected at <strong>${esc(eta)}</strong>. We have already adjusted your chauffeur, so there is nothing you need to do.</p>
-          <p>Your driver will be waiting for you when you arrive.</p>
-          <p>Warm regards,<br/>The Peace and Afrova Team</p></div>`,
+        html: emailLayout({
+          preheader: 'We have already adjusted your chauffeur. There is nothing you need to do.',
+          heading: 'A quick update on your arrival',
+          bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(customer.full_name)},</p>
+            <p style="margin:0 0 14px 0;">We can see that flight ${esc(flightNumber)} is now expected at <strong style="color:#1B4D3E;">${esc(eta)}</strong>. We have already adjusted your chauffeur, so there is nothing you need to do.</p>
+            <p style="margin:0;">Your driver will be waiting for you when you arrive.</p>`,
+        }),
       }).catch((e) => console.error('Client email failed', e))
     }
   }

@@ -3,6 +3,7 @@ import { Resend } from 'resend'
 import { requireAdmin } from '../../../../lib/auth-admin'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { esc } from '../../../../lib/html'
+import { emailLayout } from '../../../../lib/email-layout'
 
 export async function POST(req: Request) {
   const auth = await requireAdmin(req)
@@ -51,16 +52,14 @@ export async function POST(req: Request) {
         from: 'Peace and Afrova <partners@peaceandafrova.com>',
         to: [application.email],
         subject: 'Welcome to the Peace and Afrova Partner Network',
-        html: `
-          <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-            <h2 style="color: #1B4D3E;">Application Approved</h2>
-            <p>Dear ${esc(application.contact_name)},</p>
-            <p>We are pleased to welcome <strong>${esc(application.company_name)}</strong> to the Peace and Afrova Partner Network.</p>
-            <p>Your application reference <strong>${esc(application.application_reference)}</strong> has been approved.</p>
-            <p>In the coming days you will receive a secure invitation link to your Partner Portal, where you can manage your services and availability and receive service requests.</p>
-            <br/>
-            <p>Best regards,<br/>The Peace and Afrova Team</p>
-          </div>`,
+        html: emailLayout({
+          preheader: 'Your application to the Peace and Afrova Partner Network has been approved.',
+          heading: 'Application approved',
+          bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(application.contact_name)},</p>
+            <p style="margin:0 0 14px 0;">We are pleased to welcome <strong style="color:#1B4D3E;">${esc(application.company_name)}</strong> to the Peace and Afrova Partner Network. Your application reference <strong>${esc(application.application_reference)}</strong> has been approved.</p>
+            <p style="margin:0;">In the coming days you will receive a secure invitation link to your Partner Portal, where you can manage your services and availability and receive service requests.</p>`,
+          showSafetyBox: true,
+        }),
       })
     } else {
       await supabase

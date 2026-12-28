@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { esc } from '../../../../lib/html'
+import { emailLayout } from '../../../../lib/email-layout'
 import { BALANCE_DUE_DAYS } from '../../../../lib/pricing'
 
 export async function GET(request: Request) {
@@ -60,16 +61,17 @@ export async function GET(request: Request) {
         from: 'Peace and Afrova <bookings@peaceandafrova.com>',
         to: [customerEmail],
         subject: `Final Balance Due: Your Trip ${booking.booking_ref} departs in 7 days`,
-        html: `
-          <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-            <h2 style="color: #1B4D3E;">Final Balance Reminder</h2>
-            <p>Dear ${esc(booking.customer_name)},</p>
-            <p>This is a friendly reminder that the final balance for your upcoming trip (<strong>${esc(booking.booking_ref)}</strong>) is due now, as your departure is in 7 days.</p>
-            <p>Total Trip Cost: Rs ${booking.total_amount.toLocaleString()}</p>
-            <p>Please log in to your private portal to complete the payment and unlock your final travel documents.</p>
-            <a href="https://peaceandafrova.com/portal/hub?ref=${esc(booking.booking_ref)}" style="display: inline-block; background-color: #1B4D3E; color: white; padding: 10px 20px; text-decoration: none; margin-top: 20px;">Go to Your Portal</a>
-          </div>
-        `,
+        html: emailLayout({
+          preheader: `Your final balance for ${booking.booking_ref} is due now. Departure is in 7 days.`,
+          heading: 'Your final balance is due',
+          bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(booking.customer_name)},</p>
+            <p style="margin:0 0 14px 0;">A friendly reminder that the final balance for your trip <strong style="color:#1B4D3E;">${esc(booking.booking_ref)}</strong> is due now, as your departure is in 7 days.</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0;"><tr><td style="background:#FAF7F0;border-left:3px solid #C9A961;padding:14px 18px;font-size:14px;">Total trip cost: <strong style="color:#1B4D3E;">Rs ${Number(booking.total_amount).toLocaleString('en-US')}</strong></td></tr></table>
+            <p style="margin:0;">Open your private portal to complete the payment and unlock your final travel documents.</p>`,
+          button: { label: 'Go to your portal', url: `https://peaceandafrova.com/portal/hub?ref=${encodeURIComponent(booking.booking_ref)}` },
+          afterButtonHtml: 'You will be asked to sign in. Choose "Email me a sign-in link" and use the email address you gave us. No password is needed.',
+          showSafetyBox: true,
+        }),
       })
 
       const { error: markErr } = await supabase

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { esc } from '../../../../lib/html'
+import { emailLayout } from '../../../../lib/email-layout'
 
 export async function GET(request: Request) {
   const authHeader = request.headers.get('authorization')
@@ -52,16 +53,16 @@ export async function GET(request: Request) {
         from: 'Peace and Afrova <bookings@peaceandafrova.com>',
         to: [customer.email],
         subject: `Your private travel quote for ${quote.booking_ref} is still available`,
-        html: `
-          <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-            <h2 style="color: #1B4D3E;">Your Private Proposal is Still Waiting</h2>
-            <p>Dear ${esc(customer.full_name)},</p>
-            <p>We noticed you haven't had a chance to review your personalized travel proposal for <strong>${esc(quote.booking_ref)}</strong>.</p>
-            <p>Your private quote is still available, but please note that prices and availability are subject to change. We would love to help you secure your journey.</p>
-            <a href="https://peaceandafrova.com/portal/quote?ref=${esc(quote.booking_ref)}" style="display: inline-block; background-color: #1B4D3E; color: white; padding: 10px 20px; text-decoration: none; margin-top: 20px;">Review Your Quote</a>
-            <p style="font-size: 12px; color: #888; margin-top: 30px;">If you have any questions, simply reply to this email.</p>
-          </div>
-        `,
+        html: emailLayout({
+          preheader: `Your private proposal ${quote.booking_ref} is still available to review.`,
+          heading: 'Your private proposal is still waiting',
+          bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(customer.full_name)},</p>
+            <p style="margin:0 0 14px 0;">We noticed you have not yet had a chance to review your personalised travel proposal, reference <strong style="color:#1B4D3E;">${esc(quote.booking_ref)}</strong>.</p>
+            <p style="margin:0;">Your quote is still available. Prices and availability can change, and we would love to help you secure your journey.</p>`,
+          button: { label: 'Review your proposal', url: `https://peaceandafrova.com/portal/quote?ref=${encodeURIComponent(quote.booking_ref)}` },
+          afterButtonHtml: 'Questions? Message us on WhatsApp or write to hello@peaceandafrova.com. This link opens your proposal directly, with no account needed.',
+          showSafetyBox: true,
+        }),
       })
 
       await supabase.from('quotations').update({ recovery_email_sent_at: new Date().toISOString() }).eq('id', (quote as any).id)
