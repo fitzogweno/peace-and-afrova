@@ -257,3 +257,10 @@ Open: replace the bank placeholders shown to guests (`[Your Bank Name - MCB / SB
 - Live database (migration `careers_private_cv_bucket`, also saved as `supabase/section-10-careers-cvs.sql`): private `cvs` bucket (5 MB, PDF and Word only, no storage policies so only the server can touch it); `applications.cv_path`, `reviewed_at`, `notes`; one application per person per job (unique index); status limited to New, Reviewing, Shortlisted, Interview, Rejected, Hired.
 - `/api/apply`: server checks the job is open, validates and lowercases input, checks the file's real type (not just its name), stores the CV under a random name, removes the file if the save fails, honeypot against bots, emails the applicant a confirmation and alerts the admin address.
 - New admin page `/admin/careers`: filter by status, search, open CV through a 60 second signed link, change status, private notes. The CV never has a public address.
+
+## Content-Security-Policy (28 Dec 2026)
+
+- `next.config.ts` now sends a full CSP instead of only `frame-ancestors`. Allowed outside origins: Cloudflare Turnstile (script, frame, connect), the Supabase project (connect, images), Unsplash and Cloudinary (images; Cloudinary also video), Google Maps (frames), open.er-api.com (exchange rate). Objects, `<base>`, foreign form posts and foreign framing are blocked; production also upgrades insecure requests.
+- Known limit: Next.js and Tailwind need inline scripts and styles, so `script-src` and `style-src` keep `'unsafe-inline'`. A nonce-based policy would force every page to render dynamically; revisit if the site moves off partial prerendering.
+- To allow a new third-party service, add its origin to the matching directive in `next.config.ts`.
+- Tested on a production build: 19 pages, 0 violations; a foreign script and a foreign frame injected on purpose were both blocked. Not covered: signed-in pages (portal hub, driver job, admin dashboard) and the live Turnstile and Maps responses.
