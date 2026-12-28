@@ -37,7 +37,7 @@ export async function POST(req: Request) {
 
     await supabase.from('quotations').update({ quote_status: 'Accepted' }).eq('id', booking.quotation_id)
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch (error) {
     console.error('CONFIRM PAYMENT ERROR:', error)
     return NextResponse.json({ error: 'Could not confirm payment' }, { status: 500 })
   }

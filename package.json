@@ -10,23 +10,23 @@
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.118.0",
-    "lucide-react": "^1.59.0",
-    "next": "16.4.5",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "lucide-react": "^1.96.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-qr-code": "^2.2.0",
-    "recharts": "^3.10.1",
-    "resend": "^6.34.1"
+    "recharts": "^3.11.3",
+    "resend": "^6.51.2"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "^4",
+    "@tailwindcss/turbopack": "^4.3.5",
     "@types/node": "^20",
-    "@types/react": "^19",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.5",
-    "tailwindcss": "^4",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5"
   }
 }

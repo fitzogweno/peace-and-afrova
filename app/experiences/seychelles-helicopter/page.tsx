@@ -64,7 +64,7 @@ export default function SeychellesHelicopterPage() {
             <p className="text-[#4A4A4A] leading-relaxed mb-6 font-light">
               Experience the ultimate aerial view of the Seychelles archipelago. Departing from Mahé, you will fly over the marine park, Victoria City, the Vallée de Mai, and the famous beaches of La Digue. This private charter offers absolute luxury and breathtaking views of the Indian Ocean.
             </p>
-            <h3 className="font-serif text-xl text-[#1B4D3E] mb-4">What's Included</h3>
+            <h3 className="font-serif text-xl text-[#1B4D3E] mb-4">What&apos;s Included</h3>
             <ul className="grid md:grid-cols-2 gap-4">
               {['90-minute private charter', 'Premium H-120 Helicopter', 'Access to Zil Air Lounge', 'Breathtaking views of La Digue'].map((item, i) => (
                 <li key={i} className="flex items-center gap-2 text-sm text-[#4A4A4A]"><CheckCircle2 size={16} className="text-[#C9A961]"/> {item}</li>
@@ -87,7 +87,7 @@ export default function SeychellesHelicopterPage() {
             <h3 className="font-bold text-[#1B4D3E] mb-3 flex items-center gap-2"><AlertTriangle size={18} className="text-[#C9A961]"/> Payment & Cancellation Policy</h3>
             <ul className="text-sm text-[#4A4A4A] space-y-2 list-disc pl-5 font-light">
               <li><strong>Deposit:</strong> 30% required to confirm. Balance due 7 days before flight.</li>
-              <li><strong>Cancellation:</strong> Please refer to ZilAir's terms. Weather cancellations are fully refundable or reschedulable.</li>
+              <li><strong>Cancellation:</strong> Please refer to ZilAir&apos;s terms. Weather cancellations are fully refundable or reschedulable.</li>
               <li><strong>Weight Limit:</strong> If the total weight exceeds 325 kg, ZilAir reserves the right to deny boarding.</li>
             </ul>
           </div>

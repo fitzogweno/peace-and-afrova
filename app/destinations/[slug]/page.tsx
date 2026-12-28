@@ -3,7 +3,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
-import { MapPin, Globe, Coins, Clock, Plane, Calendar, CheckCircle, ArrowRight, ShieldCheck, AlertTriangle, Sun, Cloud, CloudRain, Wind, Droplets, CloudSun } from 'lucide-react'
+import { MapPin, Globe, Coins, Clock, Sun, Cloud, CloudRain, Wind, Droplets, CloudSun } from 'lucide-react'
 import { supabase } from '../../utils/supabase'
 import { takeTurnstileToken } from '../../../lib/turnstile-client'
 
@@ -94,7 +94,7 @@ function DestinationContent() {
         })
       })
       router.push('/bespoke/thank-you')
-    } catch (err) {
+    } catch {
       alert("Something went wrong.")
       setIsSubmitting(false)
     }
@@ -176,7 +176,7 @@ function DestinationContent() {
           <div className="bg-white rounded-xl shadow-lg border border-[#E5DFD3] p-6 relative overflow-hidden">
             <div className="absolute -top-4 -right-4 opacity-5 pointer-events-none"><CloudSun size={140} className="text-[#1B4D3E]" /></div>
             <div className="relative z-10">
-              <div className="text-xs tracking-[0.2em] uppercase text-[#3D8B8B] font-bold mb-4 flex items-center gap-2"><MapPin size={14} /> Today's Weather in {dest.name}</div>
+              <div className="text-xs tracking-[0.2em] uppercase text-[#3D8B8B] font-bold mb-4 flex items-center gap-2"><MapPin size={14} /> Today&apos;s Weather in {dest.name}</div>
               
               {loadingWeather ? (
                 <div className="animate-pulse space-y-4"><div className="h-12 bg-gray-200 rounded w-1/2"></div><div className="h-4 bg-gray-200 rounded w-3/4"></div></div>

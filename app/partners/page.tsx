@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Handshake, CheckCircle, ShieldCheck, Building2, Map } from 'lucide-react'
-import { countryCodes } from '../countryCodes'
 import { takeTurnstileToken } from '../../lib/turnstile-client'
 
 export default function PartnersPage() {
@@ -61,7 +60,7 @@ export default function PartnersPage() {
       } else {
         setErrorMsg(data.error || "Failed to submit application.")
       }
-    } catch (err) {
+    } catch {
       setErrorMsg("Error submitting form.")
     }
     setIsSubmitting(false)

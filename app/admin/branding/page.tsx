@@ -63,7 +63,7 @@ export default function AdminBrandingPage() {
                     <div className="text-xs tracking-widest uppercase text-gray-500 mb-1">Ref: {req.booking_ref} · {customer}</div>
                     <h3 className="font-serif text-xl text-[#1B4D3E] mb-1">{req.client_brand_name}</h3>
                     {req.client_welcome_message && (
-                      <p className="text-sm text-gray-600 italic">"{req.client_welcome_message}"</p>
+                      <p className="text-sm text-gray-600 italic">&quot;{req.client_welcome_message}&quot;</p>
                     )}
                   </div>
                 </div>

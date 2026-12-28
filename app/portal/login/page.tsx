@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '../../utils/supabase'
+import { errMsg } from '../../../lib/errors'
 
 export default function ClientLogin() {
   const router = useRouter()
@@ -67,8 +68,8 @@ export default function ClientLogin() {
         if (error) throw error
         router.push(nextPath())
       }
-    } catch (err: any) {
-      setError(err.message || "Invalid email or password.")
+    } catch (err) {
+      setError(errMsg(err) || "Invalid email or password.")
     } finally {
       setLoading(false)
     }

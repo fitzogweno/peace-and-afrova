@@ -64,9 +64,9 @@ export default function HelicopterTourPage() {
           <div>
             <h2 className="font-serif text-3xl text-[#1B4D3E] mb-6">The Experience</h2>
             <p className="text-[#4A4A4A] leading-relaxed mb-6 font-light">
-              Experience the world-famous optical illusion of the underwater waterfall from the skies. Departing from Triolet, you will fly over the stunning northern islands, Port Louis, and down the west coast to Le Morne, before passing over the Black River Gorges and Chamarel's seven-colored earth.
+              Experience the world-famous optical illusion of the underwater waterfall from the skies. Departing from Triolet, you will fly over the stunning northern islands, Port Louis, and down the west coast to Le Morne, before passing over the Black River Gorges and Chamarel&apos;s seven-colored earth.
             </p>
-            <h3 className="font-serif text-xl text-[#1B4D3E] mb-4">What's Included</h3>
+            <h3 className="font-serif text-xl text-[#1B4D3E] mb-4">What&apos;s Included</h3>
             <ul className="grid md:grid-cols-2 gap-4">
               {['Premium H130 Helicopter', 'Audio Commentary via Headsets', 'Safety Briefing', 'Water & Coffee at Base'].map((item, i) => (
                 <li key={i} className="flex items-center gap-2 text-sm text-[#4A4A4A]"><CheckCircle2 size={16} className="text-[#C9A961]"/> {item}</li>
@@ -125,7 +125,7 @@ export default function HelicopterTourPage() {
                     <select value={transportZone} onChange={(e) => setTransportZone(e.target.value)} className="w-full border border-[#E5DFD3] p-2 text-sm focus:outline-none focus:border-[#C9A961] text-[#1B4D3E]">
                       <option value="North">North (Grand Baie, Trou aux Biches)</option>
                       <option value="South">South (Bel Ombre, Le Morne)</option>
-                      <option value="East">East (Belle Mare, Trou d'Eau Douce)</option>
+                      <option value="East">East (Belle Mare, Trou d&apos;Eau Douce)</option>
                       <option value="West">West (Flic en Flac, Tamarin)</option>
                     </select>
                     <p className="text-xs text-[#C9A961] mt-2 font-bold">+ Rs {transportRates[transportZone].toLocaleString()} (Round Trip)</p>

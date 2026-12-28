@@ -5,6 +5,7 @@ import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { rateLimit, clientIp } from '../../../lib/rate-limit'
 import { verifyTurnstile } from '../../../lib/turnstile'
+import { errMsg } from '../../../lib/errors'
 
 export async function POST(req: Request) {
   const limited = await rateLimit(req, 'review', 3, 3600)
@@ -49,8 +50,8 @@ export async function POST(req: Request) {
     })
 
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch (error) {
     console.error("Review API Error:", error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return NextResponse.json({ error: errMsg(error) }, { status: 500 })
   }
 }

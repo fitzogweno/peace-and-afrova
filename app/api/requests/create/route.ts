@@ -50,7 +50,7 @@ export async function POST(req: Request) {
       }
     })
     return NextResponse.json({ success: true, count: rows.length, competitive: !!group })
-  } catch (error: any) {
+  } catch (error) {
     console.error('REQUEST CREATE ERROR:', error)
     return NextResponse.json({ error: 'Could not send the request' }, { status: 500 })
   }

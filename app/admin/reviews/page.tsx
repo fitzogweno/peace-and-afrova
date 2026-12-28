@@ -55,7 +55,7 @@ export default function AdminReviews() {
                   {review.is_approved ? <><XCircle size={14}/> Reject</> : <><CheckCircle size={14}/> Approve</>}
                 </button>
               </div>
-              <p className="text-gray-600 italic">"{review.review_text}"</p>
+              <p className="text-gray-600 italic">&quot;{review.review_text}&quot;</p>
             </div>
           ))}
         </div>

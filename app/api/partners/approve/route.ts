@@ -69,7 +69,7 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch (error) {
     console.error('PARTNER APPROVAL ERROR:', error)
     return NextResponse.json({ error: 'Could not process the application' }, { status: 500 })
   }

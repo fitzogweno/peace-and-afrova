@@ -2,7 +2,6 @@
 
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { supabase } from '../../utils/supabase'
 import { Printer, MapPin, CheckCircle, Clock, Compass, Phone, Mail, Car, CloudSun, MessageCircle, Lock, ShieldCheck, Sparkles, Utensils, PartyPopper, Send, X } from 'lucide-react'
 import QRCode from 'react-qr-code'
 
@@ -24,35 +23,30 @@ function ItineraryContent() {
 
   useEffect(() => {
     if (!quoteRef) return
+    // Uses the booking that was just loaded, not state: state is still empty at this point.
+    async function fetchWeather(b: any) {
+      try {
+        const dest = String(b?.quotations?.enquiries?.destination || '').toLowerCase()
+        const destSlug = dest.includes('seychelles') ? 'seychelles' : dest.includes('reunion') ? 'reunion' : 'mauritius'
+        const res = await fetch(`/api/weather?slug=${destSlug}`)
+        const data = await res.json()
+        if (res.ok) setWeather(data)
+      } catch (err) {
+        console.error("Failed to load weather", err)
+      }
+    }
     async function fetchBooking() {
       const res = await fetch(`/api/portal/itinerary?ref=${encodeURIComponent(quoteRef)}`, { cache: 'no-store' })
       if (res.ok) {
         const { booking: data, driverUnlocked } = await res.json()
         setBooking(data)
-        fetchWeather()
+        fetchWeather(data)
         setIsDriverUnlocked(!!driverUnlocked) // decided by the server; driver details are not sent before the unlock date
       }
       setLoading(false)
     }
     fetchBooking()
   }, [quoteRef])
-
-  async function fetchWeather() {
-    try {
-      // Default to Mauritius if no destination provided
-      const destSlug = booking?.quotations?.enquiries?.destination?.toLowerCase().includes('seychelles') 
-        ? 'seychelles' 
-        : booking?.quotations?.enquiries?.destination?.toLowerCase().includes('reunion') 
-          ? 'reunion' 
-          : 'mauritius';
-          
-      const res = await fetch(`/api/weather?slug=${destSlug}`)
-      const data = await res.json()
-      if (res.ok) setWeather(data)
-    } catch (err) {
-      console.error("Failed to load weather", err)
-    }
-  }
 
   // --- UPSELL REQUEST SUBMISSION ---
   async function handleRequestSubmit(e: React.FormEvent) {
@@ -75,7 +69,7 @@ function ItineraryContent() {
         setRequestSuccess(false)
         setRequestDetails('')
       }, 3000)
-    } catch (err) {
+    } catch {
       alert("Failed to send request.")
     } finally {
       setIsSubmitting(false)

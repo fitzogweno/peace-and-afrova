@@ -3,7 +3,13 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, Scale, FileText, ChevronRight, Mail, Phone, MessageCircle, Globe } from 'lucide-react'
+import { ArrowLeft, Scale, FileText, ChevronRight, Globe } from 'lucide-react'
+
+const Badge = ({ text }: { text: string }) => (
+  <span className="inline-block bg-[#1B4D3E] text-[#C9A961] text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-widest mb-4 shadow-sm">
+    {text}
+  </span>
+)
 
 export default function LegalNoticePage() {
   const [currentDate, setCurrentDate] = useState('')
@@ -79,11 +85,6 @@ export default function LegalNoticePage() {
 
   const activeT = t[lang]
 
-  const Badge = ({ text }: { text: string }) => (
-    <span className="inline-block bg-[#1B4D3E] text-[#C9A961] text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-widest mb-4 shadow-sm">
-      {text}
-    </span>
-  )
 
   return (
     <main className="min-h-screen bg-[#F5F0E6] font-sans text-[#1A1A1A] pb-24">
@@ -265,8 +266,8 @@ export default function LegalNoticePage() {
                   Peace and Afrova acts as an agent for third-party suppliers (hotels, airlines, transport providers). We will not assume any responsibility for:
                 </p>
                 <ul className="list-disc list-inside space-y-2">
-                  <li>Problems derived from lack of access or internet connectivity on the user's end.</li>
-                  <li>Damages caused to the user's hardware or software systems due to viruses or outdated browsers.</li>
+                  <li>Problems derived from lack of access or internet connectivity on the user&apos;s end.</li>
+                  <li>Damages caused to the user&apos;s hardware or software systems due to viruses or outdated browsers.</li>
                   <li>Actions, omissions, or bankruptcies of third-party suppliers (e.g., airlines cancelling a flight, a hotel overbooking).</li>
                   <li>Disruptions caused by extreme weather (cyclones), strikes, or government restrictions.</li>
                 </ul>

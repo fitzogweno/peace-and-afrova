@@ -20,7 +20,7 @@ export async function GET(req: Request) {
       results.push({ ref: q.booking_ref, action: r.action, status: r.status, delayMinutes: r.delayMinutes, message: r.message })
     }
     return NextResponse.json({ checked: results.length, results })
-  } catch (error: any) {
+  } catch (error) {
     console.error('FLIGHT WATCH ERROR:', error)
     return NextResponse.json({ error: 'Flight watch failed' }, { status: 500 })
   }

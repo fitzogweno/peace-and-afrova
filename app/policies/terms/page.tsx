@@ -3,7 +3,13 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, ShieldCheck, FileText, ChevronRight, MessageCircle, Music2, Phone, Mail, MapPin, Info } from 'lucide-react'
+import { ArrowLeft, ShieldCheck, FileText, ChevronRight, MessageCircle, Music2, Phone, Mail, MapPin } from 'lucide-react'
+
+const Badge = ({ text }: { text: string }) => (
+  <span className="inline-block bg-[#1B4D3E] text-[#C9A961] text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-widest mb-4 shadow-sm">
+    {text}
+  </span>
+)
 
 export default function TermsPage() {
   const [currentDate, setCurrentDate] = useState('')
@@ -28,11 +34,6 @@ export default function TermsPage() {
   ]
 
   // Reusable component for the new badge style
-  const Badge = ({ text }: { text: string }) => (
-    <span className="inline-block bg-[#1B4D3E] text-[#C9A961] text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-widest mb-4 shadow-sm">
-      {text}
-    </span>
-  )
 
   return (
     <main className="min-h-screen bg-[#F5F0E6] font-sans text-[#1A1A1A] pb-24">
@@ -88,7 +89,7 @@ export default function TermsPage() {
                 <Badge text="Section 01" />
                 <h2 className="font-serif text-2xl text-[#1B4D3E] mb-4">Introduction</h2>
                 <p>
-                  Welcome to Peace and Afrova Group Company Ltd ("we", "our", or "us"). These Terms and Conditions govern your use of our website, your Guest Portal, and the travel services we provide across Mauritius, Seychelles, Reunion, and Rodrigues. By making a booking with us, you agree to these terms in full.
+                  Welcome to Peace and Afrova Group Company Ltd (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;). These Terms and Conditions govern your use of our website, your Guest Portal, and the travel services we provide across Mauritius, Seychelles, Reunion, and Rodrigues. By making a booking with us, you agree to these terms in full.
                 </p>
                 <div className="mt-6 bg-[#FAF7F0] border-l-4 border-[#C9A961] p-5 text-sm text-gray-600">
                   <strong className="text-[#1B4D3E] block mb-1">Company Information</strong>
@@ -105,13 +106,13 @@ export default function TermsPage() {
                 
                 <div className="bg-[#1B4D3E] text-[#F5F0E6] p-6 rounded-lg font-mono text-sm shadow-md space-y-4">
                   <div>
-                    <span className="text-[#C9A961] font-bold">"Provisional Hold"</span> — A temporary reservation of travel components for up to 21 days, pending payment of a commitment deposit. This is not a confirmed booking.
+                    <span className="text-[#C9A961] font-bold">&quot;Provisional Hold&quot;</span> — A temporary reservation of travel components for up to 21 days, pending payment of a commitment deposit. This is not a confirmed booking.
                   </div>
                   <div>
-                    <span className="text-[#C9A961] font-bold">"Commitment Deposit"</span> — The initial non-refundable payment (25% or 50%) required to secure your reservation and trigger supplier confirmations.
+                    <span className="text-[#C9A961] font-bold">&quot;Commitment Deposit&quot;</span> — The initial non-refundable payment (25% or 50%) required to secure your reservation and trigger supplier confirmations.
                   </div>
                   <div>
-                    <span className="text-[#C9A961] font-bold">"Festive Season"</span> — The designated high-demand period from 15 December to 5 January inclusive.
+                    <span className="text-[#C9A961] font-bold">&quot;Festive Season&quot;</span> — The designated high-demand period from 15 December to 5 January inclusive.
                   </div>
                 </div>
               </div>
@@ -224,7 +225,7 @@ export default function TermsPage() {
                   Peace and Afrova is deeply committed to making extraordinary travel accessible to everyone. To ensure we can provide the highest standard of care, the following conditions apply:
                 </p>
                 <div className="bg-[#FAF7F0] border-l-4 border-[#C9A961] p-5 text-sm text-gray-700 space-y-3">
-                  <p><strong>Advance Disclosure:</strong> It is the client's responsibility to inform us in writing at the time of enquiry of any physical, medical, dietary, or cognitive requirements that may affect their travel experience.</p>
+                  <p><strong>Advance Disclosure:</strong> It is the client&apos;s responsibility to inform us in writing at the time of enquiry of any physical, medical, dietary, or cognitive requirements that may affect their travel experience.</p>
                   <p><strong>Supplier Limitations:</strong> While we will make every effort to secure adapted vehicles and accessible rooms, certain third-party properties may have physical limitations (e.g., steep terrain, lack of ramps, or small boats). We will advise you of any known limitations prior to booking.</p>
                   <p><strong>Companionship:</strong> Where necessary, we require clients requiring significant physical assistance to travel with a capable companion. Our team coordinates logistics, but we cannot provide personal medical care.</p>
                 </div>
@@ -234,7 +235,7 @@ export default function TermsPage() {
               <div id="guarantee" className="scroll-mt-24">
                 <Badge text="Section 08" />
                 <h2 className="font-serif text-2xl text-[#1B4D3E] mb-4">The Service Guarantee</h2>
-                <p>We operate on a "Swiss Precision" promise. If a confirmed transfer or service provided directly by Peace and Afrova is delayed beyond 30 minutes due to our fault, we may issue a Service Credit. This credit is applied to your final invoice or future booking and is not redeemable for cash.</p>
+                <p>We operate on a &quot;Swiss Precision&quot; promise. If a confirmed transfer or service provided directly by Peace and Afrova is delayed beyond 30 minutes due to our fault, we may issue a Service Credit. This credit is applied to your final invoice or future booking and is not redeemable for cash.</p>
               </div>
 
               {/* 9. FORCE MAJEURE */}

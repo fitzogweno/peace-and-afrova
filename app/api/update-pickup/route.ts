@@ -14,7 +14,7 @@ export async function POST(req: Request) {
     const { error } = await supabaseAdmin().from('supplier_bookings').update({ pickup_time }).eq('id', id)
     if (error) throw error
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch (error) {
     console.error('UPDATE PICKUP ERROR:', error)
     return NextResponse.json({ error: 'Could not update pickup time' }, { status: 500 })
   }

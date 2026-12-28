@@ -3,7 +3,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import Link from 'next/link'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { ArrowLeft, Shield, Wifi, Map, CheckCircle } from 'lucide-react'
+import { ArrowLeft, Shield, Wifi, Map } from 'lucide-react'
 import { supabase } from '../../utils/supabase'
 import { adminFetch } from '../../../lib/admin-fetch'
 

@@ -3,6 +3,7 @@ import { Resend } from 'resend'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { esc } from '../../../../lib/html'
 import { emailLayout } from '../../../../lib/email-layout'
+import { errMsg } from '../../../../lib/errors'
 
 export async function GET(request: Request) {
   const authHeader = request.headers.get('authorization')
@@ -70,8 +71,8 @@ export async function GET(request: Request) {
     }
 
     return NextResponse.json({ success: true, recoveryEmailsSent: sent })
-  } catch (error: any) {
+  } catch (error) {
     console.error('ABANDONED QUOTE CRON ERROR:', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return NextResponse.json({ error: errMsg(error) }, { status: 500 })
   }
 }

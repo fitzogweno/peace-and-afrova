@@ -61,7 +61,7 @@ export async function POST(req: Request) {
       )
     })
     return NextResponse.json({ success: true, accepted: true, jobLink })
-  } catch (error: any) {
+  } catch (error) {
     console.error('DISPATCH RESPOND ERROR:', error)
     return NextResponse.json({ error: 'Could not process your answer' }, { status: 500 })
   }

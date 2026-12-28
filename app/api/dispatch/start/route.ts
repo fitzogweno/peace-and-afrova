@@ -82,7 +82,7 @@ export async function POST(req: Request) {
 
     const result = await advance(db, jobId)
     return NextResponse.json({ success: true, jobId, state: result.state, pickupTime: pickup, price })
-  } catch (error: any) {
+  } catch (error) {
     console.error('DISPATCH START ERROR:', error)
     return NextResponse.json({ error: 'Could not start dispatch' }, { status: 500 })
   }

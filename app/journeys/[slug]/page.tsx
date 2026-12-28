@@ -116,7 +116,7 @@ function JourneyContent() {
         <div className="md:col-span-2 space-y-12">
           <div className="bg-white p-8 md:p-12 shadow-xl border border-[#E5DFD3] rounded-sm">
             <p className="text-xl text-[#4A4A4A] font-light leading-relaxed mb-12 italic border-l-4 border-[#C9A961] pl-6">
-              "{journey.desc}"
+              &quot;{journey.desc}&quot;
             </p>
 
             <h2 className="font-serif text-3xl text-[#1B4D3E] mb-10 border-b border-[#E5DFD3] pb-4">Suggested Itinerary</h2>
@@ -139,7 +139,7 @@ function JourneyContent() {
         {/* RIGHT: STICKY SIDEBAR */}
         <div className="md:col-span-1">
           <div className="bg-white p-8 border border-[#E5DFD3] shadow-xl sticky top-8 rounded-sm">
-            <h3 className="font-serif text-2xl text-[#1B4D3E] mb-6">What's Included</h3>
+            <h3 className="font-serif text-2xl text-[#1B4D3E] mb-6">What&apos;s Included</h3>
             <ul className="space-y-4 mb-8">
               {journey.included.map((item: string, i: number) => (
                 <li key={i} className="flex items-start gap-3 text-sm text-[#4A4A4A] font-light">

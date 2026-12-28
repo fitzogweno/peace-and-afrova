@@ -74,7 +74,7 @@ export async function POST(req: Request) {
     })
 
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch (error) {
     console.error('SUPPLIER BOOKING ERROR:', error)
     return NextResponse.json({ error: 'Could not save the supplier booking' }, { status: 500 })
   }

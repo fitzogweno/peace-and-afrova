@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireAdminOrCron } from '../../../../lib/auth-admin'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { advance } from '../../../../lib/dispatch'
+import { errMsg } from '../../../../lib/errors'
 
 export const maxDuration = 60
 
@@ -22,12 +23,12 @@ export async function GET(req: Request) {
       try {
         const r = await advance(db, String(job.id))
         results.push({ job: String(job.id), state: r.state })
-      } catch (e: any) {
-        results.push({ job: String(job.id), error: e?.message || 'failed' })
+      } catch (e) {
+        results.push({ job: String(job.id), error: errMsg(e) || 'failed' })
       }
     }
     return NextResponse.json({ checked: results.length, results })
-  } catch (error: any) {
+  } catch (error) {
     console.error('DISPATCH CRON ERROR:', error)
     return NextResponse.json({ error: 'Dispatch run failed' }, { status: 500 })
   }

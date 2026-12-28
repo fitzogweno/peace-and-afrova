@@ -37,7 +37,7 @@ export async function POST(req: Request) {
       newPickupTime: result.newPickupTime,
       action: result.action,
     })
-  } catch (error: any) {
+  } catch (error) {
     console.error('FLIGHT TRACKING ERROR:', error)
     return NextResponse.json({ error: 'Flight tracking failed' }, { status: 500 })
   }

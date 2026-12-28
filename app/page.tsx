@@ -4,7 +4,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ShieldCheck, Clock, HeartHandshake, UserCheck, MapPin, Star, Accessibility } from 'lucide-react'
 import { useApp } from './context/AppContext'
-import GlobalPreferences from './components/GlobalPreferences'
 import NavLinks from './components/NavLinks'
 import MobileMenu from './components/MobileMenu'
 
@@ -97,7 +96,6 @@ const REVIEWS = [
 ]
 
 export default function Home() {
-  const { t } = useApp()
 
   return (
     <main className="min-h-screen bg-[#F5F0E6] font-sans text-[#1A1A1A]">
@@ -300,7 +298,7 @@ export default function Home() {
             <div className="flex flex-col items-center"><ShieldCheck className="text-[#C9A961] mb-4" size={32} strokeWidth={1.5} /><h3 className="font-bold text-sm mb-2 uppercase tracking-wider text-[#1B4D3E]">Reliability</h3><p className="text-xs text-[#777777] leading-relaxed">Trusted local partners and clear communication.</p></div>
             <div className="flex flex-col items-center"><HeartHandshake className="text-[#C9A961] mb-4" size={32} strokeWidth={1.5} /><h3 className="font-bold text-sm mb-2 uppercase tracking-wider text-[#1B4D3E]">Care</h3><p className="text-xs text-[#777777] leading-relaxed">Thoughtful attention from beginning to end.</p></div>
           </div>
-          <div className="border-t border-[#E5DFD3] pt-10"><p className="font-serif italic text-2xl text-[#C9A961]">"Luxury is not what we promise. It is what you experience."</p></div>
+          <div className="border-t border-[#E5DFD3] pt-10"><p className="font-serif italic text-2xl text-[#C9A961]">&quot;Luxury is not what we promise. It is what you experience.&quot;</p></div>
         </div>
       </section>
 
@@ -316,7 +314,7 @@ export default function Home() {
             {[...REVIEWS, ...REVIEWS].map((review, index) => (
               <div key={index} className="bg-[#FAF7F0] p-8 border border-[#E5DFD3] shadow-sm flex flex-col w-[350px] md:w-[450px] shrink-0 whitespace-normal transition-transform duration-300 hover:-translate-y-2">
                 <div className="flex gap-1 text-[#C9A961] mb-6">{[...Array(review.rating)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}</div>
-                <p className="text-[#4A4A4A] font-light leading-relaxed italic mb-8 flex-1">"{review.text}"</p>
+                <p className="text-[#4A4A4A] font-light leading-relaxed italic mb-8 flex-1">&quot;{review.text}&quot;</p>
                 <div className="border-t border-[#E5DFD3] pt-4">
                   <div className="font-bold text-[#1B4D3E] text-sm">{review.name}</div>
                   <div className="text-xs text-[#777777]">{review.location} · {review.occasion}</div>

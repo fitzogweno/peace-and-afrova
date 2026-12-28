@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../../utils/supabase'
-import { Calendar, MapPin, CheckCircle, Clock, FileText } from 'lucide-react'
+import { Calendar } from 'lucide-react'
 
 export default function PartnerBookings() {
   const router = useRouter()
@@ -21,7 +21,7 @@ export default function PartnerBookings() {
         
         if (partner) {
           // Fetch confirmed supplier bookings for this partner
-          const { data, error } = await supabase
+          const { data } = await supabase
             .from('supplier_bookings')
             .select(`
               *,

@@ -3,12 +3,11 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Plus, Trash2, Printer, Save, Percent, Send } from 'lucide-react'
-import { useRouter, useParams } from 'next/navigation'
+import { useParams } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
 import { adminFetch } from '../../../../lib/admin-fetch'
 
 export default function QuotationBuilder() {
-  const router = useRouter()
   const params = useParams()
   const enquiryId = params.id as string
 
@@ -43,10 +42,8 @@ export default function QuotationBuilder() {
         .single()
 
       if (clientData && clientData.customers) {
-        // @ts-ignore
-        setCustomerName(clientData.customers.full_name)
-        // @ts-ignore
-        setCustomerEmail(clientData.customers.email)
+        setCustomerName((clientData as unknown as { customers: { full_name: string; email: string } }).customers.full_name)
+        setCustomerEmail((clientData as unknown as { customers: { full_name: string; email: string } }).customers.email)
         setTravelDate(clientData.travel_start)
       }
 

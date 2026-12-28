@@ -264,3 +264,12 @@ Open: replace the bank placeholders shown to guests (`[Your Bank Name - MCB / SB
 - Known limit: Next.js and Tailwind need inline scripts and styles, so `script-src` and `style-src` keep `'unsafe-inline'`. A nonce-based policy would force every page to render dynamically; revisit if the site moves off partial prerendering.
 - To allow a new third-party service, add its origin to the matching directive in `next.config.ts`.
 - Tested on a production build: 19 pages, 0 violations; a foreign script and a foreign frame injected on purpose were both blocked. Not covered: signed-in pages (portal hub, driver job, admin dashboard) and the live Turnstile and Maps responses.
+
+## Dependencies and lint (28 Dec 2026)
+
+- `npm audit`: 9 findings (1 critical, all in dev tooling: cross-spawn, minimatch, semver) cleared to 0 with `npm audit fix`.
+- Updated to the latest compatible versions: next 16.5.3 and react / react-dom 19.3.1 (kept as exact pins, as before), eslint-config-next 16.5.3, @supabase/supabase-js 2.121, resend 6.51, recharts 3.11, lucide-react 1.96, tailwindcss and @tailwindcss/turbopack 4.3.5, @types/react 19.3.4. Not taken on purpose: eslint 10, typescript 7, @types/node 26 (major versions).
+- ESLint: 393 problems (304 errors) down to 0 errors. Fixed: 60 unescaped quotes in page text, 59 unused imports and variables, three policy pages that defined a component inside the page (moved out), six `@ts-ignore` comments replaced with real types, `catch (e: any)` replaced by `errMsg()` from `lib/errors.ts`.
+- Bug found and fixed on the way: the guest itinerary weather card always used Mauritius, because it read the destination before the booking had loaded.
+- Kept as warnings (not errors) in `eslint.config.mjs`: `no-explicit-any` (146, Supabase rows are untyped; the proper fix is a generated, typed Supabase client) and `set-state-in-effect` (19, load-on-open pattern). `<img>` warnings (19) are left: images come from Unsplash and Cloudinary.
+- Re-tested on the new versions: type check, production build, 21 careers checks, 19 policy pages with zero CSP violations, 19 guest and admin checks, 16 Live Arrival checks, journey form and magic-link browser tests.

@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 import { supabase } from '../../utils/supabase'
 import { Send, MapPin, Users, Calendar, FileText, CheckCircle, ThumbsUp, Sparkles, Headset, X } from 'lucide-react'
 import { adminFetch } from '../../../lib/admin-fetch'
@@ -128,7 +127,7 @@ export default function AdminRequests() {
         const error = await res.json()
         alert(`Failed: ${error.error}`)
       }
-    } catch (err) {
+    } catch {
       alert("Error accepting quote.")
     } finally {
       setIsAccepting(null)
@@ -342,7 +341,7 @@ export default function AdminRequests() {
                       <span className="flex items-center gap-1"><Users size={12}/> {req.party_size} Pax</span>
                       <span className="flex items-center gap-1"><FileText size={12}/> {req.service_type}</span>
                     </div>
-                    <p className="text-sm text-gray-700 italic border-l-2 border-[#C9A961] pl-3 mb-4">"{req.details}"</p>
+                    <p className="text-sm text-gray-700 italic border-l-2 border-[#C9A961] pl-3 mb-4">&quot;{req.details}&quot;</p>
                     
                     {/* QUOTATION RECEIVED & ACCEPT BUTTON */}
                     {req.partner_quotations && req.partner_quotations.length > 0 && (

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '../../../utils/supabase'
-import { LayoutDashboard, Bell, Calendar, FileText, Send, Settings, LogOut, Building2, MapPin, Users } from 'lucide-react'
+import { LayoutDashboard, Bell, Calendar, FileText, LogOut, MapPin, Users } from 'lucide-react'
 import { adminFetch } from '../../../../lib/admin-fetch'
 
 export default function PartnerRequests() {

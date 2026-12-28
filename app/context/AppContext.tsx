@@ -71,8 +71,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }
 
   const t = (key: string) => {
-    // @ts-ignore
-    return translations[language][key] || key
+    return (translations as unknown as Record<string, Record<string, string>>)[language]?.[key] || key
   }
 
   const formatPrice = (amountInMUR: number) => {

@@ -3,7 +3,6 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { supabase } from '../../utils/supabase'
 import { Handshake, AlertCircle, ShieldCheck } from 'lucide-react'
 
 function PortalContent() {
@@ -71,7 +70,7 @@ function PortalContent() {
       const data = await res.json()
       if (data.success) setPaymentData(data)
       else alert(`Failed: ${data.error || 'Unknown error'}`)
-    } catch (err) {
+    } catch {
       alert("Error processing request.")
     } finally {
       setIsAccepting(false)
@@ -93,7 +92,7 @@ function PortalContent() {
         })
       })
       if (res.ok) setOfferSuccess(true)
-    } catch (err) {}
+    } catch {}
     setIsSubmittingOffer(false)
   }
 
@@ -225,7 +224,7 @@ function PortalContent() {
         {showAmendment && !offerSuccess && (
           <div className="mt-12 bg-[#FAF7F0] border border-[#C9A961] p-6 md:p-8 animate-in fade-in slide-in-from-top-4">
             <h3 className="font-serif text-2xl text-[#1B4D3E] mb-2">Tailor This Proposal</h3>
-            <p className="text-sm text-gray-600 mb-6">If you'd like to adjust this itinerary to align with your budget or preferences, please let our concierge know below.</p>
+            <p className="text-sm text-gray-600 mb-6">If you&apos;d like to adjust this itinerary to align with your budget or preferences, please let our concierge know below.</p>
             
             <form onSubmit={handleAmendment}>
               

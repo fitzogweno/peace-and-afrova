@@ -67,7 +67,7 @@ export default function ClientDashboard() {
           <div className="bg-white p-12 text-center border border-[#E5DFD3] shadow-sm">
             <Plane size={48} className="mx-auto text-[#C9A961] mb-4" />
             <h2 className="font-serif text-2xl text-[#1B4D3E] mb-2">No trips yet</h2>
-            <p className="text-gray-600 mb-8">You haven't completed a journey with us yet.</p>
+            <p className="text-gray-600 mb-8">You haven&apos;t completed a journey with us yet.</p>
             <Link href="/experiences" className="bg-[#1B4D3E] text-white px-8 py-3 text-xs uppercase tracking-widest font-bold hover:bg-[#C9A961] hover:text-[#1B4D3E] transition">
               Explore Experiences
             </Link>

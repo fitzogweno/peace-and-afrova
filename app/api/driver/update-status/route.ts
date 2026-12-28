@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     const { error } = await db.from('supplier_bookings').update(update).eq('id', job.id)
     if (error) throw error
     return NextResponse.json({ success: true, creditApplied: 0 })
-  } catch (error: any) {
+  } catch (error) {
     console.error('DRIVER STATUS ERROR:', error)
     return NextResponse.json({ error: 'Could not update status' }, { status: 500 })
   }

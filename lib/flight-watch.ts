@@ -4,6 +4,7 @@ import { sendWhatsAppMessage } from './whatsapp'
 import { esc } from './html'
 import { emailLayout } from './email-layout'
 import { scheduledPickupMs, mauritiusToday } from './service-guarantee'
+import { errMsg } from './errors'
 
 const TZ = 'Indian/Mauritius'
 const MIN_CHANGE_MINUTES = 15      // ignore flight-time noise smaller than this
@@ -72,8 +73,8 @@ export async function checkBooking(db: SupabaseClient, quotation: any, flightOve
   let flight: any
   try {
     flight = await fetchFlight(flightNumber, travelDate)
-  } catch (e: any) {
-    return { ok: false, action: 'error', message: e.message }
+  } catch (e) {
+    return { ok: false, action: 'error', message: errMsg(e) }
   }
   if (!flight) return { ok: false, action: 'error', message: 'No flight data found for that flight and date' }
 

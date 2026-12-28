@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 import { supabase } from '../../utils/supabase'
 import { Clock, CheckCircle, FileText, Send, Navigation, RefreshCw, PlaneTakeoff, AlertCircle, UserCheck } from 'lucide-react'
 import { adminFetch } from '../../../lib/admin-fetch'
@@ -156,7 +155,7 @@ export default function BookingsOperations() {
         const errorData = await res.json()
         alert(`Failed to track flight: ${errorData.error}`)
       }
-    } catch (err) {
+    } catch {
       alert("Error connecting to flight tracking API.")
     }
     setTrackingBookingRef(null)
@@ -178,7 +177,7 @@ export default function BookingsOperations() {
         const error = await res.json()
         alert(`Failed to calculate: ${error.error}`)
       }
-    } catch (err) {
+    } catch {
       alert("Error calculating departure time.")
     }
     setCalculatingDeparture(null)
@@ -210,7 +209,7 @@ export default function BookingsOperations() {
       } else {
         alert("Failed to process request.")
       }
-    } catch (err) {
+    } catch {
       alert("Error processing request.")
     }
     setProcessingOfferId(null)

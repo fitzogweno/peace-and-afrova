@@ -1,4 +1,5 @@
 import { NextResponse, connection } from 'next/server'
+import { errMsg } from '../../../lib/errors'
 
 const weatherCoords: Record<string, { lat: number, lon: number }> = {
   'mauritius': { lat: -20.1619, lon: 57.4989 },
@@ -41,8 +42,8 @@ export async function GET(req: Request) {
       wind: current.wind.speed,
       pop: current.pop // Probability of precipitation (0 to 1)
     })
-  } catch (error: any) {
+  } catch (error) {
     console.error("WEATHER API ERROR:", error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return NextResponse.json({ error: errMsg(error) }, { status: 500 })
   }
 }

@@ -1,7 +1,7 @@
 import { requireAdmin } from '../../../lib/auth-admin'
 import { supabaseAdmin } from '../../../lib/supabase-admin'
-import { esc } from '../../../lib/html'
 import { NextResponse } from 'next/server'
+import { errMsg } from '../../../lib/errors'
 
 export async function POST(req: Request) {
   const auth = await requireAdmin(req)
@@ -24,8 +24,8 @@ export async function POST(req: Request) {
     if (quoteError || !quotation) throw new Error("Booking not found.")
     const travelDate = quotation.travel_start
     
-    // @ts-ignore
-    const enquiryId = Array.isArray(quotation.enquiries) ? quotation.enquiries[0]?.id : quotation.enquiries?.id;
+    const enq = (quotation as unknown as { enquiries?: { id?: string } | { id?: string }[] }).enquiries
+    const enquiryId = Array.isArray(enq) ? enq[0]?.id : enq?.id;
 
     // 2. Fetch departure flight data
     const apiHost = 'aerodatabox.p.rapidapi.com'
@@ -78,7 +78,7 @@ export async function POST(req: Request) {
       calculatedPickupTime: pickupTime
     })
 
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  } catch (error) {
+    return NextResponse.json({ error: errMsg(error) }, { status: 500 })
   }
 }

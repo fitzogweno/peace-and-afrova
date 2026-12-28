@@ -78,6 +78,7 @@ function HubContent() {
   // Keeps the VIP pass current. This used to be a browser-side realtime subscription to supplier_bookings, which would
   // have exposed that table to every visitor (or shown nothing once the database lockdown is applied). It now asks the
   // server every 30 seconds, only while the page is visible and a booking exists.
+  const liveActive = !!live
   useEffect(() => {
     if (!quoteRef || !booking) return
     let stopped = false
@@ -91,10 +92,10 @@ function HubContent() {
       } catch { /* offline or server busy: keep what is on screen */ }
     }
     // Faster while the driver is sharing, so the position stays current; relaxed otherwise.
-    const timer = setInterval(refreshPass, live ? 10_000 : 30_000)
+    const timer = setInterval(refreshPass, liveActive ? 10_000 : 30_000)
     document.addEventListener('visibilitychange', refreshPass)
     return () => { stopped = true; clearInterval(timer); document.removeEventListener('visibilitychange', refreshPass) }
-  }, [quoteRef, booking, !!live])
+  }, [quoteRef, booking, liveActive])
 
   async function handleLogout() {
     await supabase.auth.signOut()
@@ -179,7 +180,7 @@ function HubContent() {
       setBrandSuccess(true)
       setBooking({ ...booking, client_logo_url: logoUrl, client_brand_name: brandName, client_welcome_message: welcomeMsg, branding_status: 'pending_approval' })
       setTimeout(() => setShowBranding(false), 3500)
-    } catch (err) {
+    } catch {
       alert("Failed to upload branding. Please try again.")
     } finally {
       setIsSubmittingBrand(false)

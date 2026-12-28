@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '../../../lib/supabase-admin'
 import { DEPOSIT_RATE, round2 } from '../../../lib/pricing'
-import { rateLimit, clientIp } from '../../../lib/rate-limit'
+import { rateLimit } from '../../../lib/rate-limit'
 
 // Client action. Everything that matters (total, dates, name) is read from the database.
 // The browser only tells us WHICH quote; it can no longer tell us what it costs.
@@ -80,7 +80,7 @@ export async function POST(req: Request) {
 
     await supabase.from('quotations').update({ quote_status: 'Accepted' }).eq('id', quote.id)
     return NextResponse.json({ success: true, depositAmount })
-  } catch (error: any) {
+  } catch (error) {
     console.error('ACCEPT API ERROR:', error)
     return NextResponse.json({ error: 'Could not accept the quote. Please contact us.' }, { status: 500 })
   }

@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../../utils/supabase'
-import { FileText, CheckCircle, XCircle, Clock } from 'lucide-react'
+import { FileText } from 'lucide-react'
 
 export default function PartnerQuotations() {
   const router = useRouter()
@@ -19,7 +19,7 @@ export default function PartnerQuotations() {
         const { data: partner } = await supabase.from('partners').select('id').eq('email', session.user.email).single()
         
         if (partner) {
-          const { data, error } = await supabase
+          const { data } = await supabase
             .from('partner_quotations')
             .select(`
               *,
@@ -78,7 +78,7 @@ export default function PartnerQuotations() {
                     </span>
                   </div>
                   <div className="text-sm text-gray-600 mb-2">{request?.destination} · Travel Date: {request?.travel_date}</div>
-                  <div className="text-xs text-gray-500 italic">"{quote.inclusions}"</div>
+                  <div className="text-xs text-gray-500 italic">&quot;{quote.inclusions}&quot;</div>
                 </div>
                 
                 <div className="text-right">

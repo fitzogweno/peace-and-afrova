@@ -47,7 +47,7 @@ export async function POST(req: Request) {
       await db.from('driver_locations').delete().lt('recorded_at', cutoff)
     }
     return NextResponse.json({ success: true }, { headers: noStore })
-  } catch (error: any) {
+  } catch (error) {
     console.error('DRIVER LOCATION ERROR:', error)
     return NextResponse.json({ error: 'Could not save the position' }, { status: 500, headers: noStore })
   }

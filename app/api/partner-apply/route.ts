@@ -73,7 +73,7 @@ export async function POST(req: Request) {
     })
 
     return NextResponse.json({ success: true, application_reference: applicationRef })
-  } catch (error: any) {
+  } catch (error) {
     console.error("PARTNER APPLY ERROR:", error)
     return NextResponse.json({ error: 'Could not submit your application. Please try again.' }, { status: 500 })
   }

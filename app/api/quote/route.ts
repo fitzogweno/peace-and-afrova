@@ -1,8 +1,8 @@
 import { makeRef } from '../../../lib/refs'
 import { requireAdmin } from '../../../lib/auth-admin'
 import { supabaseAdmin } from '../../../lib/supabase-admin'
-import { esc } from '../../../lib/html'
 import { NextResponse } from 'next/server'
+import { errMsg } from '../../../lib/errors'
 
 export async function POST(req: Request) {
   const auth = await requireAdmin(req)
@@ -94,8 +94,8 @@ export async function POST(req: Request) {
     if (itemsError) throw itemsError
 
     return NextResponse.json({ success: true, ref })
-  } catch (error: any) {
+  } catch (error) {
     console.error('QUOTE SAVE ERROR:', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return NextResponse.json({ error: errMsg(error) }, { status: 500 })
   }
 }

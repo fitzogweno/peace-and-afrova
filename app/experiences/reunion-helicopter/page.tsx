@@ -66,7 +66,7 @@ export default function ReunionHelicopterPage() {
             <p className="text-[#4A4A4A] leading-relaxed mb-6 font-light">
               Fly directly into the heart of an active volcano. Soar over the lunar landscape of Piton de la Fournaise, one of the most active volcanoes in the world. You will witness the dramatic cirques and the raw, untamed beauty of Réunion Island from a perspective few ever see.
             </p>
-            <h3 className="font-serif text-xl text-[#1B4D3E] mb-4">What's Included</h3>
+            <h3 className="font-serif text-xl text-[#1B4D3E] mb-4">What&apos;s Included</h3>
             <ul className="grid md:grid-cols-2 gap-4">
               {['25-minute private flight', 'Piton de la Fournaise route', 'Complimentary shuttle from South hotels', 'Coffee & Water at base'].map((item, i) => (
                 <li key={i} className="flex items-center gap-2 text-sm text-[#4A4A4A]"><CheckCircle2 size={16} className="text-[#C9A961]"/> {item}</li>

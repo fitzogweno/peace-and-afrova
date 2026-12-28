@@ -5,6 +5,12 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, Lock, FileText, ChevronRight, MessageCircle, Phone, Mail, MapPin, Database } from 'lucide-react'
 
+const Badge = ({ text }: { text: string }) => (
+  <span className="inline-block bg-[#1B4D3E] text-[#C9A961] text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-widest mb-4 shadow-sm">
+    {text}
+  </span>
+)
+
 export default function PrivacyPage() {
   const [currentDate, setCurrentDate] = useState('')
 
@@ -22,11 +28,6 @@ export default function PrivacyPage() {
     { id: "contact", title: "Contact Us" },
   ]
 
-  const Badge = ({ text }: { text: string }) => (
-    <span className="inline-block bg-[#1B4D3E] text-[#C9A961] text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-widest mb-4 shadow-sm">
-      {text}
-    </span>
-  )
 
   return (
     <main className="min-h-screen bg-[#F5F0E6] font-sans text-[#1A1A1A] pb-24">
@@ -82,7 +83,7 @@ export default function PrivacyPage() {
                 <Badge text="Section 01" />
                 <h2 className="font-serif text-2xl text-[#1B4D3E] mb-4">Introduction</h2>
                 <p>
-                  At Peace and Afrova Group Company Ltd ("we", "our", or "us"), we are committed to protecting your privacy and handling your personal data with absolute precision and care.
+                  At Peace and Afrova Group Company Ltd (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;), we are committed to protecting your privacy and handling your personal data with absolute precision and care.
                 </p>
                 <p className="mt-3">
                   This Privacy Policy explains how we collect, use, and protect your information when you visit our website, use our Guest Portal, or book a journey with us. We comply with the <strong>Mauritius Data Protection Act (DPA) 2017</strong>.

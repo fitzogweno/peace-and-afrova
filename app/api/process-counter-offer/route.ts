@@ -39,7 +39,7 @@ export async function POST(req: Request) {
     const { error } = await supabase.from('quotations').update(update).eq('id', quoteId)
     if (error) throw error
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch (error) {
     console.error('COUNTER OFFER ERROR:', error)
     return NextResponse.json({ error: 'Could not process the request' }, { status: 500 })
   }

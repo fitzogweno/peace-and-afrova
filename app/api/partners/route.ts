@@ -13,7 +13,7 @@ export async function GET(req: Request) {
       .order('created_at', { ascending: false })
     if (error) throw error
     return NextResponse.json({ partners: data })
-  } catch (error: any) {
+  } catch (error) {
     console.error('PARTNERS LIST ERROR:', error)
     return NextResponse.json({ error: 'Failed to load partners' }, { status: 500 })
   }

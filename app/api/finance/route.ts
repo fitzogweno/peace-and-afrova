@@ -70,7 +70,7 @@ export async function GET(req: Request) {
       totalGrossProfit: round2(totalGrossProfit),
       chartData,
     })
-  } catch (error: any) {
+  } catch (error) {
     console.error('FINANCE API ERROR:', error)
     return NextResponse.json({ error: 'Failed to load finance data' }, { status: 500 })
   }

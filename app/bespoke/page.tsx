@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, CheckCircle, Accessibility, Sparkles } from 'luc
 import { useApp } from '../context/AppContext'
 import { takeTurnstileToken } from '../../lib/turnstile-client'
 import { buildEstimate, sanitizeInput } from '../../lib/estimator'
+import { errMsg } from '../../lib/errors'
 
 function BespokeForm() {
   const router = useRouter()
@@ -134,7 +135,6 @@ function BespokeForm() {
     chauffeur: formData.needs_chauffeur,
   }
   const estimate = buildEstimate(sanitizeInput(selections))
-  const liveEstimate = estimate.total
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -196,8 +196,8 @@ function BespokeForm() {
         setErrorMsg(responseData.error || 'Something went wrong. Please try again.')
         setIsSubmitting(false)
       }
-    } catch (error: any) {
-      setErrorMsg(`Network Error: ${error.message}`)
+    } catch (error) {
+      setErrorMsg(`Network Error: ${errMsg(error)}`)
       setIsSubmitting(false)
     }
   }
@@ -331,7 +331,7 @@ function BespokeForm() {
                 </div>
                 {Number(formData.children) > 0 && (
                   <div className="animate-in fade-in slide-in-from-top-2">
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Children's Ages</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Children&apos;s Ages</label>
                     <input type="text" name="child_ages" value={formData.child_ages} onChange={handleChange} placeholder="e.g. 4 and 7" className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                 )}
@@ -477,7 +477,7 @@ function BespokeForm() {
             {step === 5 && (
               <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
                 <div>
-                  <h2 className="font-serif text-2xl text-[#1B4D3E] mb-2">Let's get acquainted.</h2>
+                  <h2 className="font-serif text-2xl text-[#1B4D3E] mb-2">Let&apos;s get acquainted.</h2>
                   <p className="text-sm text-[#777777] mb-6">How can we prepare your proposal?</p>
                 </div>
 

@@ -56,7 +56,7 @@ export default function AdminLogin() {
         // 3. Success!
         router.push('/admin')
       }
-    } catch (err: any) {
+    } catch {
       setError("An unexpected error occurred. Check your console.")
       setLoading(false)
     }

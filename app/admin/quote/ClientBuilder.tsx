@@ -53,10 +53,8 @@ function BuilderContent() {
       
       if (clientData) {
         setEnquiryDetails(clientData)
-        // @ts-ignore
-        setCustomerName(clientData.customers.full_name)
-        // @ts-ignore
-        setCustomerEmail(clientData.customers.email)
+        setCustomerName((clientData as unknown as { customers: { full_name: string; email: string } }).customers.full_name)
+        setCustomerEmail((clientData as unknown as { customers: { full_name: string; email: string } }).customers.email)
         setTravelDate(clientData.travel_start)
       }
 
@@ -258,7 +256,7 @@ function BuilderContent() {
 
         {chosen.length > 0 && (
           <div className="print:hidden mb-8 border border-[#E5DFD3] bg-white p-4">
-            <div className="text-xs uppercase tracking-widest text-[#1B4D3E] font-bold mb-3">Client's choices in this quote</div>
+            <div className="text-xs uppercase tracking-widest text-[#1B4D3E] font-bold mb-3">Client&apos;s choices in this quote</div>
             <div className="flex flex-wrap gap-2">
               {chosen.map(c => inQuote(c.match) ? (
                 <span key={c.label} className="text-xs px-3 py-1 bg-green-50 text-green-800 border border-green-200">In quote: {c.label}</span>

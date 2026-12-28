@@ -7,6 +7,7 @@ import { rateLimit, clientIp } from '../../../lib/rate-limit'
 import { verifyTurnstile } from '../../../lib/turnstile'
 import { buildEstimate, sanitizeInput, toQuoteItems } from '../../../lib/estimator'
 import { emailLayout } from '../../../lib/email-layout'
+import { errMsg } from '../../../lib/errors'
 
 export async function POST(req: Request) {
   const limited = await rateLimit(req, 'enquiry', 5, 3600)
@@ -178,8 +179,8 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch (error) {
     console.error("ENQUIRY API ERROR:", error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return NextResponse.json({ error: errMsg(error) }, { status: 500 })
   }
 }

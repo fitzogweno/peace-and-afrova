@@ -50,7 +50,7 @@ export async function POST(req: Request) {
       `${partner.company_name} quoted ${currency} ${amount.toLocaleString()} for ${request.service_type} in ${request.destination} on ${request.travel_date}.\nReview and accept it in Admin > Requests.`
     ))
     return NextResponse.json({ success: true, revised: !!existing })
-  } catch (error: any) {
+  } catch (error) {
     console.error('PARTNER QUOTE ERROR:', error)
     return NextResponse.json({ error: 'Could not submit your quotation' }, { status: 500 })
   }

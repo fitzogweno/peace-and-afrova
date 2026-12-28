@@ -52,7 +52,7 @@ export async function POST(req: Request) {
       })
     }
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch (error) {
     console.error('PAY BALANCE ERROR:', error)
     return NextResponse.json({ error: 'Could not record the balance payment' }, { status: 500 })
   }

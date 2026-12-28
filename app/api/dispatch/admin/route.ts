@@ -46,7 +46,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: true, state: r.state })
     }
     return NextResponse.json({ error: 'Unknown action' }, { status: 400 })
-  } catch (error: any) {
+  } catch (error) {
     console.error('DISPATCH ADMIN ERROR:', error)
     return NextResponse.json({ error: 'Action failed' }, { status: 500 })
   }

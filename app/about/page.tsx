@@ -1,7 +1,7 @@
 "use client"
 
 import Link from 'next/link'
-import { ArrowLeft, Compass, ShieldCheck, Heart, PlaneTakeoff, Key, Sparkles, MapPin } from 'lucide-react'
+import { ArrowLeft, PlaneTakeoff, Key, Sparkles } from 'lucide-react'
 import NavLinks from '../components/NavLinks'
 import MobileMenu from '../components/MobileMenu'
 
@@ -59,7 +59,7 @@ export default function AboutPage() {
           </h1>
           <div className="w-16 h-px bg-[#C9A961] mx-auto mb-8" />
           <p className="text-xl md:text-2xl text-[#4A4A4A] leading-relaxed font-light italic max-w-3xl mx-auto">
-            "We don't just book trips. We architect memories that linger long after the tan fades."
+            &quot;We don&apos;t just book trips. We architect memories that linger long after the tan fades.&quot;
           </p>
         </div>
       </section>

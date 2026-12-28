@@ -109,7 +109,7 @@ export default function ContactPage() {
                 <div className="flex gap-1 mb-4 text-[#C9A961]">
                   {[...Array(review.rating)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}
                 </div>
-                <p className="text-gray-600 italic mb-6">"{review.review_text}"</p>
+                <p className="text-gray-600 italic mb-6">&quot;{review.review_text}&quot;</p>
                 <div className="text-xs tracking-widest uppercase text-[#1B4D3E] font-medium">
                   — {review.client_name}
                 </div>
@@ -120,7 +120,7 @@ export default function ContactPage() {
                 <div className="flex gap-1 mb-4 text-[#C9A961]">
                   {[...Array(review.rating)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}
                 </div>
-                <p className="text-gray-600 italic mb-6">"{review.review_text}"</p>
+                <p className="text-gray-600 italic mb-6">&quot;{review.review_text}&quot;</p>
                 <div className="text-xs tracking-widest uppercase text-[#1B4D3E] font-medium">
                   — {review.client_name}
                 </div>

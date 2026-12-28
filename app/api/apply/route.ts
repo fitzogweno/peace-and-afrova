@@ -114,7 +114,7 @@ export async function POST(req: Request) {
     ])
 
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch (error) {
     if (uploadedPath) await db.storage.from('cvs').remove([uploadedPath]).catch(() => {})
     console.error('Application API Error:', error)
     return NextResponse.json({ error: 'Could not submit your application. Please try again.' }, { status: 500 })

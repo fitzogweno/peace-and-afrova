@@ -4,6 +4,7 @@ import { esc, isEmail } from '../../../lib/html'
 import { emailLayout } from '../../../lib/email-layout'
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { errMsg } from '../../../lib/errors'
 
 export async function POST(req: Request) {
   const auth = await requireAdmin(req)
@@ -68,7 +69,7 @@ export async function POST(req: Request) {
       .eq('quote_status', 'Draft')
 
     return NextResponse.json({ success: true })
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  } catch (error) {
+    return NextResponse.json({ error: errMsg(error) }, { status: 500 })
   }
 }

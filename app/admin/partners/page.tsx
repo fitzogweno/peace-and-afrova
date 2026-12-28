@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 import { supabase } from '../../utils/supabase'
 import { Building2, Mail, Phone, Globe, Map, CheckCircle, XCircle, Users } from 'lucide-react'
 import { adminFetch } from '../../../lib/admin-fetch'
+import { errMsg } from '../../../lib/errors'
 
 export default function AdminPartners() {
   const router = useRouter()
@@ -51,8 +51,8 @@ export default function AdminPartners() {
       } else {
         alert(`Failed: ${data.error || 'Unknown error'}`)
       }
-    } catch (err: any) {
-      alert(`Error processing application: ${err.message}`)
+    } catch (err) {
+      alert(`Error processing application: ${errMsg(err)}`)
     } finally {
       setProcessingId(null)
     }
@@ -115,7 +115,7 @@ export default function AdminPartners() {
                     <div className="flex flex-wrap gap-1 mt-1">
                       {app.services?.map((s: string) => <span key={s} className="bg-[#FAF7F0] text-[#3D8B8B] border border-[#E5DFD3] px-2 py-0.5 rounded text-xs">{s}</span>)}
                     </div>
-                    <p className="text-gray-600 italic mt-2 text-xs">"{app.introduction}"</p>
+                    <p className="text-gray-600 italic mt-2 text-xs">&quot;{app.introduction}&quot;</p>
                   </div>
                 </div>
               </div>

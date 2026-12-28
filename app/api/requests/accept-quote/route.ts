@@ -57,7 +57,7 @@ export async function POST(req: Request) {
       success: true, alreadyAccepted: result.alreadyAccepted, jobId: result.job_id,
       confirmationNumber: result.confirmation_number ?? null, closedCompeting: (result.closed || []).length,
     })
-  } catch (error: any) {
+  } catch (error) {
     console.error('ACCEPT PARTNER QUOTE ERROR:', error)
     return NextResponse.json({ error: 'Could not accept the quotation' }, { status: 500 })
   }

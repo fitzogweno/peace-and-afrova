@@ -28,7 +28,7 @@ export default function PartnerLogin() {
         router.push('/partners/dashboard')
         router.refresh()
       }
-    } catch (err: any) {
+    } catch {
       setError("An unexpected error occurred.")
     } finally {
       setLoading(false)

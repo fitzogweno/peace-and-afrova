@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../../utils/supabase'
-import { Send, Upload, FileText } from 'lucide-react'
+import { Upload, FileText } from 'lucide-react'
 
 export default function PartnerInvoices() {
   const router = useRouter()
@@ -21,7 +21,7 @@ export default function PartnerInvoices() {
         if (partner) {
           // For now, we fetch completed or picked-up jobs. 
           // In the future, this will join a dedicated 'partner_invoices' table.
-          const { data, error } = await supabase
+          const { data } = await supabase
             .from('supplier_bookings')
             .select('*')
             .eq('partner_id', partner.id)

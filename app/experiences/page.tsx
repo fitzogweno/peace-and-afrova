@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { ArrowRight, X, CheckCircle, Compass, Send, MapPin, Plane, Car, Hotel, Ship, Sparkles, Plus, Users, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, X, CheckCircle, Send, MapPin, Plus, Users, ArrowUpRight } from 'lucide-react'
 import { supabase } from '../utils/supabase'
 import { useApp } from '../context/AppContext'
 import { takeTurnstileToken } from '../../lib/turnstile-client'
@@ -11,7 +11,6 @@ import MobileMenu from '../components/MobileMenu'
 
 export default function ExperiencesPage() {
   const [experiences, setExperiences] = useState<any[]>([])
-  const [selectedExp, setSelectedExp] = useState<any>(null)
   const [loading, setLoading] = useState(true)
   
   // Filters
@@ -122,7 +121,7 @@ export default function ExperiencesPage() {
       setIsSuccess(true)
       setItinerary([]) 
       setNumChildren(0)
-    } catch (err) {
+    } catch {
       alert("Something went wrong. Please try again.")
     } finally {
       setIsSubmitting(false)
@@ -378,7 +377,7 @@ export default function ExperiencesPage() {
 
                     {numChildren > 0 && (
                       <div className="space-y-4 animate-in fade-in slide-in-from-top-2 pt-2 border-t border-[#E5DFD3]">
-                        <div><label className="block text-[10px] tracking-widest uppercase text-gray-500 font-bold mb-2">Children's Ages *</label><input required name="child_ages" type="text" placeholder="e.g., 4 and 7" className="w-full border-b border-[#E5DFD3] py-2 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#C9A961] bg-transparent" /></div>
+                        <div><label className="block text-[10px] tracking-widest uppercase text-gray-500 font-bold mb-2">Children&apos;s Ages *</label><input required name="child_ages" type="text" placeholder="e.g., 4 and 7" className="w-full border-b border-[#E5DFD3] py-2 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#C9A961] bg-transparent" /></div>
                         <div><label className="block text-[10px] tracking-widest uppercase text-gray-500 font-bold mb-2">Specific Family Requirements</label><input name="family_needs" type="text" placeholder="e.g., Car seats, cot in room" className="w-full border-b border-[#E5DFD3] py-2 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#C9A961] bg-transparent" /></div>
                       </div>
                     )}
