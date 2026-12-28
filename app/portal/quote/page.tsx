@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { Handshake, AlertCircle, ShieldCheck } from 'lucide-react'
 import TripCompanion from '../../components/TripCompanion'
 import GuestCodeCard from '../../components/GuestCodeCard'
+import PaymentPanel from '../../components/PaymentPanel'
 import { formatQuoteMoney } from '../../../lib/quote-money'
 
 function PortalContent() {
@@ -90,6 +91,7 @@ function PortalContent() {
   // Calculate the Adjusted Total
   const originalTotal = quote.total
   const adjustedTotal = originalTotal - serviceCredit
+  const hasBooking = Array.isArray(quote.bookings) ? quote.bookings.length > 0 : !!quote.bookings
   const lineItems: any[] = Array.isArray(quote.quotation_items) ? quote.quotation_items : []
   const itemsSum = lineItems.reduce((a, it) => a + (Number(it.total_line) || 0), 0)
   const discountAmt = Math.max(0, itemsSum - (Number(quote.subtotal) || itemsSum))
@@ -176,7 +178,7 @@ function PortalContent() {
           </div>
         )}
 
-        {!paymentData && !showAmendment && !offerSuccess && quote.counter_offer_status !== 'Pending' && (
+        {!paymentData && !hasBooking && !showAmendment && !offerSuccess && quote.counter_offer_status !== 'Pending' && (
           <div className="flex flex-col md:flex-row gap-4 justify-center mt-12">
             <button onClick={handleAccept} disabled={isAccepting} className="bg-[#1B4D3E] text-white px-8 py-4 text-sm tracking-widest uppercase hover:bg-[#2A6B58] transition disabled:opacity-50">
               {isAccepting ? 'PROCESSING...' : 'ACCEPT & PAY DEPOSIT'}
@@ -228,18 +230,6 @@ function PortalContent() {
               </div>
             </div>
 
-            <div className="mb-6">
-              <h4 className="text-xs tracking-widest uppercase text-[#1B4D3E] mb-3 font-medium">Payment Instructions</h4>
-              <ul className="text-sm text-gray-700 space-y-1 bg-[#FAF7F0] p-4">
-                <li><strong>Bank:</strong> Mauritius Commercial Bank (MCB)</li>
-                <li><strong>Account Name:</strong> Peace and Afrova Group Company Ltd</li>
-                <li><strong>Account No:</strong> 000456908943</li>
-                <li><strong>SWIFT / BIC:</strong> MCBLMUMU</li>
-                <li><strong>Account Currency:</strong> USD</li>
-                <li><strong>Reference:</strong> {quote.booking_ref}</li>
-              </ul>
-            </div>
-
             <div className="mt-8 pt-6 border-t border-[#E5DFD3]">
               <Link href={`/portal/hub?ref=${quote.booking_ref}`} className="inline-block w-full text-center bg-[#1B4D3E] text-white px-8 py-4 text-sm tracking-widest uppercase hover:bg-[#C9A961] hover:text-[#1B4D3E] transition">
                 Go to Your Private Dashboard
@@ -247,6 +237,8 @@ function PortalContent() {
             </div>
           </div>
         )}
+
+        {(paymentData || hasBooking) && <PaymentPanel bookingRef={quote.booking_ref} />}
 
         {showAmendment && !offerSuccess && (
           <div className="mt-12 bg-[#FAF7F0] border border-[#C9A961] p-6 md:p-8 animate-in fade-in slide-in-from-top-4">

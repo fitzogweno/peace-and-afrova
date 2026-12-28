@@ -13,6 +13,7 @@ export default function AdminDashboard() {
   const [enquiries, setEnquiries] = useState<any[]>([])
   const [allBookings, setAllBookings] = useState<any[]>([])
   const [pendingBookings, setPendingBookings] = useState<any[]>([])
+  const [payClaims, setPayClaims] = useState(0) // guest payment notices waiting to be checked against the bank
   const [conciergeRequests, setConciergeRequests] = useState<any[]>([])
   const [upsellRequests, setUpsellRequests] = useState<any[]>([])
   const [pendingBranding, setPendingBranding] = useState<any[]>([])
@@ -53,6 +54,10 @@ export default function AdminDashboard() {
 
       const { data: pendingData } = await supabase.from('bookings').select(`*, payments ( id, amount )`).eq('payment_status', 'Pending')
       if (pendingData) setPendingBookings(pendingData)
+      try {
+        const pr = await adminFetch('/api/admin/payments')
+        if (pr.ok) setPayClaims(((await pr.json()).claims || []).length)
+      } catch { /* the card still shows deposits awaited */ }
 
       const { data: conciergeData } = await supabase.from('concierge_requests').select('*').eq('status', 'pending').eq('is_upsell', false).order('created_at', { ascending: false })
       if (conciergeData) setConciergeRequests(conciergeData)
@@ -100,7 +105,7 @@ export default function AdminDashboard() {
     setBusyQuote(null)
   }
 
-  const totalAlerts = tailorRequests.length + disruptions.length + pendingBookings.length + conciergeRequests.length + upsellRequests.length + pendingBranding.length
+  const totalAlerts = tailorRequests.length + disruptions.length + Math.max(pendingBookings.length, payClaims) + conciergeRequests.length + upsellRequests.length + pendingBranding.length
 
   return (
     <div className="max-w-6xl mx-auto space-y-8">
@@ -203,11 +208,11 @@ export default function AdminDashboard() {
             </Link>
           )}
 
-          {pendingBookings.length > 0 && (
-            <Link href="/admin" className="flex items-center justify-between p-3 bg-orange-50 border border-orange-100 rounded-md hover:bg-orange-100 transition">
+          {(pendingBookings.length > 0 || payClaims > 0) && (
+            <Link href="/admin/payments" className="flex items-center justify-between p-3 bg-orange-50 border border-orange-100 rounded-md hover:bg-orange-100 transition">
               <div className="flex items-center gap-3">
                 <Wallet size={18} className="text-orange-600" />
-                <span className="text-sm font-medium text-orange-800">Payment review: {pendingBookings.length} deposit(s) to confirm</span>
+                <span className="text-sm font-medium text-orange-800">Payments: {payClaims} notice(s) to check, {pendingBookings.length} deposit(s) awaited</span>
               </div>
               <span className="text-xs font-bold text-orange-600 uppercase">Review</span>
             </Link>

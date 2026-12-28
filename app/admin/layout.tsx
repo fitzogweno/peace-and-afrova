@@ -5,7 +5,7 @@ import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '../utils/supabase'
 import { adminFetch } from '../../lib/admin-fetch'
-import { Briefcase, LayoutDashboard, Calendar, Map, Navigation, Wallet, Handshake, CheckCircle, Settings, Users, LogOut, Zap, KeyRound } from 'lucide-react'
+import { Briefcase, LayoutDashboard, Calendar, Map, Navigation, Wallet, Handshake, CheckCircle, Settings, Users, LogOut, Zap, KeyRound, Banknote } from 'lucide-react'
 import { TOUR_OPERATOR_ENABLED } from '../../lib/features'
 
 function AdminShell({ children }: { children: React.ReactNode }) {
@@ -66,6 +66,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
     { name: 'Dashboard', href: '/admin', icon: <LayoutDashboard size={18} /> },
     { name: 'Service Requests', href: '/admin/requests', icon: <Map size={18} /> },
     { name: 'Operations & Bookings', href: '/admin/bookings', icon: <Calendar size={18} /> },
+    { name: 'Payments', href: '/admin/payments', icon: <Banknote size={18} /> },
     { name: 'Dispatch Board', href: '/admin/dispatch', icon: <Navigation size={18} /> },
     { name: 'Auto-Dispatch', href: '/admin/auto-dispatch', icon: <Zap size={18} /> },
     { name: 'Supplier Scorecard', href: '/admin/suppliers', icon: <Users size={18} /> },
