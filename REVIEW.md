@@ -250,3 +250,10 @@ Open: replace the bank placeholders shown to guests (`[Your Bank Name - MCB / SB
 - Left on the old plain layout on purpose: flight-delay email to drivers, admin-only alerts (`flight-watch.ts`, amendment, concierge request, partner application).
 - Live database: one empty draft quote (`DRAFT-2026-RHAJEWT9`) and one test "Valued Guest" customer row deleted. No schema changes.
 - Deferred by the owner: estimator placeholder rates, Sensitive flag on `OPENWEATHER_API_KEY`, Resend domain check, real-phone Live Arrival test.
+
+## Careers end to end (28 Dec 2026)
+
+- Found: the `cvs` bucket did not exist (any application with a CV failed), the form never sent `job_id` (every application was refused), and CV links were public URLs.
+- Live database (migration `careers_private_cv_bucket`, also saved as `supabase/section-10-careers-cvs.sql`): private `cvs` bucket (5 MB, PDF and Word only, no storage policies so only the server can touch it); `applications.cv_path`, `reviewed_at`, `notes`; one application per person per job (unique index); status limited to New, Reviewing, Shortlisted, Interview, Rejected, Hired.
+- `/api/apply`: server checks the job is open, validates and lowercases input, checks the file's real type (not just its name), stores the CV under a random name, removes the file if the save fails, honeypot against bots, emails the applicant a confirmation and alerts the admin address.
+- New admin page `/admin/careers`: filter by status, search, open CV through a 60 second signed link, change status, private notes. The CV never has a public address.

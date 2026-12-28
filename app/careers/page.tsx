@@ -220,6 +220,9 @@ export default function CareersPage() {
                   </div>
                 )}
                 
+                <input type="hidden" name="job_id" value={selectedJob.id} />
+                {/* Honeypot: hidden from people, bots fill it in */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
                 <div>
                   <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-1 font-medium">Full Name</label>
                   <input required name="full_name" type="text" className="w-full border border-[#E5DFD3] bg-white p-3 text-sm focus:outline-none focus:border-[#C9A961]" />
@@ -241,12 +244,16 @@ export default function CareersPage() {
 
                 {/* CV UPLOAD UI */}
                 <div>
-                  <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-1 font-medium">CV / Resume (PDF)</label>
+                  <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-1 font-medium">CV / Resume (PDF or Word, max 5 MB)</label>
                   <div className="border border-dashed border-[#C9A961] bg-white p-4 flex items-center justify-center relative hover:bg-[#FAF7F0] transition cursor-pointer">
                     <input 
                       type="file" 
                       accept=".pdf,.doc,.docx"
-                      onChange={(e) => setCvFile(e.target.files?.[0] || null)}
+                      onChange={(e) => {
+                        const f = e.target.files?.[0] || null
+                        if (f && f.size > 5 * 1024 * 1024) { setApplicationError("Your CV is larger than 5 MB. Please choose a smaller file."); e.target.value = ""; setCvFile(null); return }
+                        setApplicationError(""); setCvFile(f)
+                      }}
                       className="absolute inset-0 opacity-0 cursor-pointer"
                     />
                     <div className="text-center">

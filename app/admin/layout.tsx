@@ -5,7 +5,7 @@ import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '../utils/supabase'
 import { adminFetch } from '../../lib/admin-fetch'
-import { LayoutDashboard, Calendar, Map, Navigation, Wallet, Handshake, CheckCircle, Settings, Users, LogOut, Zap, KeyRound } from 'lucide-react'
+import { Briefcase, LayoutDashboard, Calendar, Map, Navigation, Wallet, Handshake, CheckCircle, Settings, Users, LogOut, Zap, KeyRound } from 'lucide-react'
 import { TOUR_OPERATOR_ENABLED } from '../../lib/features'
 
 function AdminShell({ children }: { children: React.ReactNode }) {
@@ -73,6 +73,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
     { name: 'Manage Reviews', href: '/admin/reviews', icon: <CheckCircle size={18} /> },
     { name: 'Rate Catalog', href: '/admin/rates', icon: <Settings size={18} /> },
     { name: 'Partner Network', href: '/admin/partners', icon: <Handshake size={18} /> },
+    { name: 'Careers', href: '/admin/careers', icon: <Briefcase size={18} /> },
     { name: 'Account & Security', href: '/admin/account', icon: <KeyRound size={18} /> },
   ]
 
