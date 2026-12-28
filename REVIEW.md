@@ -241,3 +241,12 @@ Found from a real booking test:
 5. The emailed link opened the sign-in-only hub. It now opens the proposal (`/portal/quote?ref=`) with no sign-in. The sign-in page gained "Email me a sign-in link" (no password) and returns the guest to the page they wanted. `/api/send-quote` refuses a DRAFT- reference.
 
 Open: replace the bank placeholders shown to guests (`[Your Bank Name - MCB / SBM]`, `[To be added]`); Supabase Redirect URLs must allow `https://peaceandafrova.com/portal/**`; Supabase's built-in email sender is rate limited, so connect Resend as custom SMTP before guests rely on sign-in links.
+
+## Email layout and test-data cleanup (28 Dec 2026)
+
+- New shared layout `lib/email-layout.ts` (table based, inline styles, EN and FR, anti-phishing "Stay safe" panel, legal footer with BRN and address).
+- Supabase sign-in, sign-up and reset emails use the same design (`supabase/email-templates/*.html`, built by `scripts/build-auth-emails.ts`) and are sent through Resend SMTP.
+- Converted to the layout: quote, enquiry auto-reply, balance reminder, abandoned-quote reminder, balance-paid confirmation, trip update, portal invite, review thank-you, driver job assignment, partner approval, partner and admin notifications (`lib/notify.ts`), flight-delay notice to the guest.
+- Left on the old plain layout on purpose: flight-delay email to drivers, admin-only alerts (`flight-watch.ts`, amendment, concierge request, partner application).
+- Live database: one empty draft quote (`DRAFT-2026-RHAJEWT9`) and one test "Valued Guest" customer row deleted. No schema changes.
+- Deferred by the owner: estimator placeholder rates, Sensitive flag on `OPENWEATHER_API_KEY`, Resend domain check, real-phone Live Arrival test.
