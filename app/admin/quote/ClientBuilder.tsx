@@ -17,6 +17,7 @@ function BuilderContent() {
   const [customerName, setCustomerName] = useState('Loading...')
   const [customerEmail, setCustomerEmail] = useState('')
   const [travelDate, setTravelDate] = useState('')
+  const [travelEnd, setTravelEnd] = useState('') // last day of the trip; drives the Trips board ("travelling", "finished")
   const [enquiryDetails, setEnquiryDetails] = useState<any>(null)
   const [isSaving, setIsSaving] = useState(false)
   const [isSending, setIsSending] = useState(false)
@@ -66,7 +67,7 @@ function BuilderContent() {
       // 🧠 3. CHECK FOR EXISTING DRAFT QUOTE
       const { data: draftData } = await supabase
         .from('quotations')
-        .select(`id, booking_ref, quote_status, currency, counter_offer_status, amendment_request, quotation_items (*)`)
+        .select(`id, booking_ref, quote_status, currency, counter_offer_status, amendment_request, travel_end, quotation_items (*)`)
         .eq('enquiry_id', enquiryId)
         .in('quote_status', ['Draft', 'Sent'])
         .order('created_at', { ascending: false })
@@ -75,6 +76,7 @@ function BuilderContent() {
 
       if (draftData) {
         setSavedRef(draftData.booking_ref)
+        if (draftData.travel_end) setTravelEnd(draftData.travel_end)
         if (draftData.counter_offer_status === 'Pending') setGuestRequest(draftData.amendment_request || 'The guest asked for changes.')
         if (draftData.currency) setQuoteCurrency(draftData.currency)
         if (draftData.quotation_items && draftData.quotation_items.length > 0) {
@@ -149,6 +151,7 @@ function BuilderContent() {
       body: JSON.stringify({ 
         enquiry_id: enquiryId, 
         travel_start: travelDate, 
+        travel_end: travelEnd || null,
         subtotal: discountedSubtotal, 
         vat, 
         total: totalMUR, 
@@ -248,6 +251,12 @@ function BuilderContent() {
               </div>
             </div>
             
+            <div className="mt-4 pt-4 border-t border-[#E5DFD3] flex flex-wrap items-center gap-3 text-sm print:hidden">
+              <label htmlFor="trip-end" className="text-xs uppercase text-gray-500">Trip end date</label>
+              <input id="trip-end" type="date" value={travelEnd} min={travelDate || undefined} onChange={(e) => setTravelEnd(e.target.value)} className="border border-[#E5DFD3] bg-white px-2 py-1 rounded-sm" />
+              <span className="text-xs text-gray-500">{travelEnd ? 'Used to mark the trip finished and close it.' : 'Optional. If left empty the trip is assumed to last 7 days.'}</span>
+            </div>
+
             <div className="mt-4 pt-4 border-t border-[#E5DFD3]">
               <span className="block text-xs uppercase text-gray-500 mb-2">Hotel Requirements</span>
               {enquiryDetails.has_hotel === 'yes' ? (

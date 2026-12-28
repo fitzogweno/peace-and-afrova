@@ -1,4 +1,5 @@
 import { NextResponse, connection } from 'next/server'
+import { logJourney } from '../../../../lib/journey-log'
 import { Resend } from 'resend'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { rateLimit } from '../../../../lib/rate-limit'
@@ -126,6 +127,7 @@ export async function POST(req: Request) {
         })
       } catch (err) { console.error('ADMIN PAYMENT NOTICE MAIL FAILED:', err) }
     }
+    await logJourney({ ref, kind: 'payment_notice', actor: 'guest', detail: `${type}: ${amountText}${bankRef ? ', ref ' + bankRef : ''}` })
     return NextResponse.json({ success: true })
   } catch (err) {
     console.error('PAYMENT NOTICE ERROR:', err)

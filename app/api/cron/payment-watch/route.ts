@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { logJourney } from '../../../../lib/journey-log'
 import { Resend } from 'resend'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { esc } from '../../../../lib/html'
@@ -44,7 +45,7 @@ export async function GET(request: Request) {
         button: { label: 'See payment details', path: `/portal/quote?ref=${encodeURIComponent(b.booking_ref)}` },
         footer: 'Tell us if anything is unclear. We are happy to help.',
       })
-      if (ok) nudged++
+      if (ok) { nudged++; await logJourney({ ref: b.booking_ref, kind: 'reminder:deposit' }) }
     }
 
     // 2. Admin summary.

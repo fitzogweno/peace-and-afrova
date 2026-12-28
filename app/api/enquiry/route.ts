@@ -1,4 +1,5 @@
 import { esc, isEmail } from '../../../lib/html'
+import { logJourney } from '../../../lib/journey-log'
 import { makeRef } from '../../../lib/refs'
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
@@ -71,6 +72,7 @@ export async function POST(req: Request) {
       .single()
 
     if (enquiryError) throw enquiryError
+    await logJourney({ enquiryId: enquiry.id, kind: 'enquiry_received', actor: 'guest', detail: String(data.destination || '').slice(0, 80) })
 
     // =====================================================================
     // DRAFT QUOTE: one line for every choice the guest made. The estimate is rebuilt here from their selections,

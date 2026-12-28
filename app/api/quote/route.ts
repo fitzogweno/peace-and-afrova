@@ -50,7 +50,7 @@ export async function POST(req: Request) {
         const ref = existing.booking_ref.startsWith('DRAFT-') ? makeRef('PA') : existing.booking_ref
         const { data: oldItems } = await supabase.from('quotation_items').select('id').eq('quotation_id', existing.id)
         const { error: upErr } = await supabase.from('quotations').update({
-          booking_ref: ref, travel_start: body.travel_start,
+          booking_ref: ref, travel_start: body.travel_start, travel_end: body.travel_end || null,
           subtotal: body.subtotal, vat: body.vat, total: body.total,
           currency: body.currency, exchange_rate: body.exchange_rate,
         }).eq('id', existing.id)
@@ -73,6 +73,7 @@ export async function POST(req: Request) {
         booking_ref: ref,
         enquiry_id: body.enquiry_id,
         travel_start: body.travel_start,
+        travel_end: body.travel_end || null,
         subtotal: body.subtotal,
         vat: body.vat,
         total: body.total,

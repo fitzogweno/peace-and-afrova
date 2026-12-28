@@ -1,4 +1,5 @@
 import { requireAdmin } from '../../../lib/auth-admin'
+import { logJourney } from '../../../lib/journey-log'
 import { supabaseAdmin } from '../../../lib/supabase-admin'
 import { esc, isEmail } from '../../../lib/html'
 import { emailLayout } from '../../../lib/email-layout'
@@ -82,6 +83,7 @@ export async function POST(req: Request) {
       .update({ quote_status: 'Sent', sent_at: new Date().toISOString() })
       .eq('booking_ref', body.quoteRef)
       .eq('quote_status', 'Draft')
+    await logJourney({ ref: body.quoteRef, kind: 'proposal_sent', actor: 'admin' })
 
     return NextResponse.json({ success: true })
   } catch (error) {

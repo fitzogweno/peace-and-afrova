@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { logJourney } from '../../../../lib/journey-log'
 import { Resend } from 'resend'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { esc } from '../../../../lib/html'
@@ -77,6 +78,7 @@ export async function GET(request: Request) {
         tag: 'quote-reminder',
       })
 
+      await logJourney({ ref: quote.booking_ref, kind: 'reminder:recovery' })
       await supabase.from('quotations').update({ recovery_email_sent_at: new Date().toISOString() }).eq('id', (quote as any).id)
       sent++
     }

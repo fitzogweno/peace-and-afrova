@@ -1,4 +1,5 @@
 import { supabaseAdmin } from './supabase-admin'
+import { logJourney } from './journey-log'
 import { sendGuestAck } from './guest-ack'
 import { sendTripPush } from './push'
 import { DEPOSIT_RATE, BALANCE_DUE_DAYS, round2 } from './pricing'
@@ -107,6 +108,7 @@ export async function recordReceipt(o: {
         button: { label: 'See how to pay the rest', path: link('/portal/quote') },
         footer: 'Tip: choose "OUR" charges when you send, so the full amount arrives.',
       })
+      await logJourney({ ref, kind: 'payment_short', actor: 'admin', detail: `${o.type}: short by ${remaining} ${st.currency}` })
       return { ok: true, outcome: 'short', remaining, emailed }
     }
 
@@ -142,6 +144,7 @@ export async function recordReceipt(o: {
       })
       await sendTripPush(ref, { title: 'Trip fully confirmed', body: 'Final balance received. Your itinerary is ready.', url: link('/portal/itinerary'), tag: 'payment-received' })
     }
+    await logJourney({ ref, kind: 'payment_confirmed', actor: 'admin', detail: `${o.type} received` })
     const over = cumulative - side.expected
     return { ok: true, outcome: 'confirmed', emailed, overpaid: over > side.expected * SHORT_TOLERANCE ? round2(over) : undefined }
   } catch (err) {
@@ -166,5 +169,6 @@ export async function rejectNotice(noticeId: string, note: string): Promise<{ ok
     button: { label: 'Check the payment details', path: `/portal/quote?ref=${encodeURIComponent(n.booking_ref)}` },
     footer: 'If you have a transfer receipt, please send it again with the "I have paid" button.',
   }) : false
+  await logJourney({ ref: n.booking_ref, kind: 'payment_rejected', actor: 'admin', detail: `${n.payment_type}: ${note}`.slice(0, 200) })
   return { ok: true, emailed }
 }

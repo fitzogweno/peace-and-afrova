@@ -1,4 +1,5 @@
 import { NextResponse, connection } from 'next/server'
+import { logJourney } from '../../../../lib/journey-log'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { rateLimit } from '../../../../lib/rate-limit'
 import { guestCode } from '../../../../lib/guest-code'
@@ -25,5 +26,7 @@ export async function GET(req: Request) {
   // Guests see what they are paying for, never what it costs us: only these sell-side columns are selected above.
   const q = data as any
   q.quotation_items = (q.quotation_items || []).sort((a: any, b: any) => String(a.created_at).localeCompare(String(b.created_at))).map((i: any) => ({ description: i.description, service_date: i.service_date, pax: i.pax, total_line: i.total_line }))
+  // Note that the guest opened it (at most once every 6 hours), so "never opened" and "opened, undecided" can be told apart.
+  await logJourney({ ref, kind: 'proposal_viewed', actor: 'guest', dedupeHours: 6 })
   return NextResponse.json({ quote: data, guest_code: guestCode(ref) }, { headers: { 'Cache-Control': 'no-store' } })
 }

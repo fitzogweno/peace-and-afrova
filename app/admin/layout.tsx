@@ -5,7 +5,7 @@ import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '../utils/supabase'
 import { adminFetch } from '../../lib/admin-fetch'
-import { Briefcase, LayoutDashboard, Calendar, Map, Navigation, Wallet, Handshake, CheckCircle, Settings, Users, LogOut, Zap, KeyRound, Banknote } from 'lucide-react'
+import { Briefcase, LayoutDashboard, Calendar, Map, Navigation, Wallet, Handshake, CheckCircle, Settings, Users, LogOut, Zap, KeyRound, Banknote, Route } from 'lucide-react'
 import { TOUR_OPERATOR_ENABLED } from '../../lib/features'
 
 function AdminShell({ children }: { children: React.ReactNode }) {
@@ -64,6 +64,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
   // The single source of truth for your sidebar links
   const menuItems = [
     { name: 'Dashboard', href: '/admin', icon: <LayoutDashboard size={18} /> },
+    { name: 'Trips', href: '/admin/journeys', icon: <Route size={18} /> },
     { name: 'Service Requests', href: '/admin/requests', icon: <Map size={18} /> },
     { name: 'Operations & Bookings', href: '/admin/bookings', icon: <Calendar size={18} /> },
     { name: 'Payments', href: '/admin/payments', icon: <Banknote size={18} /> },

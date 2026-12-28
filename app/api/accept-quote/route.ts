@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { logJourney } from '../../../lib/journey-log'
 import { supabaseAdmin } from '../../../lib/supabase-admin'
 import { DEPOSIT_RATE, round2 } from '../../../lib/pricing'
 import { rateLimit } from '../../../lib/rate-limit'
@@ -79,6 +80,7 @@ export async function POST(req: Request) {
     if (paymentError) throw paymentError
 
     await supabase.from('quotations').update({ quote_status: 'Accepted' }).eq('id', quote.id)
+    await logJourney({ ref: (quote as any).booking_ref, kind: 'accepted', actor: 'guest' })
     return NextResponse.json({ success: true, depositAmount })
   } catch (error) {
     console.error('ACCEPT API ERROR:', error)

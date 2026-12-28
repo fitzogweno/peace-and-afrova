@@ -1,4 +1,5 @@
 import { supabaseAdmin } from './supabase-admin'
+import { logJourney } from './journey-log'
 import { sendGuestAck } from './guest-ack'
 import { sendTripPush } from './push'
 import { formatQuoteMoney } from './quote-money'
@@ -42,6 +43,7 @@ export async function notifyProposalResult(quoteId: string, outcome: 'updated' |
       body: updated ? 'We updated your proposal. Tap to review the new total.' : 'Tap to see our reply.',
       url: path, tag: 'proposal-update',
     })
+    await logJourney({ ref, kind: updated ? 'proposal_updated' : 'proposal_declined', actor: 'admin', detail: emailed ? 'Guest emailed' : 'Email failed' })
     return { emailed, pushed }
   } catch (err) {
     console.error('PROPOSAL RESULT NOTIFY FAILED:', err)

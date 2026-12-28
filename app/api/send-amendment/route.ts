@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '../../../lib/supabase-admin'
+import { logJourney } from '../../../lib/journey-log'
 import { esc } from '../../../lib/html'
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
@@ -52,6 +53,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'This proposal can no longer be changed.' }, { status: 409 })
     }
 
+    await logJourney({ ref: quoteRef, kind: 'tailor_requested', actor: 'guest', detail: `${body.adjustmentType || 'Change'}${body.targetBudget ? ', budget ' + body.targetBudget : ''}` })
     const resend = new Resend(process.env.RESEND_API_KEY)
     const { error: mailError } = await resend.emails.send({
       from: 'Peace and Afrova <bookings@peaceandafrova.com>',

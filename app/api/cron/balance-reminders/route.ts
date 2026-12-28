@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { logJourney } from '../../../../lib/journey-log'
 import { Resend } from 'resend'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { esc } from '../../../../lib/html'
@@ -85,6 +86,7 @@ export async function GET(request: Request) {
         tag: 'balance-due',
       })
 
+      await logJourney({ ref: booking.booking_ref, kind: 'reminder:balance' })
       const { error: markErr } = await supabase
         .from('bookings')
         .update({ balance_reminder_sent_at: new Date().toISOString() })

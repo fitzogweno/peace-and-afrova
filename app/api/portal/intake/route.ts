@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { logJourney } from '../../../../lib/journey-log'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { getPortalUser, ownedQuotationId } from '../../../../lib/portal-auth'
 
@@ -22,5 +23,6 @@ export async function POST(req: Request) {
     intake_submitted: true,
   }).eq('quotation_id', quotationId)
   if (error) return NextResponse.json({ error: 'Could not save your details' }, { status: 500 })
+  await logJourney({ ref: String(body.ref || ''), kind: 'intake_submitted', actor: 'guest' })
   return NextResponse.json({ success: true })
 }
