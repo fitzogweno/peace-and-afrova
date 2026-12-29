@@ -79,6 +79,8 @@ export async function POST(req: Request) {
     // never taken from the browser. The DRAFT- prefix cannot be accepted by the client (see /api/accept-quote).
     // =====================================================================
     let draftSummary = 'No draft quotation could be generated. Please build one from the brief.'
+    // What the guest sees in their confirmation email. Stays null if the estimate could not be built.
+    let guestPricing: { rows: { description: string; pax: number; amount: number }[]; total: number; low: number; high: number; notes: string[] } | null = null
     try {
       const est = buildEstimate(sanitizeInput(data.selections))
       if (est.lines.length > 0) {
@@ -117,6 +119,10 @@ export async function POST(req: Request) {
         if (itemsError) {
           await supabase.from('quotations').delete().eq('id', draftQuote.id) // never leave an empty draft behind
           throw itemsError
+        }
+        guestPricing = {
+          rows: items.map(it => ({ description: it.description, pax: it.pax, amount: Math.round(it.sell_price * it.pax * 1.15) })),
+          total: Math.round(total), low: est.low, high: est.high, notes: est.notes,
         }
         draftSummary = `A draft quotation with ${items.length} line${items.length === 1 ? '' : 's'} (about Rs ${Math.round(total).toLocaleString('en-US')} incl. VAT) was prepared from the guest's choices.`
       }
@@ -159,7 +165,9 @@ export async function POST(req: Request) {
         to: [data.email],
         subject: `We have received your journey request, ${first}`,
         html: emailLayout({
-          preheader: 'Your Journey Designers are preparing your proposal. Expect to hear from us within 24 to 48 hours.',
+          preheader: guestPricing
+            ? `Your indicative price is about Rs ${guestPricing.total.toLocaleString('en-US')} including VAT. Your final quotation follows within 24 to 48 hours.`
+            : 'Your Journey Designers are preparing your proposal. Expect to hear from us within 24 to 48 hours.',
           heading: 'Your journey has begun',
           bodyHtml: `
             <p style="margin:0 0 14px 0;">Dear ${esc(first)},</p>
@@ -170,7 +178,15 @@ export async function POST(req: Request) {
               Travel date: ${esc(data.travel_start)}<br>
               Party: ${esc(data.party_size)}
             </td></tr></table>
-            <p style="margin:0 0 14px 0;">You can expect your personalised itinerary and quotation within <strong>24 to 48 hours</strong>.</p>
+            ${guestPricing ? `
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0;font-size:14px;line-height:1.6;">
+              <tr><td colspan="2" style="padding:0 0 8px 0;color:#1B4D3E;font-weight:bold;">Your indicative price</td></tr>
+              ${guestPricing.rows.map(r => `<tr><td style="padding:6px 12px 6px 0;border-top:1px solid #EEE8DA;">${esc(r.description)}${r.pax > 1 ? ` (x${r.pax})` : ''}</td><td align="right" style="padding:6px 0;border-top:1px solid #EEE8DA;white-space:nowrap;">Rs ${r.amount.toLocaleString('en-US')}</td></tr>`).join('')}
+              <tr><td style="padding:10px 12px 6px 0;border-top:2px solid #C9A961;font-weight:bold;">Estimated total, incl. VAT</td><td align="right" style="padding:10px 0 6px 0;border-top:2px solid #C9A961;font-weight:bold;white-space:nowrap;">Rs ${guestPricing.total.toLocaleString('en-US')}</td></tr>
+              <tr><td colspan="2" style="padding:4px 0 0 0;font-size:12px;color:#666;">Likely range: Rs ${guestPricing.low.toLocaleString('en-US')} to Rs ${guestPricing.high.toLocaleString('en-US')}. About US$ ${Math.round(guestPricing.total * 0.021079).toLocaleString('en-US')} at today's rate.</td></tr>
+            </table>
+            <p style="margin:0 0 14px 0;font-size:13px;color:#555;">This price is indicative and subject to availability. Your Journey Designer will confirm availability and send your final quotation, which you can accept online, within <strong>24 to 48 hours</strong>.</p>` : `
+            <p style="margin:0 0 14px 0;">You can expect your personalised itinerary and quotation within <strong>24 to 48 hours</strong>.</p>`}
             <p style="margin:0 0 14px 0;">To add anything to your request, reply to this email or message us on WhatsApp.</p>
             <p style="margin:24px 0 0 0;">Warm regards,<br><strong>Your Journey Designers</strong><br>Peace and Afrova</p>`,
           showSafetyBox: true,
