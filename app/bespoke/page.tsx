@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { ArrowLeft, ArrowRight, CheckCircle, Accessibility, Sparkles } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { takeTurnstileToken } from '../../lib/turnstile-client'
-import { buildEstimate, sanitizeInput, BUDGET_BANDS } from '../../lib/estimator'
+import { buildEstimate, sanitizeInput, BUDGET_RANGES } from '../../lib/estimator'
 import { errMsg } from '../../lib/errors'
 
 function BespokeForm() {
@@ -79,6 +79,7 @@ function BespokeForm() {
     } else {
       // A different style has different price bands, so a budget chosen for the old style is cleared.
       setFormData(prev => ({ ...prev, [name]: value, ...(name === 'accommodation_type' ? { hotel_budget: '' } : {}) }))
+      if (name === 'accommodation_type') setNightly(null)
     }
   }
 
@@ -116,14 +117,14 @@ function BespokeForm() {
   }
 
   // LIVE ESTIMATOR: the same function the server uses to prepare the draft quote (lib/estimator.ts), so the two always agree.
-  // Budget bands depend on the chosen style (BUDGET_BANDS in lib/estimator.ts), so the prices offered are realistic for it.
-  const bandEdges = BUDGET_BANDS[formData.accommodation_type] || null
-  const hotelBudgetOptions = bandEdges ? [
-    `${formatPrice(bandEdges[0])} - ${formatPrice(bandEdges[1])}`,
-    `${formatPrice(bandEdges[1])} - ${formatPrice(bandEdges[2])}`,
-    `${formatPrice(bandEdges[2])} - ${formatPrice(bandEdges[3])}`,
-    `${formatPrice(bandEdges[3])}+`,
-  ] : []
+  // The nightly budget slider depends on the chosen style (BUDGET_RANGES in lib/estimator.ts), so the prices offered are realistic for it.
+  const range = BUDGET_RANGES[formData.accommodation_type] || null
+  const [nightly, setNightly] = useState<[number, number] | null>(null) // null until the guest moves the slider
+  const setBudget = (lo: number, hi: number) => {
+    if (!range) return
+    setNightly([lo, hi])
+    setFormData(prev => ({ ...prev, hotel_budget: `${formatPrice(lo)} - ${formatPrice(hi)}${hi >= range.max ? '+' : ''}` }))
+  }
   const selections = {
     destinations: formData.destinations,
     nights: Number(formData.duration) || 7,
@@ -131,7 +132,8 @@ function BespokeForm() {
     children: Number(formData.children) || 0,
     hasHotel: formData.has_hotel === 'yes',
     accommodationStyle: formData.accommodation_type,
-    nightlyBudgetIdx: hotelBudgetOptions.indexOf(formData.hotel_budget),
+    nightlyMin: nightly && range ? nightly[0] : -1,
+    nightlyMax: nightly && range ? nightly[1] : -1,
     experiences: formData.experiences,
     transfers: formData.needs_transfers,
     chauffeur: formData.needs_chauffeur,
@@ -380,11 +382,35 @@ function BespokeForm() {
                     <div className="grid md:grid-cols-2 gap-8">
                       <div>
                         <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Budget per Night ({currency})</label>
-                        <select name="hotel_budget" value={formData.hotel_budget} onChange={handleChange} disabled={!bandEdges} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961] disabled:text-gray-400">
-                          <option value="">{bandEdges ? 'Select range...' : 'Choose a style first'}</option>
-                          {hotelBudgetOptions.map(o => <option key={o} value={o}>{o}</option>)}
-                        </select>
-                        {bandEdges && <p className="text-[10px] text-gray-500 mt-2">Typical for a {formData.accommodation_type.toLowerCase()} in Mauritius, per room per night{formData.accommodation_type === 'Private Villa' ? ' (whole villa)' : ''}.</p>}
+                        {!range ? (
+                          <p className="text-sm text-gray-400 border-b border-[#E5DFD3] py-2">Choose a style first</p>
+                        ) : (() => {
+                          const lo = nightly ? nightly[0] : range.typicalLow
+                          const hi = nightly ? nightly[1] : range.typicalHigh
+                          const pct = (v: number) => ((v - range.min) / (range.max - range.min)) * 100
+                          return (
+                            <div>
+                              <style>{`.bd-range{-webkit-appearance:none;appearance:none;background:transparent;pointer-events:none;position:absolute;left:0;right:0;top:0;height:24px;margin:0;width:100%}
+.bd-range::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;height:22px;width:22px;border-radius:50%;background:#fff;border:2px solid #1B4D3E;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.bd-range::-moz-range-thumb{pointer-events:auto;height:18px;width:18px;border-radius:50%;background:#fff;border:2px solid #1B4D3E;cursor:pointer}
+.bd-range:focus-visible::-webkit-slider-thumb{outline:2px solid #C9A961;outline-offset:2px}`}</style>
+                              <div className="relative h-6 mt-3">
+                                <div className="absolute top-[10px] left-0 right-0 h-1 bg-[#E5DFD3] rounded" />
+                                <div className="absolute top-[10px] h-1 bg-[#C9A961]/40 rounded" style={{ left: `${pct(range.typicalLow)}%`, right: `${100 - pct(range.typicalHigh)}%` }} />
+                                <div className="absolute top-[10px] h-1 bg-[#1B4D3E] rounded" style={{ left: `${pct(lo)}%`, right: `${100 - pct(hi)}%` }} />
+                                <input type="range" aria-label="Minimum budget per night" className="bd-range" min={range.min} max={range.max} step={range.step} value={lo} onChange={e => setBudget(Math.min(Number(e.target.value), hi - range.step), hi)} />
+                                <input type="range" aria-label="Maximum budget per night" className="bd-range" min={range.min} max={range.max} step={range.step} value={hi} onChange={e => setBudget(lo, Math.max(Number(e.target.value), lo + range.step))} />
+                              </div>
+                              <div className="flex justify-between gap-3 mt-4 text-sm">
+                                <div className="border border-[#E5DFD3] px-3 py-2 flex-1"><div className="text-[9px] tracking-widest uppercase text-gray-500">Minimum</div>{formatPrice(lo)}</div>
+                                <div className="border border-[#E5DFD3] px-3 py-2 flex-1"><div className="text-[9px] tracking-widest uppercase text-gray-500">Maximum</div>{formatPrice(hi)}{hi >= range.max ? '+' : ''}</div>
+                              </div>
+                              <p className="text-[10px] text-gray-500 mt-2">
+                                {nightly ? 'Per room per night' : 'Drag to set your budget. Per room per night'}{formData.accommodation_type === 'Private Villa' ? ' (whole villa)' : ''}. The gold band is the usual range for a {formData.accommodation_type.toLowerCase()} in Mauritius ({formatPrice(range.typicalLow)} to {formatPrice(range.typicalHigh)}).
+                              </p>
+                            </div>
+                          )
+                        })()}
                       </div>
                       <div>
                         <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Preferred Coast</label>

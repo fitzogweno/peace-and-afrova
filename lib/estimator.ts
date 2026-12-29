@@ -56,19 +56,15 @@ export const RATES = {
   interIslandDefault: sell(COSTS.interIslandDefault),
 }
 
-// Nightly budget bands per accommodation style (MUR per room per night). Each style has its own realistic market range, so a
-// guest choosing "Eco-Lodge" is never offered five-star prices. Four bands per style: edges[0]-edges[1], edges[1]-edges[2],
-// edges[2]-edges[3], and edges[3]+. These are the guest's own budget figures, so no markup is applied to them.
-export const BUDGET_BANDS: Record<string, number[]> = {
-  'Eco-Lodge': [2500, 4000, 7500, 12000],
-  'Boutique Hotel': [6000, 9500, 14000, 22000],
-  '5-Star Resort': [14000, 22000, 33000, 52000],
-  'Private Villa': [12000, 20000, 35000, 60000],
-}
-export function budgetBandMid(style: string, idx: number): number | null {
-  const e = BUDGET_BANDS[style]
-  if (!e || idx < 0 || idx > 3) return null
-  return idx < 3 ? Math.round((e[idx] + e[idx + 1]) / 2) : Math.round(e[3] * 1.3)
+// Nightly budget per accommodation style (MUR per room per night), used by the price slider on the bespoke form.
+// Each style has its own realistic market range, so a guest choosing "Eco-Lodge" is never offered five-star prices.
+// typicalLow..typicalHigh is the usual market range (shown as the highlighted part of the slider); max is the top of the slider,
+// where the budget becomes open-ended ("and above"). These are the guest's own budget figures, so no markup is applied to them.
+export const BUDGET_RANGES: Record<string, { min: number; typicalLow: number; typicalHigh: number; max: number; step: number }> = {
+  'Eco-Lodge':      { min: 2500,  typicalLow: 4000,  typicalHigh: 12000, max: 18000, step: 500 },
+  'Boutique Hotel': { min: 6000,  typicalLow: 9500,  typicalHigh: 22000, max: 33000, step: 500 },
+  '5-Star Resort':  { min: 14000, typicalLow: 22000, typicalHigh: 52000, max: 78000, step: 1000 },
+  'Private Villa':  { min: 12000, typicalLow: 20000, typicalHigh: 60000, max: 90000, step: 1000 },
 }
 
 export const EXPERIENCE_NAMES = Object.keys(RATES.experiences)
@@ -81,7 +77,8 @@ export type EstimateInput = {
   children: number
   hasHotel: boolean
   accommodationStyle: string
-  nightlyBudgetIdx: number // -1 when none chosen
+  nightlyMin: number // -1 when the guest has not set a nightly budget
+  nightlyMax: number
   experiences: string[]
   transfers: boolean
   chauffeur: boolean
@@ -100,6 +97,14 @@ const int = (v: unknown, min: number, max: number, fallback: number) => {
 }
 
 /** Cleans anything that came from a browser so the server never prices from raw input. */
+function nightlyRange(style: string, rawMin: unknown, rawMax: unknown) {
+  const r = BUDGET_RANGES[style]
+  const lo = Number(rawMin), hi = Number(rawMax)
+  if (!r || !Number.isFinite(lo) || !Number.isFinite(hi) || lo < 0) return { nightlyMin: -1, nightlyMax: -1 }
+  const min = Math.min(Math.max(lo, r.min), r.max)
+  const max = Math.min(Math.max(hi, min), r.max)
+  return { nightlyMin: min, nightlyMax: max }
+}
 export function sanitizeInput(raw: any): EstimateInput {
   const dests: string[] = Array.isArray(raw?.destinations) ? raw.destinations.filter((d: unknown) => ISLANDS.includes(String(d))) : []
   const exps: string[] = Array.isArray(raw?.experiences) ? raw.experiences.filter((e: unknown) => EXPERIENCE_NAMES.includes(String(e))) : []
@@ -111,8 +116,8 @@ export function sanitizeInput(raw: any): EstimateInput {
     children: int(raw?.children, 0, 30, 0),
     hasHotel: raw?.hasHotel === true,
     accommodationStyle: style,
-    // A budget band only means something together with a style, because the bands differ per style.
-    nightlyBudgetIdx: style ? int(raw?.nightlyBudgetIdx, -1, 3, -1) : -1,
+    // A nightly budget only means something together with a style, because the ranges differ per style.
+    ...nightlyRange(style, raw?.nightlyMin, raw?.nightlyMax),
     experiences: Array.from(new Set(exps)),
     transfers: raw?.transfers === true,
     chauffeur: raw?.chauffeur === true,
@@ -132,9 +137,8 @@ export function buildEstimate(input: EstimateInput) {
     const rooms = Math.max(1, Math.ceil(adults / 2)) + (children > 2 ? 1 : 0)
     let rate: number
     let style: string
-    const bandMid = budgetBandMid(input.accommodationStyle, input.nightlyBudgetIdx)
-    if (bandMid !== null) {
-      rate = bandMid
+    if (input.nightlyMin >= 0) {
+      rate = Math.round((input.nightlyMin + input.nightlyMax) / 2)
       style = input.accommodationStyle || 'Your nightly budget'
     } else if (input.accommodationStyle) {
       rate = RATES.accommodationPerRoomNight[input.accommodationStyle]
