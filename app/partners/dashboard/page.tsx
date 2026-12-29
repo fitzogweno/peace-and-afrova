@@ -43,16 +43,16 @@ export default function PartnerDashboard() {
     router.push('/partners/login')
   }
 
-  if (loading) return <div className="min-h-screen bg-[#F5F0E6] flex items-center justify-center text-[#1B4D3E]">Loading Partner Portal...</div>
+  if (loading) return <div className="min-h-screen bg-[#F5F0E6] flex items-center justify-center text-[#4B2A48]">Loading Partner Portal...</div>
 
   if (errorMsg) {
     return (
       <div className="min-h-screen bg-[#F5F0E6] flex items-center justify-center p-6">
         <div className="bg-white p-8 max-w-md text-center shadow-lg border border-[#E5DFD3]">
           <AlertCircle className="mx-auto text-red-500 mb-4" size={48} />
-          <h1 className="font-serif text-2xl text-[#1B4D3E] mb-2">Account Error</h1>
+          <h1 className="font-serif text-2xl text-[#4B2A48] mb-2">Account Error</h1>
           <p className="text-gray-600 mb-6">{errorMsg}</p>
-          <button onClick={handleSignOut} className="bg-[#1B4D3E] text-white px-6 py-3 text-xs uppercase tracking-widest font-bold hover:bg-[#C9A961] transition">
+          <button onClick={handleSignOut} className="bg-[#4B2A48] text-white px-6 py-3 text-xs uppercase tracking-widest font-bold hover:bg-[#C9A961] transition">
             Return to Login
           </button>
         </div>
@@ -64,7 +64,7 @@ export default function PartnerDashboard() {
     <div className="min-h-screen bg-[#F5F0E6] flex flex-col md:flex-row font-sans text-[#1A1A1A]">
       
       {/* SIDEBAR */}
-      <aside className="w-full md:w-64 bg-[#1B4D3E] text-white p-6 flex flex-col print:hidden">
+      <aside className="w-full md:w-64 bg-[#4B2A48] text-white p-6 flex flex-col print:hidden">
         <div className="mb-12">
           <div className="text-xs tracking-[0.3em] uppercase text-[#C9A961] mb-1">Partner Portal</div>
           <div className="font-serif text-xl">{partner?.company_name || 'Loading...'}</div>
@@ -102,17 +102,17 @@ export default function PartnerDashboard() {
 
       {/* MAIN CONTENT AREA */}
       <main className="flex-1 p-6 md:p-12 overflow-auto">
-        <h1 className="font-serif text-4xl text-[#1B4D3E] mb-8">Welcome, {partner?.contact_name?.split(' ')[0]}</h1>
+        <h1 className="font-serif text-4xl text-[#4B2A48] mb-8">Welcome, {partner?.contact_name?.split(' ')[0]}</h1>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
           <div className="bg-white p-6 shadow-sm border border-[#E5DFD3]">
             <div className="text-xs tracking-widest uppercase text-gray-500 mb-2 font-medium">New Requests</div>
-            <div className="text-3xl font-serif text-[#1B4D3E]">0</div>
+            <div className="text-3xl font-serif text-[#4B2A48]">0</div>
             <div className="text-xs text-gray-400 mt-2">Awaiting your response</div>
           </div>
           <div className="bg-white p-6 shadow-sm border border-[#E5DFD3]">
             <div className="text-xs tracking-widest uppercase text-gray-500 mb-2 font-medium">Upcoming Bookings</div>
-            <div className="text-3xl font-serif text-[#1B4D3E]">0</div>
+            <div className="text-3xl font-serif text-[#4B2A48]">0</div>
             <div className="text-xs text-gray-400 mt-2">Services to be delivered</div>
           </div>
           <div className="bg-white p-6 shadow-sm border border-[#E5DFD3]">
@@ -124,7 +124,7 @@ export default function PartnerDashboard() {
 
         <div className="bg-white shadow-sm border border-[#E5DFD3] p-8 text-center">
           <Building2 className="mx-auto text-[#C9A961] mb-4" size={48} strokeWidth={1} />
-          <h2 className="font-serif text-2xl text-[#1B4D3E] mb-2">Your Workspace is Ready</h2>
+          <h2 className="font-serif text-2xl text-[#4B2A48] mb-2">Your Workspace is Ready</h2>
           <p className="text-gray-500 max-w-md mx-auto">
             This is your secure portal. Soon, you will be able to receive service requests, submit quotations, and manage your operations directly from here.
           </p>

@@ -24,9 +24,9 @@ export default function VIPPass({ booking, nextService }: { booking: any, nextSe
       >
         
         {/* FRONT OF PASS */}
-        <div className="bg-[#1B4D3E] text-white rounded-2xl shadow-2xl overflow-hidden backface-hidden border border-[#2A6B58]">
+        <div className="bg-[#4B2A48] text-white rounded-2xl shadow-2xl overflow-hidden backface-hidden border border-[#6B3F68]">
           {/* Header */}
-          <div className="p-6 pb-4 flex justify-between items-start bg-gradient-to-r from-[#12382D] to-[#1B4D3E]">
+          <div className="p-6 pb-4 flex justify-between items-start bg-gradient-to-r from-[#32193A] to-[#4B2A48]">
             <div>
               <div className="text-[10px] tracking-[0.2em] uppercase text-[#C9A961] font-bold mb-1">Peace & Afrova</div>
               <div className="font-serif text-xl">VIP Access Pass</div>
@@ -88,7 +88,7 @@ export default function VIPPass({ booking, nextService }: { booking: any, nextSe
           </div>
 
           {/* Footer */}
-          <div className="bg-[#12382D] p-3 text-center text-[10px] text-white/50 uppercase tracking-widest flex justify-between px-6">
+          <div className="bg-[#32193A] p-3 text-center text-[10px] text-white/50 uppercase tracking-widest flex justify-between px-6">
             <span>Tap to flip</span>
             <span>Ref: {booking.booking_ref}</span>
           </div>
@@ -97,7 +97,7 @@ export default function VIPPass({ booking, nextService }: { booking: any, nextSe
         {/* BACK OF PASS */}
         <div className="absolute inset-0 bg-[#F5F0E6] text-[#1A1A1A] rounded-2xl shadow-2xl overflow-hidden backface-hidden rotate-y-180 border border-[#E5DFD3] flex flex-col">
            <div className="p-6 flex-1">
-              <h3 className="font-serif text-2xl text-[#1B4D3E] mb-4">Your Trip Details</h3>
+              <h3 className="font-serif text-2xl text-[#4B2A48] mb-4">Your Trip Details</h3>
               
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
@@ -127,7 +127,7 @@ export default function VIPPass({ booking, nextService }: { booking: any, nextSe
            </div>
            
            <div className="p-4 bg-white border-t border-[#E5DFD3]">
-              <Link href={`/portal/itinerary?ref=${booking.booking_ref}`} className="flex items-center justify-between w-full bg-[#1B4D3E] text-white px-4 py-3 rounded-lg text-xs uppercase tracking-widest font-bold">
+              <Link href={`/portal/itinerary?ref=${booking.booking_ref}`} className="flex items-center justify-between w-full bg-[#4B2A48] text-white px-4 py-3 rounded-lg text-xs uppercase tracking-widest font-bold">
                 View Full Itinerary <ChevronRight size={16} />
               </Link>
            </div>

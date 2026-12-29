@@ -107,7 +107,7 @@ export default function TripCompanion({ bookingRef, savedAt, kind = 'trip' }: { 
 
   return (
     <section className="bg-white border border-[#E5DFD3] p-5 mb-8 print:hidden" aria-label="Trip Companion">
-      <div className="text-xs tracking-widest uppercase text-[#1B4D3E] mb-3 font-medium flex items-center gap-2">
+      <div className="text-xs tracking-widest uppercase text-[#4B2A48] mb-3 font-medium flex items-center gap-2">
         <Smartphone size={14} /> Trip Companion
       </div>
       <div className="space-y-3 text-sm text-[#4A4A4A]">
@@ -119,7 +119,7 @@ export default function TripCompanion({ bookingRef, savedAt, kind = 'trip' }: { 
         {showInstall && (
           <div className="space-y-2">
             {installEvent ? (
-              <button onClick={install} className="bg-[#1B4D3E] text-white px-4 py-2 text-xs tracking-widest uppercase hover:bg-[#2A6B58] transition">
+              <button onClick={install} className="bg-[#4B2A48] text-white px-4 py-2 text-xs tracking-widest uppercase hover:bg-[#6B3F68] transition">
                 Add to your home screen
               </button>
             ) : (
@@ -139,13 +139,13 @@ export default function TripCompanion({ bookingRef, savedAt, kind = 'trip' }: { 
             ) : denied ? (
               <p>Alerts are blocked in your browser. Allow notifications for this site in settings to get reminders and trip updates.</p>
             ) : (
-              <button onClick={turnOn} disabled={busy} className="inline-flex items-center gap-2 border border-[#1B4D3E] text-[#1B4D3E] px-4 py-2 text-xs tracking-widest uppercase hover:bg-[#1B4D3E] hover:text-white transition disabled:opacity-50">
+              <button onClick={turnOn} disabled={busy} className="inline-flex items-center gap-2 border border-[#4B2A48] text-[#4B2A48] px-4 py-2 text-xs tracking-widest uppercase hover:bg-[#4B2A48] hover:text-white transition disabled:opacity-50">
                 <BellRing size={14} /> {busy ? 'Turning on...' : forQuote ? 'Remind me about my proposal' : 'Turn on trip alerts'}
               </button>
             )}
           </div>
         )}
-        {note && <p className="text-xs text-[#1B4D3E]" role="status">{note}</p>}
+        {note && <p className="text-xs text-[#4B2A48]" role="status">{note}</p>}
       </div>
     </section>
   )

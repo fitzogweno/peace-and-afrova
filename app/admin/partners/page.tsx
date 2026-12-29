@@ -64,7 +64,7 @@ export default function AdminPartners() {
     <div className="max-w-7xl mx-auto space-y-12">
       <section>
         <div className="flex items-center gap-3 mb-6">
-          <h1 className="font-serif text-4xl text-[#1B4D3E]">Pending Applications</h1>
+          <h1 className="font-serif text-4xl text-[#4B2A48]">Pending Applications</h1>
           <span className="bg-orange-100 text-orange-700 font-bold px-3 py-1 rounded-full text-sm">{pendingApps.length}</span>
         </div>
         
@@ -82,8 +82,8 @@ export default function AdminPartners() {
                   <div>
                     <div className="flex items-center gap-3 mb-1">
                       <Building2 className="text-[#C9A961]" size={20} />
-                      <h3 className="font-serif text-2xl text-[#1B4D3E]">{app.company_name}</h3>
-                      <span className="bg-[#FAF7F0] text-[#3D8B8B] border border-[#E5DFD3] text-xs px-2 py-1 uppercase tracking-wider">{app.partner_type}</span>
+                      <h3 className="font-serif text-2xl text-[#4B2A48]">{app.company_name}</h3>
+                      <span className="bg-[#FAF7F0] text-[#A3502F] border border-[#E5DFD3] text-xs px-2 py-1 uppercase tracking-wider">{app.partner_type}</span>
                     </div>
                     <div className="text-sm text-gray-500 font-mono mt-1">Ref: {app.application_reference}</div>
                   </div>
@@ -100,7 +100,7 @@ export default function AdminPartners() {
 
                 <div className="grid md:grid-cols-2 gap-8 text-sm">
                   <div className="space-y-3">
-                    <h4 className="font-bold text-[#1B4D3E] uppercase tracking-widest text-[10px] mb-2">Contact Information</h4>
+                    <h4 className="font-bold text-[#4B2A48] uppercase tracking-widest text-[10px] mb-2">Contact Information</h4>
                     <p className="flex items-center gap-2"><Mail size={14} className="text-[#C9A961]"/> {app.email}</p>
                     <p className="flex items-center gap-2"><Phone size={14} className="text-[#C9A961]"/> {app.country_code} {app.phone}</p>
                     <p className="flex items-center gap-2"><Globe size={14} className="text-[#C9A961]"/> {app.website || 'No website provided'}</p>
@@ -108,12 +108,12 @@ export default function AdminPartners() {
                   </div>
 
                   <div className="space-y-3">
-                    <h4 className="font-bold text-[#1B4D3E] uppercase tracking-widest text-[10px] mb-2">Business Profile</h4>
+                    <h4 className="font-bold text-[#4B2A48] uppercase tracking-widest text-[10px] mb-2">Business Profile</h4>
                     <div className="flex flex-wrap gap-1">
                       {app.destinations?.map((d: string) => <span key={d} className="bg-gray-100 text-gray-600 px-2 py-0.5 rounded text-xs">{d}</span>)}
                     </div>
                     <div className="flex flex-wrap gap-1 mt-1">
-                      {app.services?.map((s: string) => <span key={s} className="bg-[#FAF7F0] text-[#3D8B8B] border border-[#E5DFD3] px-2 py-0.5 rounded text-xs">{s}</span>)}
+                      {app.services?.map((s: string) => <span key={s} className="bg-[#FAF7F0] text-[#A3502F] border border-[#E5DFD3] px-2 py-0.5 rounded text-xs">{s}</span>)}
                     </div>
                     <p className="text-gray-600 italic mt-2 text-xs">&quot;{app.introduction}&quot;</p>
                   </div>
@@ -127,13 +127,13 @@ export default function AdminPartners() {
       <section>
         <div className="flex items-center gap-3 mb-6 border-t border-[#E5DFD3] pt-12">
           <Users className="text-[#C9A961]" size={28} />
-          <h2 className="font-serif text-3xl text-[#1B4D3E]">Active Partner Directory</h2>
+          <h2 className="font-serif text-3xl text-[#4B2A48]">Active Partner Directory</h2>
         </div>
 
         <div className="bg-white shadow-sm border border-[#E5DFD3] overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#FAF7F0] border-b border-[#E5DFD3] text-xs tracking-widest uppercase text-[#3D8B8B]">
+              <tr className="bg-[#FAF7F0] border-b border-[#E5DFD3] text-xs tracking-widest uppercase text-[#A3502F]">
                 <th className="p-4 font-medium">Company</th><th className="p-4 font-medium">Category</th><th className="p-4 font-medium">Contact</th><th className="p-4 font-medium">Status</th>
               </tr>
             </thead>
@@ -143,8 +143,8 @@ export default function AdminPartners() {
               ) : (
                 activePartners.map((partner) => (
                   <tr key={partner.id} className="border-b border-[#E5DFD3] hover:bg-[#FAF7F0] transition">
-                    <td className="p-4 font-medium text-[#1B4D3E]">{partner.company_name}</td>
-                    <td className="p-4"><span className="bg-[#FAF7F0] text-[#3D8B8B] border border-[#E5DFD3] text-xs px-2 py-1 uppercase tracking-wider">{partner.partner_type}</span></td>
+                    <td className="p-4 font-medium text-[#4B2A48]">{partner.company_name}</td>
+                    <td className="p-4"><span className="bg-[#FAF7F0] text-[#A3502F] border border-[#E5DFD3] text-xs px-2 py-1 uppercase tracking-wider">{partner.partner_type}</span></td>
                     <td className="p-4"><div>{partner.email}</div><div className="text-xs text-gray-400">{partner.phone}</div></td>
                     <td className="p-4"><span className="text-xs font-bold text-green-700 bg-green-100 px-2 py-1 rounded">Active</span></td>
                   </tr>

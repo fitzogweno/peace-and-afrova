@@ -54,19 +54,19 @@ export default function ResetPassword() {
   }
 
   return (
-    <main className="min-h-screen bg-[#1B4D3E] flex items-center justify-center p-6 font-sans">
+    <main className="min-h-screen bg-[#4B2A48] flex items-center justify-center p-6 font-sans">
       <div className="bg-[#F5F0E6] p-10 md:p-16 max-w-md w-full shadow-2xl">
         <div className="text-center mb-10">
-          <h1 className="font-serif text-3xl text-[#1B4D3E] mb-2">Set a new password</h1>
-          <p className="text-xs tracking-[0.2em] uppercase text-[#3D8B8B] font-medium">Peace and Afrova</p>
+          <h1 className="font-serif text-3xl text-[#4B2A48] mb-2">Set a new password</h1>
+          <p className="text-xs tracking-[0.2em] uppercase text-[#A3502F] font-medium">Peace and Afrova</p>
         </div>
 
-        {state === 'waiting' && <p className="text-center text-sm text-[#1B4D3E]">Checking your reset link...</p>}
+        {state === 'waiting' && <p className="text-center text-sm text-[#4B2A48]">Checking your reset link...</p>}
 
         {state === 'invalid' && (
           <div className="text-center space-y-6">
             <p className="text-sm text-[#1A1A1A] leading-relaxed">This reset link is invalid, already used or expired. Ask for a new one.</p>
-            <Link href="/admin/forgot-password" className="inline-block bg-[#1B4D3E] text-white px-6 py-3 text-xs tracking-widest uppercase">Request a new link</Link>
+            <Link href="/admin/forgot-password" className="inline-block bg-[#4B2A48] text-white px-6 py-3 text-xs tracking-widest uppercase">Request a new link</Link>
           </div>
         )}
 
@@ -76,33 +76,33 @@ export default function ResetPassword() {
             <form onSubmit={submit} className="space-y-6">
               {email && <p className="text-xs text-center text-[#4A4A4A]">Account: <strong>{email}</strong></p>}
               <div>
-                <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-2 font-medium">New password</label>
+                <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-2 font-medium">New password</label>
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="new-password"
                   minLength={MIN_PASSWORD_LENGTH}
-                  className="w-full border-b border-[#1B4D3E]/30 bg-transparent py-2 focus:outline-none focus:border-[#C9A961] transition text-[#1A1A1A]"
+                  className="w-full border-b border-[#4B2A48]/30 bg-transparent py-2 focus:outline-none focus:border-[#C9A961] transition text-[#1A1A1A]"
                   required
                 />
                 <p className="text-[11px] text-[#4A4A4A] mt-2">At least {MIN_PASSWORD_LENGTH} characters with letters and numbers. A passphrase works well.</p>
               </div>
               <div>
-                <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-2 font-medium">Confirm password</label>
+                <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-2 font-medium">Confirm password</label>
                 <input
                   type="password"
                   value={confirm}
                   onChange={(e) => setConfirm(e.target.value)}
                   autoComplete="new-password"
-                  className="w-full border-b border-[#1B4D3E]/30 bg-transparent py-2 focus:outline-none focus:border-[#C9A961] transition text-[#1A1A1A]"
+                  className="w-full border-b border-[#4B2A48]/30 bg-transparent py-2 focus:outline-none focus:border-[#C9A961] transition text-[#1A1A1A]"
                   required
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#1B4D3E] text-white py-4 text-xs tracking-[0.2em] uppercase hover:bg-[#2A6B58] transition disabled:opacity-50 font-medium"
+                className="w-full bg-[#4B2A48] text-white py-4 text-xs tracking-[0.2em] uppercase hover:bg-[#6B3F68] transition disabled:opacity-50 font-medium"
               >
                 {loading ? 'Saving...' : 'Save new password'}
               </button>

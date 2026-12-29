@@ -44,19 +44,19 @@ export default function PartnerQuotations() {
     fetchQuotes()
   }, [router])
 
-  if (loading) return <div className="flex items-center justify-center h-64 text-[#1B4D3E] animate-pulse">Loading quotations...</div>
+  if (loading) return <div className="flex items-center justify-center h-64 text-[#4B2A48] animate-pulse">Loading quotations...</div>
 
   return (
     <div className="animate-in fade-in duration-500">
       <div className="mb-8">
-        <h1 className="font-serif text-4xl text-[#1B4D3E]">My Quotations</h1>
+        <h1 className="font-serif text-4xl text-[#4B2A48]">My Quotations</h1>
         <p className="text-sm text-gray-500 mt-2">History of your submitted proposals and their current status.</p>
       </div>
 
       {quotations.length === 0 ? (
         <div className="bg-white p-12 text-center text-gray-500 shadow-sm border border-[#E5DFD3]">
           <FileText className="mx-auto text-[#C9A961] mb-4" size={48} strokeWidth={1} />
-          <h2 className="font-serif text-2xl text-[#1B4D3E] mb-2">No quotations submitted</h2>
+          <h2 className="font-serif text-2xl text-[#4B2A48] mb-2">No quotations submitted</h2>
           <p>Your submitted quotes will appear here for tracking.</p>
         </div>
       ) : (
@@ -68,7 +68,7 @@ export default function PartnerQuotations() {
               <div key={quote.id} className="bg-white p-6 shadow-sm border border-[#E5DFD3] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-xl text-[#1B4D3E]">{request?.service_type} Request</span>
+                    <span className="font-serif text-xl text-[#4B2A48]">{request?.service_type} Request</span>
                     <span className={`text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-sm font-bold ${
                       request?.status === 'accepted' ? 'bg-green-100 text-green-700' : 
                       request?.status === 'quoted' ? 'bg-blue-100 text-blue-700' :
@@ -83,7 +83,7 @@ export default function PartnerQuotations() {
                 
                 <div className="text-right">
                   <div className="text-xs text-gray-500 uppercase tracking-widest mb-1">Your Quoted Rate</div>
-                  <div className="text-2xl font-serif text-[#1B4D3E]">
+                  <div className="text-2xl font-serif text-[#4B2A48]">
                     {quote.currency === 'MUR' ? 'Rs ' : quote.currency === 'EUR' ? '€' : '$'}
                     {quote.net_amount.toLocaleString()}
                   </div>

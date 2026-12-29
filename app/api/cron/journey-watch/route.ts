@@ -53,7 +53,7 @@ export async function GET(request: Request) {
     if ((sent.length || closed.length || needs.length || failed.length) && process.env.RESEND_API_KEY) {
       const counts = STAGES.filter((s) => s.key !== 'closed').map((s) => [s.label, open.filter((t) => t.journey.stage === s.key).length] as const).filter(([, n]) => n > 0)
       const li = (x: string) => `<p style="margin:0 0 6px 0;">${x}</p>`
-      const section = (title: string, rows: string[]) => rows.length ? `<h3 style="margin:18px 0 8px 0;color:#1B4D3E;">${esc(title)}</h3>${rows.join('')}` : ''
+      const section = (title: string, rows: string[]) => rows.length ? `<h3 style="margin:18px 0 8px 0;color:#4B2A48;">${esc(title)}</h3>${rows.join('')}` : ''
       const html = emailLayout({
         preheader: `${needs.length} trip${needs.length === 1 ? '' : 's'} need you, ${sent.length} reminder${sent.length === 1 ? '' : 's'} sent automatically.`,
         heading: 'Daily trips summary',

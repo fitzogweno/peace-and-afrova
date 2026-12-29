@@ -106,7 +106,7 @@ export async function POST(req: Request) {
               preheader: `Thank you for applying for ${job.title}.`,
               heading: 'Application received',
               bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(full_name.split(' ')[0])},</p>
-                <p style="margin:0 0 14px 0;">Thank you for applying for <strong style="color:#1B4D3E;">${esc(job.title)}</strong>. A real person on our small team reads every application.</p>
+                <p style="margin:0 0 14px 0;">Thank you for applying for <strong style="color:#4B2A48;">${esc(job.title)}</strong>. A real person on our small team reads every application.</p>
                 <p style="margin:0;">If there is a fit, we will contact you by email or phone. You do not need to do anything else.</p>`,
             }),
           })

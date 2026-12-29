@@ -146,7 +146,7 @@ export default function QuotationBuilder() {
   return (
     <div className="min-h-screen bg-[#F5F0E6] flex flex-col font-sans text-[#1A1A1A]">
       
-      <nav className="bg-[#1B4D3E] text-white px-6 py-4 flex items-center justify-between print:hidden">
+      <nav className="bg-[#4B2A48] text-white px-6 py-4 flex items-center justify-between print:hidden">
         <div className="flex items-center gap-6">
           <Link href="/admin" className="hover:text-[#C9A961] transition">
             <ArrowLeft size={20} />
@@ -158,11 +158,11 @@ export default function QuotationBuilder() {
         </div>
         
         <div className="flex items-center gap-4">
-          <button onClick={handleSave} disabled={isSaving} className="flex items-center gap-2 bg-[#C9A961] text-[#1B4D3E] px-6 py-2 text-sm font-medium hover:bg-white transition disabled:opacity-50">
+          <button onClick={handleSave} disabled={isSaving} className="flex items-center gap-2 bg-[#C9A961] text-[#4B2A48] px-6 py-2 text-sm font-medium hover:bg-white transition disabled:opacity-50">
             <Save size={16} /> {isSaving ? 'Saving...' : 'Save'}
           </button>
           
-          <button onClick={handleSendEmail} disabled={isSending || !savedRef} className="flex items-center gap-2 bg-[#3D8B8B] text-white px-6 py-2 text-sm font-medium hover:bg-[#2C6B6B] transition disabled:opacity-50">
+          <button onClick={handleSendEmail} disabled={isSending || !savedRef} className="flex items-center gap-2 bg-[#A3502F] text-white px-6 py-2 text-sm font-medium hover:bg-[#8A4125] transition disabled:opacity-50">
             <Send size={16} /> {isSending ? 'Sending...' : 'Send to Client'}
           </button>
 
@@ -176,12 +176,12 @@ export default function QuotationBuilder() {
         
         <div className="flex justify-between items-start border-b border-[#E5DFD3] pb-8 mb-8">
           <div>
-            <h1 className="font-serif text-4xl text-[#1B4D3E] mb-2">Proforma Invoice</h1>
+            <h1 className="font-serif text-4xl text-[#4B2A48] mb-2">Proforma Invoice</h1>
             <p className="text-sm text-gray-500">Ref: {savedRef || 'Draft'}</p>
             <p className="text-sm text-gray-500">Date: {today}</p>
           </div>
           <div className="text-right">
-            <div className="font-serif text-xl text-[#1B4D3E]">Peace and Afrova</div>
+            <img src="/brand/horizontal-colour.svg" alt="Peace and Afrova" className="h-12 w-auto" />
             <div className="text-sm text-gray-500">Group Company Ltd</div>
             <div className="text-sm text-gray-500 mt-2">Curepipe Forest Side, Mauritius</div>
             <div className="text-sm text-gray-500">VAT: MU12345678</div>
@@ -190,8 +190,8 @@ export default function QuotationBuilder() {
 
         <div className="grid grid-cols-2 gap-8 mb-8">
           <div>
-            <div className="text-xs tracking-widest uppercase text-[#3D8B8B] mb-2 font-medium">Prepared For</div>
-            <div className="font-medium text-[#1B4D3E]">{customerName}</div>
+            <div className="text-xs tracking-widest uppercase text-[#A3502F] mb-2 font-medium">Prepared For</div>
+            <div className="font-medium text-[#4B2A48]">{customerName}</div>
             <div className="text-sm text-gray-600">{customerEmail}</div>
             <div className="text-sm text-gray-600">Travel Date: {travelDate}</div>
           </div>
@@ -199,11 +199,11 @@ export default function QuotationBuilder() {
 
         <div className="print:hidden mb-8 bg-[#FAF7F0] p-4 border border-[#E5DFD3] flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <span className="text-sm font-medium text-[#1B4D3E]">Quick Add (ATS Catalog):</span>
+            <span className="text-sm font-medium text-[#4B2A48]">Quick Add (ATS Catalog):</span>
             <select 
               value={selectedServiceId} 
               onChange={handleAddFromCatalog}
-              className="border border-[#1B4D3E]/30 bg-white p-2 text-sm focus:outline-none focus:border-[#C9A961] w-64"
+              className="border border-[#4B2A48]/30 bg-white p-2 text-sm focus:outline-none focus:border-[#C9A961] w-64"
             >
               <option value="">Select a service...</option>
               {catalog.map(service => (
@@ -217,7 +217,7 @@ export default function QuotationBuilder() {
 
         <table className="w-full text-left mb-8 border-collapse">
           <thead>
-            <tr className="border-b-2 border-[#1B4D3E] text-xs tracking-widest uppercase text-[#1B4D3E]">
+            <tr className="border-b-2 border-[#4B2A48] text-xs tracking-widest uppercase text-[#4B2A48]">
               <th className="py-2 font-medium">Service Description</th>
               <th className="py-2 font-medium text-center w-20">Pax</th>
               <th className="py-2 font-medium text-right w-32 print:hidden">Net Cost</th>
@@ -259,7 +259,7 @@ export default function QuotationBuilder() {
                     type="number" 
                     value={item.sell}
                     onChange={(e) => updateItem(item.id, 'sell', parseFloat(e.target.value))}
-                    className="w-24 text-right bg-transparent border-none focus:ring-0 p-0 text-sm font-medium text-[#1B4D3E] print:appearance-none"
+                    className="w-24 text-right bg-transparent border-none focus:ring-0 p-0 text-sm font-medium text-[#4B2A48] print:appearance-none"
                   />
                 </td>
                 <td className="py-4 text-right font-medium text-sm">
@@ -275,7 +275,7 @@ export default function QuotationBuilder() {
           </tbody>
         </table>
 
-        <button onClick={addItem} className="print:hidden flex items-center gap-2 text-sm text-[#3D8B8B] hover:text-[#1B4D3E] transition mb-12">
+        <button onClick={addItem} className="print:hidden flex items-center gap-2 text-sm text-[#A3502F] hover:text-[#4B2A48] transition mb-12">
           <Plus size={16} /> Add Custom Line
         </button>
 
@@ -314,7 +314,7 @@ export default function QuotationBuilder() {
               <span>Rs {vat.toLocaleString()}</span>
             </div>
             
-            <div className="flex justify-between text-xl font-serif text-[#1B4D3E] border-t-2 border-[#1B4D3E] pt-3">
+            <div className="flex justify-between text-xl font-serif text-[#4B2A48] border-t-2 border-[#4B2A48] pt-3">
               <span>Total</span>
               <span>Rs {total.toLocaleString()}</span>
             </div>
@@ -322,10 +322,10 @@ export default function QuotationBuilder() {
         </div>
 
         <div className="bg-[#FAF7F0] p-6 border border-[#E5DFD3] mb-8 print:bg-transparent print:border-none print:p-0">
-          <h3 className="font-serif text-lg text-[#1B4D3E] mb-4">Payment Details</h3>
+          <h3 className="font-serif text-lg text-[#4B2A48] mb-4">Payment Details</h3>
           <div className="grid grid-cols-2 gap-6 text-sm text-gray-700">
             <div>
-              <p className="font-medium text-[#1B4D3E] mb-1">Bank Transfer</p>
+              <p className="font-medium text-[#4B2A48] mb-1">Bank Transfer</p>
               <p>Bank: Mauritius Commercial Bank (MCB)</p>
               <p>Account Name: Peace and Afrova Group Company Ltd</p>
               <p>Account No: 000456908943</p>
@@ -333,11 +333,11 @@ export default function QuotationBuilder() {
               <p>Account Currency: USD</p>
             </div>
             <div>
-              <p className="font-medium text-[#1B4D3E] mb-1">Terms</p>
+              <p className="font-medium text-[#4B2A48] mb-1">Terms</p>
               <p>• 30% deposit required to confirm.</p>
               <p>• Balance due 60 days prior to travel.</p>
               <p>• Quote valid for 14 days.</p>
-              <p className="mt-4 font-medium text-[#3D8B8B]">
+              <p className="mt-4 font-medium text-[#A3502F]">
                 * This is a Proforma Invoice.
               </p>
             </div>
@@ -345,7 +345,7 @@ export default function QuotationBuilder() {
         </div>
 
         <div className="mt-8 pt-6 border-t border-[#E5DFD3] text-xs text-gray-500 leading-relaxed text-center">
-          <p className="font-medium text-[#1B4D3E] mb-2">Cancellation Policy</p>
+          <p className="font-medium text-[#4B2A48] mb-2">Cancellation Policy</p>
           <p>Cancellations made 60 days prior to travel (peak season) or 30 days prior (non-peak) will be refunded minus a 10% admin fee. Cancellations within 30 days are non-refundable.</p>
         </div>
 

@@ -58,7 +58,7 @@ export default function AnnouncementBar() {
               <span className="font-bold group-hover:text-white transition-colors">
                 ✦ FEATURED: {activeItem.title} — {activeItem.subtitle} · FROM €{activeItem.price_shared} PP
               </span>
-              <span className="bg-[#1B4D3E] text-white px-4 py-1.5 rounded-sm text-[10px] shadow-md font-bold group-hover:bg-white group-hover:text-[#1B4D3E] transition-colors">
+              <span className="bg-[#4B2A48] text-white px-4 py-1.5 rounded-sm text-[10px] shadow-md font-bold group-hover:bg-white group-hover:text-[#4B2A48] transition-colors">
                 CLICK TO REQUEST
               </span>
             </Link>
@@ -76,7 +76,7 @@ export default function AnnouncementBar() {
   if (!TOUR_OPERATOR_ENABLED || isUtilityPath(pathname)) return null
 
   return (
-    <div className="bg-[#C9A961] text-[#1B4D3E] py-2.5 text-xs tracking-widest uppercase overflow-hidden relative z-50 font-medium">
+    <div className="bg-[#C9A961] text-[#4B2A48] py-2.5 text-xs tracking-widest uppercase overflow-hidden relative z-50 font-medium">
       {/* hover:[animation-play-state:paused] allows the user to hover and click the link */}
       <div className="animate-marquee whitespace-nowrap flex gap-12 hover:[animation-play-state:paused]">
         {messages.concat(messages).map((msg, i) => (

@@ -54,8 +54,8 @@ export async function GET(request: Request) {
     let emailed = false
     if ((old.length || waitingDeposits.length) && process.env.RESEND_API_KEY) {
       const rows = [
-        ...old.map((n: any) => `<p style="margin:0 0 8px 0;"><strong style="color:#1B4D3E;">${esc(n.booking_ref)}</strong> says it paid: check the bank and confirm.</p>`),
-        ...waitingDeposits.map((b: any) => `<p style="margin:0 0 8px 0;"><strong style="color:#1B4D3E;">${esc(b.booking_ref)}</strong> accepted, deposit not received yet.</p>`),
+        ...old.map((n: any) => `<p style="margin:0 0 8px 0;"><strong style="color:#4B2A48;">${esc(n.booking_ref)}</strong> says it paid: check the bank and confirm.</p>`),
+        ...waitingDeposits.map((b: any) => `<p style="margin:0 0 8px 0;"><strong style="color:#4B2A48;">${esc(b.booking_ref)}</strong> accepted, deposit not received yet.</p>`),
       ].join('')
       const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
         from: 'Peace and Afrova <bookings@peaceandafrova.com>',

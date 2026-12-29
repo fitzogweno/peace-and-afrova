@@ -48,7 +48,7 @@ export default function LiveArrivalCard({ live, hasService }: { live: LivePositi
           <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
         </span>
         <div>
-          <div className="font-serif text-lg text-[#1B4D3E] leading-tight">Your driver is on the way</div>
+          <div className="font-serif text-lg text-[#4B2A48] leading-tight">Your driver is on the way</div>
           <div className="text-xs text-gray-500">Location updated {ageText(age)}</div>
         </div>
       </div>
@@ -56,7 +56,7 @@ export default function LiveArrivalCard({ live, hasService }: { live: LivePositi
         href={mapUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-full bg-[#1B4D3E] text-white py-3 text-xs tracking-[0.2em] uppercase font-bold hover:bg-[#2A6B58] transition flex justify-center items-center gap-2"
+        className="w-full bg-[#4B2A48] text-white py-3 text-xs tracking-[0.2em] uppercase font-bold hover:bg-[#6B3F68] transition flex justify-center items-center gap-2"
       >
         <Navigation size={14} /> See where they are
       </a>

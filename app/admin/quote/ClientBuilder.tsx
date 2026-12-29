@@ -253,7 +253,7 @@ function BuilderContent() {
 
   return (
     <div className="min-h-screen bg-[#F5F0E6] flex flex-col font-sans text-[#1A1A1A]">
-      <nav className="bg-[#1B4D3E] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 print:hidden">
+      <nav className="bg-[#4B2A48] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 print:hidden">
         <div className="flex items-center gap-6">
           <Link href="/admin" className="hover:text-[#C9A961] transition"><ArrowLeft size={20} /></Link>
           <div>
@@ -263,7 +263,7 @@ function BuilderContent() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           
-          <div className="flex items-center gap-2 bg-[#133A2E] border border-[#C9A961] rounded-sm px-3 py-1">
+          <div className="flex items-center gap-2 bg-[#32193A] border border-[#C9A961] rounded-sm px-3 py-1">
             <span className="text-[10px] uppercase tracking-widest text-[#C9A961]">Terms:</span>
             <select value={policyType} onChange={(e) => setPolicyType(e.target.value as any)} className="bg-transparent text-white text-sm focus:outline-none cursor-pointer">
               <option value="standard" className="text-black">Standard Luxury</option>
@@ -271,7 +271,7 @@ function BuilderContent() {
             </select>
           </div>
 
-          <div className="flex items-center gap-2 bg-[#133A2E] border border-[#C9A961] rounded-sm px-3 py-1">
+          <div className="flex items-center gap-2 bg-[#32193A] border border-[#C9A961] rounded-sm px-3 py-1">
             <select value={quoteCurrency} onChange={(e) => setQuoteCurrency(e.target.value)} className="bg-transparent text-white text-sm focus:outline-none cursor-pointer">
               <option value="MUR" className="text-black">MUR (Rs)</option>
               <option value="USD" className="text-black">USD ($)</option>
@@ -279,9 +279,9 @@ function BuilderContent() {
               <option value="GBP" className="text-black">GBP (£)</option>
             </select>
           </div>
-          <button onClick={handleSave} disabled={isSaving} style={{ backgroundColor: 'transparent', color: '#fff', border: '1px solid #C9A961' }} className="flex items-center gap-2 bg-[#C9A961] text-[#1B4D3E] px-4 py-2 whitespace-nowrap text-sm font-medium hover:bg-white transition disabled:opacity-50"><Save size={16} /> {isSaving ? 'Saving...' : 'Save'}</button>
-          <button onClick={handleSendEmail} disabled={isSending || !savedRef || savedRef.startsWith('DRAFT-')} className="flex items-center gap-2 bg-[#3D8B8B] text-white px-4 py-2 whitespace-nowrap text-sm font-medium hover:bg-[#2C6B6B] transition disabled:opacity-50"><Send size={16} /> {isSending ? 'Sending...' : 'Send to Client'}</button>
-          <button onClick={handleConfirmAndSend} disabled={isSending || isSaving} style={{ backgroundColor: '#C9A961', color: '#1B4D3E', border: '1px solid #C9A961' }} className="flex items-center gap-2 bg-white text-[#1B4D3E] px-4 py-2 whitespace-nowrap text-sm font-bold hover:bg-[#C9A961] transition disabled:opacity-50"><Send size={16} /> {isSending ? 'Sending...' : 'Confirm & Send'}</button>
+          <button onClick={handleSave} disabled={isSaving} style={{ backgroundColor: 'transparent', color: '#fff', border: '1px solid #C9A961' }} className="flex items-center gap-2 bg-[#C9A961] text-[#4B2A48] px-4 py-2 whitespace-nowrap text-sm font-medium hover:bg-white transition disabled:opacity-50"><Save size={16} /> {isSaving ? 'Saving...' : 'Save'}</button>
+          <button onClick={handleSendEmail} disabled={isSending || !savedRef || savedRef.startsWith('DRAFT-')} className="flex items-center gap-2 bg-[#A3502F] text-white px-4 py-2 whitespace-nowrap text-sm font-medium hover:bg-[#8A4125] transition disabled:opacity-50"><Send size={16} /> {isSending ? 'Sending...' : 'Send to Client'}</button>
+          <button onClick={handleConfirmAndSend} disabled={isSending || isSaving} style={{ backgroundColor: '#C9A961', color: '#4B2A48', border: '1px solid #C9A961' }} className="flex items-center gap-2 bg-white text-[#4B2A48] px-4 py-2 whitespace-nowrap text-sm font-bold hover:bg-[#C9A961] transition disabled:opacity-50"><Send size={16} /> {isSending ? 'Sending...' : 'Confirm & Send'}</button>
           <button onClick={() => window.print()} className="flex items-center gap-2 border border-white/30 text-white px-4 py-2 whitespace-nowrap text-sm font-medium hover:bg-white/10 transition"><Printer size={16} /> Print</button>
         </div>
       </nav>
@@ -307,7 +307,7 @@ function BuilderContent() {
         {/* CLIENT BRIEF BOX */}
         {enquiryDetails && (() => { const brief = parseBrief(enquiryDetails.interests); const autoEnd = endDateFor(travelDate, brief.nights); return (
           <div className="bg-[#FAF7F0] border-l-4 border-[#C9A961] p-6 mb-8 print:border-none print:p-0">
-            <h3 className="font-serif text-xl text-[#1B4D3E] mb-4 flex items-center gap-2">
+            <h3 className="font-serif text-xl text-[#4B2A48] mb-4 flex items-center gap-2">
               <FileText size={20} className="text-[#C9A961]"/> Client Brief
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-700">
@@ -341,7 +341,7 @@ function BuilderContent() {
               <label htmlFor="trip-end" className="text-xs uppercase text-gray-500">Trip end date</label>
               <input id="trip-end" type="date" value={travelEnd} min={travelDate || undefined} onChange={(e) => setTravelEnd(e.target.value)} className="border border-[#E5DFD3] bg-white px-2 py-1 rounded-sm" />
               {autoEnd && travelEnd === autoEnd && <span className="text-xs px-2 py-0.5 bg-green-50 text-green-800 border border-green-200">Auto: {travelDate} + {brief.nights} nights</span>}
-              {autoEnd && travelEnd !== autoEnd && <button type="button" onClick={() => setTravelEnd(autoEnd)} className="text-xs underline text-[#1B4D3E]">Reset to {autoEnd} ({brief.nights} nights)</button>}
+              {autoEnd && travelEnd !== autoEnd && <button type="button" onClick={() => setTravelEnd(autoEnd)} className="text-xs underline text-[#4B2A48]">Reset to {autoEnd} ({brief.nights} nights)</button>}
               <span className="text-xs text-gray-500">{travelEnd ? (endFromBrief ? 'Worked out from the guest\'s nights. Check it and save the quote to keep it.' : 'Used to mark the trip finished and close it.') : 'Optional. If left empty the trip is assumed to last 7 days.'}</span>
             </div>
 
@@ -365,7 +365,7 @@ function BuilderContent() {
 
         {chosen.length > 0 && (
           <div className="print:hidden mb-8 border border-[#E5DFD3] bg-white p-4">
-            <div className="text-xs uppercase tracking-widest text-[#1B4D3E] font-bold mb-3">Client&apos;s choices in this quote</div>
+            <div className="text-xs uppercase tracking-widest text-[#4B2A48] font-bold mb-3">Client&apos;s choices in this quote</div>
             <div className="flex flex-wrap gap-2">
               {chosen.map(c => inQuote(c.match) ? (
                 <span key={c.label} className="text-xs px-3 py-1 bg-green-50 text-green-800 border border-green-200">In quote: {c.label}</span>
@@ -381,12 +381,12 @@ function BuilderContent() {
 
         <div className="flex justify-between items-start border-b border-[#E5DFD3] pb-8 mb-8">
           <div>
-            <h1 className="font-serif text-4xl text-[#1B4D3E] mb-2">Proforma Invoice</h1>
+            <h1 className="font-serif text-4xl text-[#4B2A48] mb-2">Proforma Invoice</h1>
             <p className="text-sm text-gray-500">Ref: {savedRef || 'Draft'}</p>
             <p className="text-sm text-gray-500">Date: {today}</p>
           </div>
           <div className="text-right">
-            <div className="font-serif text-xl text-[#1B4D3E]">Peace and Afrova</div>
+            <img src="/brand/horizontal-colour.svg" alt="Peace and Afrova" className="h-12 w-auto" />
             <div className="text-sm text-gray-500">Group Company Ltd</div>
             <div className="text-sm text-gray-500 mt-2">Curepipe Forest Side, Mauritius</div>
             <div className="text-sm text-gray-500 mt-2 font-medium">Currency: {quoteCurrency}</div>
@@ -400,8 +400,8 @@ function BuilderContent() {
 
         <div className="print:hidden mb-8 bg-[#FAF7F0] p-4 border border-[#E5DFD3] flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <span className="text-sm font-medium text-[#1B4D3E]">Quick Add (Catalog):</span>
-            <select value={selectedServiceId} onChange={handleAddFromCatalog} className="border border-[#1B4D3E]/30 bg-white p-2 text-sm focus:outline-none focus:border-[#C9A961] w-64">
+            <span className="text-sm font-medium text-[#4B2A48]">Quick Add (Catalog):</span>
+            <select value={selectedServiceId} onChange={handleAddFromCatalog} className="border border-[#4B2A48]/30 bg-white p-2 text-sm focus:outline-none focus:border-[#C9A961] w-64">
               <option value="">Select a service...</option>
               {catalog.map(service => <option key={service.id} value={service.id}>{service.name} (Rs {service.sell_price})</option>)}
             </select>
@@ -410,7 +410,7 @@ function BuilderContent() {
 
         <table className="w-full text-left mb-8 border-collapse">
           <thead>
-            <tr className="border-b-2 border-[#1B4D3E] text-xs tracking-widest uppercase text-[#1B4D3E]">
+            <tr className="border-b-2 border-[#4B2A48] text-xs tracking-widest uppercase text-[#4B2A48]">
               <th className="py-2 font-medium">Service Description</th><th className="py-2 font-medium text-center w-20">Qty</th><th className="py-2 font-medium text-right w-32 print:hidden">Net Cost</th><th className="py-2 font-medium text-right w-32">Sell (ex VAT)</th><th className="py-2 font-medium text-right w-32">Total</th><th className="print:hidden w-10"></th>
             </tr>
           </thead>
@@ -420,7 +420,7 @@ function BuilderContent() {
                 <td className="py-4 pr-4"><input type="text" value={item.desc} onChange={(e) => updateItem(item.id, 'desc', e.target.value)} placeholder="Enter service" className="w-full bg-transparent border-none focus:ring-0 p-0 text-sm font-medium text-[#1A1A1A] print:appearance-none" /></td>
                 <td className="py-4 text-center"><input type="number" value={item.pax} onChange={(e) => updateItem(item.id, 'pax', parseInt(e.target.value))} className="w-16 text-center bg-transparent border-none focus:ring-0 p-0 text-sm print:appearance-none" /></td>
                 <td className="py-4 text-right print:hidden"><input type="number" value={item.cost} onChange={(e) => updateItem(item.id, 'cost', parseFloat(e.target.value))} className="w-24 text-right bg-transparent border-none focus:ring-0 p-0 text-sm text-gray-400" /></td>
-                <td className="py-4 text-right"><input type="number" value={item.sell} onChange={(e) => updateItem(item.id, 'sell', parseFloat(e.target.value))} className="w-24 text-right bg-transparent border-none focus:ring-0 p-0 text-sm font-medium text-[#1B4D3E] print:appearance-none" /></td>
+                <td className="py-4 text-right"><input type="number" value={item.sell} onChange={(e) => updateItem(item.id, 'sell', parseFloat(e.target.value))} className="w-24 text-right bg-transparent border-none focus:ring-0 p-0 text-sm font-medium text-[#4B2A48] print:appearance-none" /></td>
                 <td className="py-4 text-right font-medium text-sm">{formatPrice(item.sell * item.pax)}</td>
                 <td className="print:hidden text-center"><button onClick={() => removeItem(item.id)} className="text-red-400 opacity-0 group-hover:opacity-100 transition p-2"><Trash2 size={16} /></button></td>
               </tr>
@@ -428,13 +428,13 @@ function BuilderContent() {
           </tbody>
         </table>
 
-        <button onClick={addItem} className="print:hidden flex items-center gap-2 text-sm text-[#3D8B8B] hover:text-[#1B4D3E] transition mb-12"><Plus size={16} /> Add Custom Line</button>
+        <button onClick={addItem} className="print:hidden flex items-center gap-2 text-sm text-[#A3502F] hover:text-[#4B2A48] transition mb-12"><Plus size={16} /> Add Custom Line</button>
 
         {totalMUR > 40000 && (
           <div className="bg-[#FAF7F0] border-l-4 border-[#C9A961] p-4 mb-6 flex items-center gap-3 print:hidden">
             <Gift className="text-[#C9A961]" size={24} />
             <div>
-              <p className="font-medium text-[#1B4D3E]">VIP Gift Eligible</p>
+              <p className="font-medium text-[#4B2A48]">VIP Gift Eligible</p>
               <p className="text-sm text-gray-600">This order is over Rs 40,000. Remember to offer the complimentary premium notebook.</p>
             </div>
           </div>
@@ -452,15 +452,15 @@ function BuilderContent() {
             </div>
             {discountPercent > 0 && <div className="flex justify-between text-sm text-green-700"><span>Discount Amount</span><span>- {formatPrice(discountAmount)}</span></div>}
             <div className="flex justify-between text-sm text-gray-600"><span>VAT (15% on discounted total)</span><span>{formatPrice(vat)}</span></div>
-            <div className="flex justify-between text-xl font-serif text-[#1B4D3E] border-t-2 border-[#1B4D3E] pt-3"><span>Total</span><span>{formatPrice(totalMUR)}</span></div>
+            <div className="flex justify-between text-xl font-serif text-[#4B2A48] border-t-2 border-[#4B2A48] pt-3"><span>Total</span><span>{formatPrice(totalMUR)}</span></div>
           </div>
         </div>
 
         <div className="bg-[#FAF7F0] p-6 border border-[#E5DFD3] mb-8 print:bg-transparent print:border-none print:p-0">
-          <h3 className="font-serif text-lg text-[#1B4D3E] mb-4">Payment Details</h3>
+          <h3 className="font-serif text-lg text-[#4B2A48] mb-4">Payment Details</h3>
           <div className="grid grid-cols-2 gap-6 text-sm text-gray-700">
             <div>
-              <p className="font-medium text-[#1B4D3E] mb-1">Bank Transfer</p>
+              <p className="font-medium text-[#4B2A48] mb-1">Bank Transfer</p>
               <p>Bank: Mauritius Commercial Bank (MCB)</p>
               <p>Account Name: Peace and Afrova Group Company Ltd</p>
               <p>Account No: 000456908943</p>
@@ -469,7 +469,7 @@ function BuilderContent() {
             </div>
             
             <div className="border-t border-[#E5DFD3] mt-4 pt-4 md:border-none md:mt-0 md:pt-0">
-              <p className="font-medium text-[#1B4D3E] mb-2 flex items-center gap-2">
+              <p className="font-medium text-[#4B2A48] mb-2 flex items-center gap-2">
                 {policyType === 'aviation' ? <ShieldAlert size={16} className="text-orange-600"/> : null}
                 {policyType === 'standard' ? 'Standard Payment Terms' : 'Aviation & Premium Terms'}
               </p>
@@ -493,7 +493,7 @@ function BuilderContent() {
         </div>
 
         <div className="bg-white p-6 border border-[#E5DFD3] print:border-none print:p-0">
-          <h3 className="font-serif text-lg text-[#1B4D3E] mb-2 flex items-center gap-2">
+          <h3 className="font-serif text-lg text-[#4B2A48] mb-2 flex items-center gap-2">
             <ShieldAlert size={18} className="text-[#C9A961]" /> Cancellation & Refund Policy
           </h3>
           <p className="text-xs text-gray-500 mb-4">All cancellations must be submitted in writing. The cancellation date is the date we receive the written request.</p>
@@ -529,7 +529,7 @@ function BuilderContent() {
 
 export default function ClientBuilder() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-[#1B4D3E]">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-[#4B2A48]">Loading...</div>}>
       <BuilderContent />
     </Suspense>
   )

@@ -47,7 +47,7 @@ function ConfirmRow({ item, onDone }: { item: Item; onDone: (msg: string) => voi
       <label className="text-xs uppercase tracking-widest text-gray-500">Date<br /><input type="date" value={on} onChange={(e) => setOn(e.target.value)} className={`${field} mt-1`} /></label>
       <label className="text-xs uppercase tracking-widest text-gray-500">Bank ref<br /><input value={bankRef} onChange={(e) => setBankRef(e.target.value)} className={`${field} w-40 mt-1`} /></label>
       <label className="flex items-center gap-2 text-xs text-gray-600"><input type="checkbox" checked={shortOk} onChange={(e) => setShortOk(e.target.checked)} /> Accept as paid in full even if short</label>
-      <button disabled={busy} onClick={confirm} className="bg-[#1B4D3E] text-white px-4 py-2 text-xs tracking-widest uppercase disabled:opacity-50">Confirm received</button>
+      <button disabled={busy} onClick={confirm} className="bg-[#4B2A48] text-white px-4 py-2 text-xs tracking-widest uppercase disabled:opacity-50">Confirm received</button>
       {item.id && <button disabled={busy} onClick={reject} className="border border-red-300 text-red-700 px-4 py-2 text-xs tracking-widest uppercase disabled:opacity-50">Not found</button>}
     </div>
   )
@@ -105,18 +105,18 @@ export default function PaymentsPage() {
   const card = 'bg-white border border-[#E5DFD3] p-5 mb-4'
   return (
     <div className="max-w-5xl mx-auto">
-      <h1 className="font-serif text-3xl text-[#1B4D3E] mb-1">Payments</h1>
+      <h1 className="font-serif text-3xl text-[#4B2A48] mb-1">Payments</h1>
       <p className="text-sm text-gray-600 mb-6">Check guests&apos; payment notices against the bank, or paste your statement and confirm every match in one click. Each confirmation emails the guest a receipt automatically.</p>
       {note && <div className="mb-4 bg-green-50 border border-green-200 text-green-900 text-sm p-3" role="status">{note}</div>}
       {error && <div className="mb-4 bg-red-50 border border-red-200 text-red-800 text-sm p-3" role="alert">{error}</div>}
 
       <section className={card} aria-label="Statement match">
-        <h2 className="font-serif text-xl text-[#1B4D3E] mb-2">Match a bank statement</h2>
+        <h2 className="font-serif text-xl text-[#4B2A48] mb-2">Match a bank statement</h2>
         <p className="text-xs text-gray-600 mb-3">Paste the lines from your MCB statement (CSV or text), or choose the file. We look for our references, such as PA-2026-XXXXXXXX-DEP, and propose what each line pays. Nothing is confirmed until you press the button.</p>
         <textarea value={text} onChange={(e) => setText(e.target.value)} rows={5} placeholder="Paste statement lines here" className="w-full border border-[#E5DFD3] p-2 text-xs font-mono" />
         <div className="flex flex-wrap items-center gap-3 mt-2">
           <input type="file" accept=".csv,.txt,text/csv,text/plain" onChange={async (e) => { const f = e.target.files?.[0]; if (f) setText(await f.text()) }} className="text-xs" />
-          <button disabled={working || !text.trim()} onClick={findMatches} className="bg-[#1B4D3E] text-white px-4 py-2 text-xs tracking-widest uppercase disabled:opacity-50">Find matches</button>
+          <button disabled={working || !text.trim()} onClick={findMatches} className="bg-[#4B2A48] text-white px-4 py-2 text-xs tracking-widest uppercase disabled:opacity-50">Find matches</button>
         </div>
         {matches && (
           <div className="mt-4">
@@ -137,7 +137,7 @@ export default function PaymentsPage() {
                     ))}
                   </tbody>
                 </table>
-                <button disabled={working || picked.size === 0} onClick={confirmPicked} className="mt-3 bg-[#C9A961] text-[#1B4D3E] px-5 py-2 text-xs tracking-widest uppercase font-bold disabled:opacity-50">Confirm {picked.size} selected</button>
+                <button disabled={working || picked.size === 0} onClick={confirmPicked} className="mt-3 bg-[#C9A961] text-[#4B2A48] px-5 py-2 text-xs tracking-widest uppercase font-bold disabled:opacity-50">Confirm {picked.size} selected</button>
                 <p className="text-xs text-gray-500 mt-2">Short lines are not selected. Open them below to record the exact amount and tell the guest what remains.</p>
               </>
             )}
@@ -145,26 +145,26 @@ export default function PaymentsPage() {
         )}
       </section>
 
-      <h2 className="font-serif text-xl text-[#1B4D3E] mt-8 mb-3">Guest notices to check ({claims.length})</h2>
+      <h2 className="font-serif text-xl text-[#4B2A48] mt-8 mb-3">Guest notices to check ({claims.length})</h2>
       {loading ? <p className="text-sm text-gray-500">Loading...</p> : claims.length === 0 ? <p className="text-sm text-gray-500 mb-4">No notices waiting.</p> : claims.map((c) => (
         <div key={c.id} className={card}>
           <div className="flex flex-wrap justify-between gap-2">
             <div><strong>{c.guest}</strong> <span className="text-xs text-gray-500">{c.ref}</span><div className="text-xs text-gray-500">Look for reference <strong>{c.reference}</strong></div></div>
             <div className="text-right text-sm">{c.type}: says <strong>{formatMoney(c.claimed || 0, c.currency)}</strong>{c.expected !== null && <> (due {formatMoney(c.expected, c.currency)})</>}<div className="text-xs text-gray-500">Sent {c.paidOn || 'date not given'}{c.bankReference ? ` · bank ref ${c.bankReference}` : ''}</div></div>
           </div>
-          {c.proofUrl && <a href={c.proofUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-sm underline text-[#3D8B8B]">Open the guest&apos;s receipt</a>}
+          {c.proofUrl && <a href={c.proofUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-sm underline text-[#A3502F]">Open the guest&apos;s receipt</a>}
           <ConfirmRow item={c} onDone={(m) => { setNote(m); load() }} />
         </div>
       ))}
 
-      <h2 className="font-serif text-xl text-[#1B4D3E] mt-8 mb-3">Waiting for money ({waiting.length})</h2>
+      <h2 className="font-serif text-xl text-[#4B2A48] mt-8 mb-3">Waiting for money ({waiting.length})</h2>
       {waiting.length === 0 ? <p className="text-sm text-gray-500">Nothing outstanding.</p> : waiting.map((w) => (
         <div key={w.bookingId + w.type} className={card}>
           <div className="flex flex-wrap justify-between gap-2">
             <div><strong>{w.guest}</strong> <span className="text-xs text-gray-500">{w.ref}</span><div className="text-xs text-gray-500">Reference <strong>{w.reference}</strong>{w.travelStart ? ` · arrives ${w.travelStart}` : ''}</div></div>
             <div className="text-sm text-right">{w.type} due <strong>{formatMoney(w.expected || 0, w.currency)}</strong></div>
           </div>
-          <details className="mt-2"><summary className="text-xs uppercase tracking-widest text-[#3D8B8B] cursor-pointer">Record a payment I found in the bank</summary><ConfirmRow item={w} onDone={(m) => { setNote(m); load() }} /></details>
+          <details className="mt-2"><summary className="text-xs uppercase tracking-widest text-[#A3502F] cursor-pointer">Record a payment I found in the bank</summary><ConfirmRow item={w} onDone={(m) => { setNote(m); load() }} /></details>
         </div>
       ))}
     </div>

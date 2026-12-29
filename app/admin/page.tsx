@@ -144,12 +144,12 @@ export default function AdminDashboard() {
 
       {/* TELEMETRY */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-[#E3E1D9] border border-[#E3E1D9]" aria-label="Key numbers">
-        <Link href="/admin/journeys" className={cell}><div className="adm-label mb-3">Open trips</div><div className="adm-num text-4xl text-[#0E1210]">{openTrips.length}</div></Link>
-        <Link href="/admin/journeys" className={cell}><div className="adm-label mb-3">Arriving 14d</div><div className="adm-num text-4xl text-[#0E1210]">{arrivingSoon}</div></Link>
-        <Link href="/admin/payments" className={cell}><div className="adm-label mb-3">Deposits awaited</div><div className="adm-num text-4xl text-[#0E1210]">{depositsAwaited || pendingBookings.length}</div></Link>
-        <Link href="/admin/payments" className={cell}><div className="adm-label mb-3">Payment notices</div><div className={`adm-num text-4xl ${payClaims ? 'text-[#C9A961]' : 'text-[#0E1210]'}`}>{payClaims}</div></Link>
-        <Link href="/admin/bookings" className={cell}><div className="adm-label mb-3">Bookings</div><div className="adm-num text-4xl text-[#0E1210]">{allBookings.length}</div></Link>
-        <a href="#attention" className={cell}><div className="adm-label mb-3">Needs you</div><div className={`adm-num text-4xl ${totalAlerts ? 'text-[#C0392B]' : 'text-[#1B4D3E]'}`}>{totalAlerts}</div></a>
+        <Link href="/admin/journeys" className={cell}><div className="adm-label mb-3">Open trips</div><div className="adm-num text-4xl text-[#140F14]">{openTrips.length}</div></Link>
+        <Link href="/admin/journeys" className={cell}><div className="adm-label mb-3">Arriving 14d</div><div className="adm-num text-4xl text-[#140F14]">{arrivingSoon}</div></Link>
+        <Link href="/admin/payments" className={cell}><div className="adm-label mb-3">Deposits awaited</div><div className="adm-num text-4xl text-[#140F14]">{depositsAwaited || pendingBookings.length}</div></Link>
+        <Link href="/admin/payments" className={cell}><div className="adm-label mb-3">Payment notices</div><div className={`adm-num text-4xl ${payClaims ? 'text-[#C9A961]' : 'text-[#140F14]'}`}>{payClaims}</div></Link>
+        <Link href="/admin/bookings" className={cell}><div className="adm-label mb-3">Bookings</div><div className="adm-num text-4xl text-[#140F14]">{allBookings.length}</div></Link>
+        <a href="#attention" className={cell}><div className="adm-label mb-3">Needs you</div><div className={`adm-num text-4xl ${totalAlerts ? 'text-[#C0392B]' : 'text-[#4B2A48]'}`}>{totalAlerts}</div></a>
       </div>
 
       {/* ARRIVALS + PIPELINE */}
@@ -158,15 +158,15 @@ export default function AdminDashboard() {
           <section className="lg:col-span-3 bg-white border border-[#E3E1D9]" aria-label="Next arrivals">
             <div className="flex items-center justify-between px-5 py-3 border-b border-[#E3E1D9]">
               <h2 className="adm-label !font-normal !text-[10px] !tracking-[0.16em]" style={{ fontFamily: 'var(--adm-mono)' }}>NEXT ARRIVALS</h2>
-              <Link href="/admin/journeys" className="text-xs text-[#6B6F6A] hover:text-[#0E1210] flex items-center gap-1">All trips <ArrowUpRight size={12} /></Link>
+              <Link href="/admin/journeys" className="text-xs text-[#6B6F6A] hover:text-[#140F14] flex items-center gap-1">All trips <ArrowUpRight size={12} /></Link>
             </div>
             {arrivals.length === 0 ? <p className="px-5 py-6 text-sm text-[#6B6F6A]">No confirmed arrivals yet.</p> : (
               <ul className="divide-y divide-[#E3E1D9]">
                 {arrivals.slice(0, 6).map((t) => (
                   <li key={t.enquiryId}>
                     <Link href="/admin/journeys" className="flex items-center gap-4 px-5 py-3 hover:bg-[#FAFAF7] transition">
-                      <span className={`adm-num w-16 text-sm ${t.stage === 'travelling' ? 'text-[#1B4D3E]' : (t.daysToArrival ?? 99) <= 3 ? 'text-[#C0392B]' : 'text-[#0E1210]'}`}>{t.stage === 'travelling' && <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#1B4D3E] adm-pulse mr-1.5 align-middle" />}{tMinus(t)}</span>
-                      <span className="flex-1 min-w-0"><span className="block text-sm text-[#0E1210] truncate">{t.customer.name}</span><span className="adm-label block truncate">{t.bookingRef || t.ref} · {t.arrival}</span></span>
+                      <span className={`adm-num w-16 text-sm ${t.stage === 'travelling' ? 'text-[#4B2A48]' : (t.daysToArrival ?? 99) <= 3 ? 'text-[#C0392B]' : 'text-[#140F14]'}`}>{t.stage === 'travelling' && <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#4B2A48] adm-pulse mr-1.5 align-middle" />}{tMinus(t)}</span>
+                      <span className="flex-1 min-w-0"><span className="block text-sm text-[#140F14] truncate">{t.customer.name}</span><span className="adm-label block truncate">{t.bookingRef || t.ref} · {t.arrival}</span></span>
                       <span className="hidden sm:block text-xs text-[#6B6F6A]">{t.stageLabel}</span>
                       {t.flags.some((f) => f.level === 'alert' && f.key !== 'end_assumed') && <span className="w-2 h-2 rounded-full bg-[#C0392B]" title="Needs attention" />}
                     </Link>
@@ -182,7 +182,7 @@ export default function AdminDashboard() {
               {STAGES.filter((x) => x.key !== 'closed').map((x) => (
                 <li key={x.key} className="flex items-center gap-3" data-stage-count={x.key}>
                   <span className="w-36 text-xs text-[#6B6F6A] truncate">{x.label}</span>
-                  <span className="flex-1 h-1.5 bg-[#F1F0EA]"><span className="block h-full bg-[#0E1210]" style={{ width: `${(stageCount(x.key) / maxStage) * 100}%` }} /></span>
+                  <span className="flex-1 h-1.5 bg-[#F1F0EA]"><span className="block h-full bg-[#140F14]" style={{ width: `${(stageCount(x.key) / maxStage) * 100}%` }} /></span>
                   <span className="adm-num text-xs w-5 text-right">{stageCount(x.key)}</span>
                 </li>
               ))}
@@ -196,14 +196,14 @@ export default function AdminDashboard() {
         <section className="bg-white border border-[#E3E1D9]" aria-label="Trips that need a person">
           <div className="flex items-center justify-between px-5 py-3 border-b border-[#E3E1D9]">
             <h2 className="adm-label !font-normal !text-[10px] !tracking-[0.16em]" style={{ fontFamily: 'var(--adm-mono)' }}>TRIPS THAT NEED A PERSON</h2>
-            <Link href="/admin/journeys" className="text-xs text-[#6B6F6A] hover:text-[#0E1210] flex items-center gap-1">Open board <ArrowUpRight size={12} /></Link>
+            <Link href="/admin/journeys" className="text-xs text-[#6B6F6A] hover:text-[#140F14] flex items-center gap-1">Open board <ArrowUpRight size={12} /></Link>
           </div>
           <ul className="divide-y divide-[#E3E1D9]">
             {tripAlerts.slice(0, 6).map(({ t, flags }) => (
               <li key={t.enquiryId}>
                 <Link href="/admin/journeys" className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 hover:bg-[#FAFAF7] transition">
                   <span className={`w-2 h-2 rounded-full shrink-0 ${flags.some((f) => f.level === 'alert') ? 'bg-[#C0392B]' : 'bg-[#C9A961]'}`} />
-                  <span className="text-sm text-[#0E1210] min-w-[9rem]">{t.customer.name}</span>
+                  <span className="text-sm text-[#140F14] min-w-[9rem]">{t.customer.name}</span>
                   <span className="text-xs text-[#6B6F6A] flex-1">{flags.map((f) => f.label).join(' · ')}</span>
                   <span className="adm-label">{t.stageLabel}</span>
                 </Link>
@@ -216,7 +216,7 @@ export default function AdminDashboard() {
       {/* ATTENTION REQUIRED */}
       <div id="attention" className="bg-white rounded-lg border border-[#E5DFD3] shadow-sm overflow-hidden">
         <div className="p-4 border-b border-[#E5DFD3] bg-[#FAF7F0]">
-          <h2 className="font-bold text-[#1B4D3E]">Attention required</h2>
+          <h2 className="font-bold text-[#4B2A48]">Attention required</h2>
         </div>
         <div className="p-4 space-y-3">
           {tailorRequests.map((q) => {
@@ -234,7 +234,7 @@ export default function AdminDashboard() {
                     <p className="text-xs text-red-600 mt-1">Quoted total: Rs {Number(q.total).toLocaleString('en-US', { maximumFractionDigits: 0 })}. The guest cannot accept this proposal until you handle the request.</p>
                     <div className="flex flex-wrap gap-2 mt-3">
                       {enq?.id && (
-                        <Link href={`/admin/quote?id=${enq.id}`} className="bg-[#C9A961] text-[#1B4D3E] px-3 py-2 text-xs uppercase tracking-widest font-bold hover:bg-[#1B4D3E] hover:text-white transition">Open quote</Link>
+                        <Link href={`/admin/quote?id=${enq.id}`} className="bg-[#C9A961] text-[#4B2A48] px-3 py-2 text-xs uppercase tracking-widest font-bold hover:bg-[#4B2A48] hover:text-white transition">Open quote</Link>
                       )}
                       <button
                         disabled={busyQuote === q.id}
@@ -247,7 +247,7 @@ export default function AdminDashboard() {
                         }}
                         className="bg-green-600 text-white px-3 py-2 text-xs uppercase tracking-widest font-bold hover:bg-green-700 transition disabled:opacity-50"
                       >Adjust price</button>
-                      <button disabled={busyQuote === q.id} onClick={() => handleTailor(q.id, 'accept')} className="bg-[#1B4D3E] text-white px-3 py-2 text-xs uppercase tracking-widest font-bold hover:bg-[#2A6B58] transition disabled:opacity-50">Mark handled</button>
+                      <button disabled={busyQuote === q.id} onClick={() => handleTailor(q.id, 'accept')} className="bg-[#4B2A48] text-white px-3 py-2 text-xs uppercase tracking-widest font-bold hover:bg-[#6B3F68] transition disabled:opacity-50">Mark handled</button>
                       <button disabled={busyQuote === q.id} onClick={() => handleTailor(q.id, 'decline')} className="bg-gray-600 text-white px-3 py-2 text-xs uppercase tracking-widest font-bold hover:bg-gray-700 transition disabled:opacity-50">Decline</button>
                     </div>
                   </div>
@@ -269,20 +269,20 @@ export default function AdminDashboard() {
           {pendingBranding.length > 0 && (
             <Link href="/admin/branding" className="flex items-center justify-between p-3 bg-[#C9A961]/10 border border-[#C9A961]/30 rounded-md hover:bg-[#C9A961]/20 transition">
               <div className="flex items-center gap-3">
-                <Palette size={18} className="text-[#1B4D3E]" />
-                <span className="text-sm font-medium text-[#1B4D3E]">Branding: {pendingBranding.length} logo(s) awaiting approval</span>
+                <Palette size={18} className="text-[#4B2A48]" />
+                <span className="text-sm font-medium text-[#4B2A48]">Branding: {pendingBranding.length} logo(s) awaiting approval</span>
               </div>
-              <span className="text-xs font-bold text-[#1B4D3E] uppercase">Review</span>
+              <span className="text-xs font-bold text-[#4B2A48] uppercase">Review</span>
             </Link>
           )}
 
           {upsellRequests.length > 0 && (
-            <Link href="/admin/requests" className="flex items-center justify-between p-3 bg-[#1B4D3E]/5 border border-[#1B4D3E]/10 rounded-md hover:bg-[#1B4D3E]/10 transition">
+            <Link href="/admin/requests" className="flex items-center justify-between p-3 bg-[#4B2A48]/5 border border-[#4B2A48]/10 rounded-md hover:bg-[#4B2A48]/10 transition">
               <div className="flex items-center gap-3">
-                <Sparkles size={18} className="text-[#1B4D3E]" />
-                <span className="text-sm font-medium text-[#1B4D3E]">Upsells: {upsellRequests.length} upgrade request(s) to quote</span>
+                <Sparkles size={18} className="text-[#4B2A48]" />
+                <span className="text-sm font-medium text-[#4B2A48]">Upsells: {upsellRequests.length} upgrade request(s) to quote</span>
               </div>
-              <span className="text-xs font-bold text-[#1B4D3E] uppercase">Review</span>
+              <span className="text-xs font-bold text-[#4B2A48] uppercase">Review</span>
             </Link>
           )}
 
@@ -318,8 +318,8 @@ export default function AdminDashboard() {
       {/* RECENT ACTIVITY */}
       <div className="bg-white rounded-lg border border-[#E5DFD3] shadow-sm overflow-hidden">
         <div className="p-4 border-b border-[#E5DFD3] bg-[#FAF7F0] flex justify-between items-center">
-          <h2 className="font-bold text-[#1B4D3E]">Recent Enquiries</h2>
-          <Link href="/admin/bookings" className="text-xs text-[#3D8B8B] hover:text-[#1B4D3E] font-medium underline">View All Bookings</Link>
+          <h2 className="font-bold text-[#4B2A48]">Recent Enquiries</h2>
+          <Link href="/admin/bookings" className="text-xs text-[#A3502F] hover:text-[#4B2A48] font-medium underline">View All Bookings</Link>
         </div>
         <div className="divide-y divide-[#E5DFD3]">
           {loading ? (
@@ -337,7 +337,7 @@ export default function AdminDashboard() {
                       {hasDraft ? <FileText size={14} className="text-[#C9A961]" /> : <Mail size={14} className="text-gray-400" />}
                     </div>
                     <div>
-                      <div className="text-sm font-medium text-[#1B4D3E] flex items-center gap-2">
+                      <div className="text-sm font-medium text-[#4B2A48] flex items-center gap-2">
                         {enq.customers?.full_name}
                         {hasDraft && <span className="text-[9px] bg-[#FAF7F0] text-[#C9A961] border border-[#E5DFD3] px-1.5 py-0.5 rounded-sm uppercase tracking-wider">Draft Auto-Generated</span>}
                       </div>
@@ -346,7 +346,7 @@ export default function AdminDashboard() {
                   </div>
                   <Link 
                     href={`/admin/quote?id=${enq.id}`} 
-                    className={`text-xs font-bold uppercase tracking-widest px-4 py-2 transition ${hasDraft ? 'bg-[#C9A961] text-[#1B4D3E] hover:bg-[#1B4D3E] hover:text-white' : 'text-[#3D8B8B] hover:text-[#1B4D3E]'}`}
+                    className={`text-xs font-bold uppercase tracking-widest px-4 py-2 transition ${hasDraft ? 'bg-[#C9A961] text-[#4B2A48] hover:bg-[#4B2A48] hover:text-white' : 'text-[#A3502F] hover:text-[#4B2A48]'}`}
                   >
                     {hasDraft ? 'Review Draft Quote' : 'Create Quote'}
                   </Link>

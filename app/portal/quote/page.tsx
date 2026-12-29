@@ -81,7 +81,7 @@ function PortalContent() {
     setIsSubmittingOffer(false)
   }
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center text-[#1B4D3E]">Loading your proposal...</div>
+  if (loading) return <div className="min-h-screen flex items-center justify-center text-[#4B2A48]">Loading your proposal...</div>
   if (!quote) return <div className="min-h-screen flex items-center justify-center text-red-600">Proposal not found. Please check your link.</div>
 
   // Safely extract the Service Credit (handling Supabase array returns)
@@ -106,22 +106,22 @@ function PortalContent() {
       <div className="max-w-3xl mx-auto bg-white shadow-xl p-8 md:p-12">
         
         <div className="text-center border-b border-[#E5DFD3] pb-8 mb-8">
-          <h1 className="font-serif text-4xl text-[#1B4D3E] mb-2">Peace and Afrova</h1>
-          <p className="text-xs tracking-[0.2em] uppercase text-[#3D8B8B]">Private Travel Proposal</p>
+          <h1 className="mb-2"><img src="/brand/horizontal-colour.svg" alt="Peace and Afrova" className="h-16 w-auto" /></h1>
+          <p className="text-xs tracking-[0.2em] uppercase text-[#A3502F]">Private Travel Proposal</p>
         </div>
 
         <div className="bg-[#FAF7F0] border border-[#E5DFD3] p-6 mb-8 flex justify-between items-center">
           <div>
             <div className="text-xs tracking-widest uppercase text-gray-500 mb-1">Reference</div>
-            <div className="font-medium text-[#1B4D3E]">{quote.booking_ref}</div>
+            <div className="font-medium text-[#4B2A48]">{quote.booking_ref}</div>
           </div>
           <div>
             <div className="text-xs tracking-widest uppercase text-gray-500 mb-1">Travel Date</div>
-            <div className="font-medium text-[#1B4D3E]">{quote.travel_start}</div>
+            <div className="font-medium text-[#4B2A48]">{quote.travel_start}</div>
           </div>
           <div className="text-right">
             <div className="text-xs tracking-widest uppercase text-gray-500 mb-1">Total (Incl. VAT)</div>
-            <div className="text-2xl font-serif text-[#1B4D3E]">{formatQuotePrice(adjustedTotal)}</div>
+            <div className="text-2xl font-serif text-[#4B2A48]">{formatQuotePrice(adjustedTotal)}</div>
           </div>
         </div>
 
@@ -141,7 +141,7 @@ function PortalContent() {
 
         {lineItems.length > 0 && (
           <div className="mb-8 border border-[#E5DFD3]">
-            <div className="bg-[#1B4D3E] text-white px-5 py-3 text-xs tracking-[0.2em] uppercase flex justify-between gap-4"><span>What is included</span><span className="normal-case tracking-normal opacity-80">Line prices exclude VAT</span></div>
+            <div className="bg-[#4B2A48] text-white px-5 py-3 text-xs tracking-[0.2em] uppercase flex justify-between gap-4"><span>What is included</span><span className="normal-case tracking-normal opacity-80">Line prices exclude VAT</span></div>
             <ul className="divide-y divide-[#E5DFD3]">
               {lineItems.map((it: any, i: number) => (
                 <li key={i} className="px-5 py-3 flex justify-between gap-4 text-sm">
@@ -151,7 +151,7 @@ function PortalContent() {
                       {it.service_date ? `${it.service_date} · ` : ''}{Number(it.pax) > 1 ? `${it.pax} x ${formatQuotePrice((Number(it.total_line) || 0) / Number(it.pax))}` : 'Single item'}
                     </div>
                   </div>
-                  <div className="font-medium text-[#1B4D3E] whitespace-nowrap">{formatQuotePrice(Number(it.total_line) || 0)}</div>
+                  <div className="font-medium text-[#4B2A48] whitespace-nowrap">{formatQuotePrice(Number(it.total_line) || 0)}</div>
                 </li>
               ))}
             </ul>
@@ -160,7 +160,7 @@ function PortalContent() {
               {discountAmt > 0.5 && <div className="flex justify-between text-green-700"><span>Discount</span><span>- {formatQuotePrice(discountAmt)}</span></div>}
               <div className="flex justify-between"><span className="text-gray-600">VAT (15%)</span><span>{formatQuotePrice(Number(quote.vat) || 0)}</span></div>
               {serviceCredit > 0 && <div className="flex justify-between text-green-700"><span>Service guarantee credit</span><span>- {formatQuotePrice(serviceCredit)}</span></div>}
-              <div className="flex justify-between pt-2 border-t border-[#E5DFD3] font-medium text-[#1B4D3E]"><span>Total</span><span>{formatQuotePrice(adjustedTotal)}</span></div>
+              <div className="flex justify-between pt-2 border-t border-[#E5DFD3] font-medium text-[#4B2A48]"><span>Total</span><span>{formatQuotePrice(adjustedTotal)}</span></div>
             </div>
           </div>
         )}
@@ -180,10 +180,10 @@ function PortalContent() {
 
         {!paymentData && !hasBooking && !showAmendment && !offerSuccess && quote.counter_offer_status !== 'Pending' && (
           <div className="flex flex-col md:flex-row gap-4 justify-center mt-12">
-            <button onClick={handleAccept} disabled={isAccepting} className="bg-[#1B4D3E] text-white px-8 py-4 text-sm tracking-widest uppercase hover:bg-[#2A6B58] transition disabled:opacity-50">
+            <button onClick={handleAccept} disabled={isAccepting} className="bg-[#4B2A48] text-white px-8 py-4 text-sm tracking-widest uppercase hover:bg-[#6B3F68] transition disabled:opacity-50">
               {isAccepting ? 'PROCESSING...' : 'ACCEPT & PAY DEPOSIT'}
             </button>
-            <button onClick={() => setShowAmendment(true)} className="border border-[#1B4D3E] text-[#1B4D3E] px-8 py-4 text-sm tracking-widest uppercase hover:bg-[#FAF7F0] transition flex items-center justify-center gap-2">
+            <button onClick={() => setShowAmendment(true)} className="border border-[#4B2A48] text-[#4B2A48] px-8 py-4 text-sm tracking-widest uppercase hover:bg-[#FAF7F0] transition flex items-center justify-center gap-2">
               <Handshake size={18} /> Tailor This Proposal
             </button>
           </div>
@@ -192,14 +192,14 @@ function PortalContent() {
         {paymentData && (
           <div className="mt-8 bg-white border border-[#C9A961] p-8 shadow-sm">
             <div className="text-center mb-6">
-              <div className="text-xs tracking-[0.2em] uppercase text-[#3D8B8B] mb-2">Proposal Accepted</div>
-              <h3 className="font-serif text-2xl text-[#1B4D3E]">Deposit Required</h3>
+              <div className="text-xs tracking-[0.2em] uppercase text-[#A3502F] mb-2">Proposal Accepted</div>
+              <h3 className="font-serif text-2xl text-[#4B2A48]">Deposit Required</h3>
             </div>
             
             <div className="bg-[#FAF7F0] p-6 mb-6">
               <div className="flex justify-between items-center mb-2 pb-2 border-b border-[#E5DFD3]">
                 <span className="text-sm text-gray-600">Original Total</span>
-                <span className="font-medium text-[#1B4D3E]">{formatQuotePrice(originalTotal)}</span>
+                <span className="font-medium text-[#4B2A48]">{formatQuotePrice(originalTotal)}</span>
               </div>
 
               {serviceCredit > 0 && (
@@ -210,28 +210,28 @@ function PortalContent() {
               )}
 
               <div className="flex justify-between items-center mb-2 pb-2 border-b border-[#E5DFD3]">
-                <span className="text-sm font-medium text-[#1B4D3E]">Adjusted Total</span>
-                <span className="font-medium text-[#1B4D3E]">{formatQuotePrice(adjustedTotal)}</span>
+                <span className="text-sm font-medium text-[#4B2A48]">Adjusted Total</span>
+                <span className="font-medium text-[#4B2A48]">{formatQuotePrice(adjustedTotal)}</span>
               </div>
 
               <div className="flex justify-between items-center mb-2 pb-2 border-b border-[#E5DFD3]">
-                <span className="text-sm font-medium text-[#1B4D3E]">Deposit Due Now (30%)</span>
-                <span className="text-xl font-serif text-[#1B4D3E]">{formatQuotePrice(paymentData.depositAmount)}</span>
+                <span className="text-sm font-medium text-[#4B2A48]">Deposit Due Now (30%)</span>
+                <span className="text-xl font-serif text-[#4B2A48]">{formatQuotePrice(paymentData.depositAmount)}</span>
               </div>
               
               <div className="flex justify-between items-center mt-2">
                 <div>
-                  <span className="text-sm font-medium text-[#1B4D3E]">Final Balance</span>
+                  <span className="text-sm font-medium text-[#4B2A48]">Final Balance</span>
                   <p className="text-[10px] text-red-600 font-bold uppercase tracking-wider mt-1 flex items-center gap-1">
                     <AlertCircle size={12} /> Due 7 days before departure ({formattedBalanceDate})
                   </p>
                 </div>
-                <span className="text-xl font-serif text-[#1B4D3E]">{formatQuotePrice(adjustedTotal - paymentData.depositAmount)}</span>
+                <span className="text-xl font-serif text-[#4B2A48]">{formatQuotePrice(adjustedTotal - paymentData.depositAmount)}</span>
               </div>
             </div>
 
             <div className="mt-8 pt-6 border-t border-[#E5DFD3]">
-              <Link href={`/portal/hub?ref=${quote.booking_ref}`} className="inline-block w-full text-center bg-[#1B4D3E] text-white px-8 py-4 text-sm tracking-widest uppercase hover:bg-[#C9A961] hover:text-[#1B4D3E] transition">
+              <Link href={`/portal/hub?ref=${quote.booking_ref}`} className="inline-block w-full text-center bg-[#4B2A48] text-white px-8 py-4 text-sm tracking-widest uppercase hover:bg-[#C9A961] hover:text-[#4B2A48] transition">
                 Go to Your Private Dashboard
               </Link>
             </div>
@@ -242,13 +242,13 @@ function PortalContent() {
 
         {showAmendment && !offerSuccess && (
           <div className="mt-12 bg-[#FAF7F0] border border-[#C9A961] p-6 md:p-8 animate-in fade-in slide-in-from-top-4">
-            <h3 className="font-serif text-2xl text-[#1B4D3E] mb-2">Tailor This Proposal</h3>
+            <h3 className="font-serif text-2xl text-[#4B2A48] mb-2">Tailor This Proposal</h3>
             <p className="text-sm text-gray-600 mb-6">If you&apos;d like to adjust this itinerary to align with your budget or preferences, please let our concierge know below.</p>
             
             <form onSubmit={handleAmendment}>
               
               <div className="mb-6">
-                <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-2 font-medium">Target Budget (Optional)</label>
+                <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-2 font-medium">Target Budget (Optional)</label>
                 <input 
                   type="text" 
                   value={targetBudget}
@@ -259,7 +259,7 @@ function PortalContent() {
               </div>
 
               <div className="mb-6">
-                <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-2 font-medium">What would you like to adjust?</label>
+                <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-2 font-medium">What would you like to adjust?</label>
                 <select 
                   value={adjustmentType}
                   onChange={(e) => setAdjustmentType(e.target.value)}
@@ -274,7 +274,7 @@ function PortalContent() {
               </div>
 
               <div className="mb-6">
-                <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-2 font-medium">Message / Requested Changes</label>
+                <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-2 font-medium">Message / Requested Changes</label>
                 <textarea 
                   required 
                   value={amendmentMessage} 
@@ -286,7 +286,7 @@ function PortalContent() {
               </div>
               
               <div className="flex gap-4 border-t border-[#E5DFD3] pt-6">
-                <button type="submit" disabled={isSubmittingOffer} className="bg-[#1B4D3E] text-white px-8 py-3 text-sm font-medium uppercase tracking-widest hover:bg-[#C9A961] hover:text-[#1B4D3E] transition disabled:opacity-50">
+                <button type="submit" disabled={isSubmittingOffer} className="bg-[#4B2A48] text-white px-8 py-3 text-sm font-medium uppercase tracking-widest hover:bg-[#C9A961] hover:text-[#4B2A48] transition disabled:opacity-50">
                   {isSubmittingOffer ? 'Sending...' : 'Submit Request'}
                 </button>
                 <button type="button" onClick={() => setShowAmendment(false)} className="text-gray-500 text-sm hover:text-gray-800 uppercase tracking-widest">Cancel</button>
@@ -308,7 +308,7 @@ function PortalContent() {
 
 export default function ClientPortalPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-[#1B4D3E]">Loading Portal...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-[#4B2A48]">Loading Portal...</div>}>
       <PortalContent />
     </Suspense>
   )

@@ -217,8 +217,8 @@ function BespokeForm() {
   }
 
   const CheckboxCard = ({ label, selected, onClick }: { label: string, selected: boolean, onClick: () => void }) => (
-    <div onClick={onClick} className={`cursor-pointer border p-3 text-sm transition-all duration-200 flex items-center gap-3 ${selected ? 'border-[#1B4D3E] bg-[#F5F0E6] text-[#1B4D3E] font-medium' : 'border-[#E5DFD3] bg-white text-[#777777] hover:border-[#C9A961]'}`}>
-      <div className={`w-4 h-4 rounded-sm border flex items-center justify-center shrink-0 ${selected ? 'bg-[#1B4D3E] border-[#1B4D3E]' : 'border-[#E5DFD3]'}`}>
+    <div onClick={onClick} className={`cursor-pointer border p-3 text-sm transition-all duration-200 flex items-center gap-3 ${selected ? 'border-[#4B2A48] bg-[#F5F0E6] text-[#4B2A48] font-medium' : 'border-[#E5DFD3] bg-white text-[#777777] hover:border-[#C9A961]'}`}>
+      <div className={`w-4 h-4 rounded-sm border flex items-center justify-center shrink-0 ${selected ? 'bg-[#4B2A48] border-[#4B2A48]' : 'border-[#E5DFD3]'}`}>
         {selected && <CheckCircle size={10} className="text-white" />}
       </div>
       {label}
@@ -228,7 +228,7 @@ function BespokeForm() {
   return (
     <main className="min-h-screen bg-[#F5F0E6] font-sans text-[#1A1A1A] pb-24">
       
-      <nav className="bg-[#1B4D3E] px-6 py-6">
+      <nav className="bg-[#4B2A48] px-6 py-6">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link href="/" className="text-white">
             <div className="text-xs tracking-[0.3em] uppercase opacity-90 font-light">Peace and Afrova</div>
@@ -244,14 +244,14 @@ function BespokeForm() {
         <div className="max-w-3xl mx-auto">
           
           <div className="text-center mb-12">
-            <h1 className="font-serif text-4xl md:text-5xl text-[#1B4D3E] mb-4">Design Your Journey</h1>
+            <h1 className="font-serif text-4xl md:text-5xl text-[#4B2A48] mb-4">Design Your Journey</h1>
             <div className="w-16 h-px bg-[#C9A961] mx-auto mb-6" />
             <p className="text-lg text-[#777777] font-light">Tell us what you dream of. We will architect the rest.</p>
           </div>
 
           {activityParam && step === 1 && (
             <div className="bg-white border border-[#C9A961] p-4 mb-8 text-center animate-in fade-in">
-              <p className="text-sm text-[#1B4D3E]">You are enquiring about: <strong className="font-serif text-lg text-[#C9A961]">{activityParam}</strong></p>
+              <p className="text-sm text-[#4B2A48]">You are enquiring about: <strong className="font-serif text-lg text-[#C9A961]">{activityParam}</strong></p>
             </div>
           )}
 
@@ -261,8 +261,8 @@ function BespokeForm() {
               {[1, 2, 3, 4, 5].map((num) => (
                 <div key={num} className="flex flex-col items-center bg-[#F5F0E6] px-2">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors duration-300 ${
-                    step > num ? 'bg-[#1B4D3E] text-white' : 
-                    step === num ? 'bg-[#1B4D3E] text-white ring-4 ring-[#1B4D3E]/10' : 
+                    step > num ? 'bg-[#4B2A48] text-white' : 
+                    step === num ? 'bg-[#4B2A48] text-white ring-4 ring-[#4B2A48]/10' : 
                     'bg-white border border-[#E5DFD3] text-[#777777]'
                   }`}>
                     {step > num ? <CheckCircle size={14} /> : `0${num}`}
@@ -287,7 +287,7 @@ function BespokeForm() {
             {step === 1 && (
               <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
                 <div>
-                  <h2 className="font-serif text-2xl text-[#1B4D3E] mb-2">Where would you like to go?</h2>
+                  <h2 className="font-serif text-2xl text-[#4B2A48] mb-2">Where would you like to go?</h2>
                   <p className="text-sm text-[#777777] mb-4">Select all islands you wish to visit.</p>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     {['Mauritius', 'Seychelles', 'Reunion Island', 'Rodrigues'].map(dest => (
@@ -298,7 +298,7 @@ function BespokeForm() {
 
                 <div className="grid md:grid-cols-2 gap-8 border-t border-[#E5DFD3] pt-8">
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">What kind of journey?</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">What kind of journey?</label>
                     <select name="journey_type" value={formData.journey_type} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]">
                       <option value="">Select type...</option>
                       <option value="Luxury Escape">Luxury Escape</option>
@@ -311,7 +311,7 @@ function BespokeForm() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Special Occasion?</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Special Occasion?</label>
                     <select name="occasion" value={formData.occasion} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]">
                       <option value="None">None / Standard Leisure</option>
                       <option value="Honeymoon">Honeymoon</option>
@@ -324,28 +324,28 @@ function BespokeForm() {
 
                 <div className="grid md:grid-cols-2 gap-8">
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Approx. Arrival Date *</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Approx. Arrival Date *</label>
                     <input required type="date" name="travel_start" value={formData.travel_start} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Duration (Nights)</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Duration (Nights)</label>
                     <input type="number" name="duration" value={formData.duration} onChange={handleChange} placeholder="e.g. 10" className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-8 border-t border-[#E5DFD3] pt-8">
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Adults *</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Adults *</label>
                     <input required type="number" min="1" name="adults" value={formData.adults} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Children</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Children</label>
                     <input type="number" min="0" name="children" value={formData.children} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                 </div>
                 {Number(formData.children) > 0 && (
                   <div className="animate-in fade-in slide-in-from-top-2">
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Children&apos;s Ages</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Children&apos;s Ages</label>
                     <input type="text" name="child_ages" value={formData.child_ages} onChange={handleChange} placeholder="e.g. 4 and 7" className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                 )}
@@ -356,17 +356,17 @@ function BespokeForm() {
             {step === 2 && (
               <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
                 <div>
-                  <h2 className="font-serif text-2xl text-[#1B4D3E] mb-2">Where would you like to stay?</h2>
+                  <h2 className="font-serif text-2xl text-[#4B2A48] mb-2">Where would you like to stay?</h2>
                   <p className="text-sm text-[#777777] mb-4">Tell us about your accommodation preferences.</p>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-3 font-bold">Do you already have a hotel booked? *</label>
+                  <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-3 font-bold">Do you already have a hotel booked? *</label>
                   <div className="grid grid-cols-2 gap-4">
-                    <div onClick={() => setFormData({...formData, has_hotel: 'yes'})} className={`cursor-pointer border p-4 text-center ${formData.has_hotel === 'yes' ? 'border-[#1B4D3E] bg-[#F5F0E6]' : 'border-[#E5DFD3]'}`}>
+                    <div onClick={() => setFormData({...formData, has_hotel: 'yes'})} className={`cursor-pointer border p-4 text-center ${formData.has_hotel === 'yes' ? 'border-[#4B2A48] bg-[#F5F0E6]' : 'border-[#E5DFD3]'}`}>
                       <span className="font-bold text-sm">Yes, I have a booking</span>
                     </div>
-                    <div onClick={() => setFormData({...formData, has_hotel: 'no'})} className={`cursor-pointer border p-4 text-center ${formData.has_hotel === 'no' ? 'border-[#1B4D3E] bg-[#F5F0E6]' : 'border-[#E5DFD3]'}`}>
+                    <div onClick={() => setFormData({...formData, has_hotel: 'no'})} className={`cursor-pointer border p-4 text-center ${formData.has_hotel === 'no' ? 'border-[#4B2A48] bg-[#F5F0E6]' : 'border-[#E5DFD3]'}`}>
                       <span className="font-bold text-sm">No, please recommend</span>
                     </div>
                   </div>
@@ -374,13 +374,13 @@ function BespokeForm() {
 
                 {formData.has_hotel === 'yes' ? (
                   <div className="animate-in fade-in">
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Hotel Name & Location</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Hotel Name & Location</label>
                     <input type="text" name="hotel_details" value={formData.hotel_details} onChange={handleChange} placeholder="e.g. Four Seasons, Anahita" className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                 ) : (
                   <div className="space-y-6 animate-in fade-in">
                     <div>
-                      <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Style of Accommodation</label>
+                      <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Style of Accommodation</label>
                       <select name="accommodation_type" value={formData.accommodation_type} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]">
                         <option value="">Select style...</option>
                         <option value="5-Star Resort">5-Star Resort</option>
@@ -391,7 +391,7 @@ function BespokeForm() {
                     </div>
                     <div className="grid md:grid-cols-2 gap-8">
                       <div>
-                        <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Budget per Night ({currency})</label>
+                        <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Budget per Night ({currency})</label>
                         {!range ? (
                           <p className="text-sm text-gray-400 border-b border-[#E5DFD3] py-2">Choose a style first</p>
                         ) : (() => {
@@ -401,13 +401,13 @@ function BespokeForm() {
                           return (
                             <div>
                               <style>{`.bd-range{-webkit-appearance:none;appearance:none;background:transparent;pointer-events:none;position:absolute;left:0;right:0;top:0;height:24px;margin:0;width:100%}
-.bd-range::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;height:22px;width:22px;border-radius:50%;background:#fff;border:2px solid #1B4D3E;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.bd-range::-moz-range-thumb{pointer-events:auto;height:18px;width:18px;border-radius:50%;background:#fff;border:2px solid #1B4D3E;cursor:pointer}
+.bd-range::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;height:22px;width:22px;border-radius:50%;background:#fff;border:2px solid #4B2A48;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.bd-range::-moz-range-thumb{pointer-events:auto;height:18px;width:18px;border-radius:50%;background:#fff;border:2px solid #4B2A48;cursor:pointer}
 .bd-range:focus-visible::-webkit-slider-thumb{outline:2px solid #C9A961;outline-offset:2px}`}</style>
                               <div className="relative h-6 mt-3">
                                 <div className="absolute top-[10px] left-0 right-0 h-1 bg-[#E5DFD3] rounded" />
                                 <div className="absolute top-[10px] h-1 bg-[#C9A961]/40 rounded" style={{ left: `${pct(range.typicalLow)}%`, right: `${100 - pct(range.typicalHigh)}%` }} />
-                                <div className="absolute top-[10px] h-1 bg-[#1B4D3E] rounded" style={{ left: `${pct(lo)}%`, right: `${100 - pct(hi)}%` }} />
+                                <div className="absolute top-[10px] h-1 bg-[#4B2A48] rounded" style={{ left: `${pct(lo)}%`, right: `${100 - pct(hi)}%` }} />
                                 <input type="range" aria-label="Minimum budget per night" className="bd-range" min={range.min} max={range.max} step={range.step} value={lo} onChange={e => setBudget(Math.min(Number(e.target.value), hi - range.step), hi)} />
                                 <input type="range" aria-label="Maximum budget per night" className="bd-range" min={range.min} max={range.max} step={range.step} value={hi} onChange={e => setBudget(lo, Math.max(Number(e.target.value), lo + range.step))} />
                               </div>
@@ -423,7 +423,7 @@ function BespokeForm() {
                         })()}
                       </div>
                       <div>
-                        <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Preferred Coast</label>
+                        <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Preferred Coast</label>
                         <select name="hotel_location" value={formData.hotel_location} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]">
                           <option value="">Any location</option>
                           <option value="North">North Coast</option>
@@ -442,7 +442,7 @@ function BespokeForm() {
             {step === 3 && (
               <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
                 <div>
-                  <h2 className="font-serif text-2xl text-[#1B4D3E] mb-2">What would make this journey special?</h2>
+                  <h2 className="font-serif text-2xl text-[#4B2A48] mb-2">What would make this journey special?</h2>
                   <p className="text-sm text-[#777777] mb-6">Select the experiences you would love to include.</p>
                 </div>
                 
@@ -458,39 +458,39 @@ function BespokeForm() {
             {step === 4 && (
               <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
                 <div>
-                  <h2 className="font-serif text-2xl text-[#1B4D3E] mb-2">The practical details.</h2>
+                  <h2 className="font-serif text-2xl text-[#4B2A48] mb-2">The practical details.</h2>
                   <p className="text-sm text-[#777777] mb-6">Let us know how we can smooth your arrival.</p>
                 </div>
 
                 <div className="space-y-4">
                   <label className="flex items-center gap-3 cursor-pointer">
-                    <input type="checkbox" name="needs_transfers" checked={formData.needs_transfers} onChange={handleChange} className="w-5 h-5 accent-[#1B4D3E]" />
-                    <span className="text-sm font-medium text-[#1B4D3E]">I require Airport Transfers</span>
+                    <input type="checkbox" name="needs_transfers" checked={formData.needs_transfers} onChange={handleChange} className="w-5 h-5 accent-[#4B2A48]" />
+                    <span className="text-sm font-medium text-[#4B2A48]">I require Airport Transfers</span>
                   </label>
                   <label className="flex items-center gap-3 cursor-pointer">
-                    <input type="checkbox" name="needs_chauffeur" checked={formData.needs_chauffeur} onChange={handleChange} className="w-5 h-5 accent-[#1B4D3E]" />
-                    <span className="text-sm font-medium text-[#1B4D3E]">I require a Private Chauffeur during my stay</span>
+                    <input type="checkbox" name="needs_chauffeur" checked={formData.needs_chauffeur} onChange={handleChange} className="w-5 h-5 accent-[#4B2A48]" />
+                    <span className="text-sm font-medium text-[#4B2A48]">I require a Private Chauffeur during my stay</span>
                   </label>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-8 pt-6 border-t border-[#E5DFD3]">
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Arrival Flight (Optional)</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Arrival Flight (Optional)</label>
                     <input type="text" name="arrival_flight" value={formData.arrival_flight} onChange={handleChange} placeholder="e.g. MK015" className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Departure Flight (Optional)</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Departure Flight (Optional)</label>
                     <input type="text" name="departure_flight" value={formData.departure_flight} onChange={handleChange} placeholder="e.g. MK016" className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Dietary Requirements</label>
+                  <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Dietary Requirements</label>
                   <input type="text" name="dietary_requirements" value={formData.dietary_requirements} onChange={handleChange} placeholder="e.g. Vegan, Nut allergy, Halal" className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                 </div>
 
                 <div className="bg-[#FAF7F0] border border-[#C9A961] p-6 mt-8">
-                  <h3 className="font-serif text-xl text-[#1B4D3E] mb-2 flex items-center gap-2">
+                  <h3 className="font-serif text-xl text-[#4B2A48] mb-2 flex items-center gap-2">
                     <Accessibility size={20} className="text-[#C9A961]" /> Inclusive Travel Requirements
                   </h3>
                   <p className="text-xs text-[#777777] mb-4">Please help us understand any specific accessibility or support requirements you or your party may have.</p>
@@ -502,7 +502,7 @@ function BespokeForm() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">What would help us make your journey comfortable, enjoyable and stress-free?</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">What would help us make your journey comfortable, enjoyable and stress-free?</label>
                     <textarea name="accessibility_notes" value={formData.accessibility_notes} onChange={handleChange} rows={3} placeholder="e.g. We require a roll-in shower and a vehicle with a ramp..." className="w-full border border-[#E5DFD3] p-3 text-sm focus:outline-none focus:border-[#C9A961] bg-white resize-none"></textarea>
                   </div>
                 </div>
@@ -513,12 +513,12 @@ function BespokeForm() {
             {step === 5 && (
               <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
                 <div>
-                  <h2 className="font-serif text-2xl text-[#1B4D3E] mb-2">Let&apos;s get acquainted.</h2>
+                  <h2 className="font-serif text-2xl text-[#4B2A48] mb-2">Let&apos;s get acquainted.</h2>
                   <p className="text-sm text-[#777777] mb-6">How can we prepare your proposal?</p>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Approximate Total Budget ({currency})</label>
+                  <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Approximate Total Budget ({currency})</label>
                   <select name="total_budget" value={formData.total_budget} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]">
                     <option value="">Select budget range...</option>
                     <option value={`${formatPrice(totalRanges[0])} - ${formatPrice(totalRanges[1])}`}>{formatPrice(totalRanges[0])} - {formatPrice(totalRanges[1])}</option>
@@ -530,28 +530,28 @@ function BespokeForm() {
 
                 <div className="grid md:grid-cols-2 gap-8 pt-6 border-t border-[#E5DFD3]">
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Full Name *</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Full Name *</label>
                     <input required type="text" name="name" value={formData.name} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Email Address *</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Email Address *</label>
                     <input required type="email" name="email" value={formData.email} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-8">
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">WhatsApp / Phone *</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">WhatsApp / Phone *</label>
                     <input required type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="+230 ..." className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                   <div>
-                    <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Country of Residence</label>
+                    <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Country of Residence</label>
                     <input type="text" name="country" value={formData.country} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Preferred Contact Method</label>
+                  <label className="block text-[10px] tracking-widest uppercase text-[#4B2A48] mb-2 font-bold">Preferred Contact Method</label>
                   <select name="contact_method" value={formData.contact_method} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]">
                     <option value="WhatsApp">WhatsApp</option>
                     <option value="Email">Email</option>
@@ -561,9 +561,9 @@ function BespokeForm() {
 
                 <div className="pt-4 border-t border-[#E5DFD3]">
                   <label className="flex items-start gap-3 cursor-pointer group">
-                    <input required type="checkbox" name="privacy_consent" checked={formData.privacy_consent} onChange={handleChange} className="mt-1 w-5 h-5 accent-[#1B4D3E]" />
+                    <input required type="checkbox" name="privacy_consent" checked={formData.privacy_consent} onChange={handleChange} className="mt-1 w-5 h-5 accent-[#4B2A48]" />
                     <span className="text-xs text-[#777777] leading-relaxed group-hover:text-[#1A1A1A] transition-colors">
-                      I consent to Peace & Afrova processing my personal information to design and propose my travel itinerary, in accordance with the <Link href="/policies/privacy" className="text-[#1B4D3E] underline">Privacy Policy</Link>.
+                      I consent to Peace & Afrova processing my personal information to design and propose my travel itinerary, in accordance with the <Link href="/policies/privacy" className="text-[#4B2A48] underline">Privacy Policy</Link>.
                     </span>
                   </label>
                 </div>
@@ -572,12 +572,12 @@ function BespokeForm() {
                 <div className="bg-[#FAF7F0] border border-[#C9A961] p-6 mt-8 shadow-inner animate-in zoom-in-95 duration-300">
                   <div className="flex items-center gap-2 mb-2">
                     <Sparkles className="text-[#C9A961]" size={18} />
-                    <span className="text-xs text-[#1B4D3E] uppercase tracking-widest font-bold">Instant Estimate</span>
+                    <span className="text-xs text-[#4B2A48] uppercase tracking-widest font-bold">Instant Estimate</span>
                   </div>
                   <div className="flex justify-between items-end">
                     <div className="text-sm text-gray-600 font-light">Based on your selections</div>
                     <div className="text-right">
-                      <div className="text-3xl font-serif text-[#1B4D3E]">{formatPrice(estimate.low)} to {formatPrice(estimate.high)}</div>
+                      <div className="text-3xl font-serif text-[#4B2A48]">{formatPrice(estimate.low)} to {formatPrice(estimate.high)}</div>
                       <div className="text-[10px] text-gray-500 mt-1">Midpoint {formatPrice(estimate.total)} incl. VAT</div>
                     </div>
                   </div>
@@ -586,7 +586,7 @@ function BespokeForm() {
                       {estimate.lines.map(l => (
                         <li key={l.key} className="flex justify-between gap-4">
                           <span>{l.label}</span>
-                          <span className="font-medium text-[#1B4D3E] whitespace-nowrap">{formatPrice(l.qty * l.unit)}</span>
+                          <span className="font-medium text-[#4B2A48] whitespace-nowrap">{formatPrice(l.qty * l.unit)}</span>
                         </li>
                       ))}
                     </ul>
@@ -601,14 +601,14 @@ function BespokeForm() {
 
             {step > 1 && step < totalSteps && (
               <div className="mt-8 flex items-center justify-between bg-[#FAF7F0] border border-[#E5DFD3] px-4 py-3 text-xs">
-                <span className="uppercase tracking-widest text-[#1B4D3E] font-bold flex items-center gap-2"><Sparkles size={14} className="text-[#C9A961]" /> Running estimate</span>
-                <span className="font-serif text-base text-[#1B4D3E]">{formatPrice(estimate.low)} to {formatPrice(estimate.high)}</span>
+                <span className="uppercase tracking-widest text-[#4B2A48] font-bold flex items-center gap-2"><Sparkles size={14} className="text-[#C9A961]" /> Running estimate</span>
+                <span className="font-serif text-base text-[#4B2A48]">{formatPrice(estimate.low)} to {formatPrice(estimate.high)}</span>
               </div>
             )}
 
             <div className="mt-10 pt-6 border-t border-[#E5DFD3] flex justify-between items-center">
               {step > 1 ? (
-                <button type="button" onClick={prevStep} className="text-xs tracking-widest uppercase text-[#777777] hover:text-[#1B4D3E] transition font-bold flex items-center gap-2">
+                <button type="button" onClick={prevStep} className="text-xs tracking-widest uppercase text-[#777777] hover:text-[#4B2A48] transition font-bold flex items-center gap-2">
                   <ArrowLeft size={16} /> Back
                 </button>
               ) : (
@@ -616,11 +616,11 @@ function BespokeForm() {
               )}
 
               {step < totalSteps ? (
-                <button type="button" onClick={nextStep} className="bg-[#1B4D3E] text-white px-8 py-3 text-xs tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#1B4D3E] transition flex items-center gap-2">
+                <button type="button" onClick={nextStep} className="bg-[#4B2A48] text-white px-8 py-3 text-xs tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#4B2A48] transition flex items-center gap-2">
                   Continue <ArrowRight size={16} />
                 </button>
               ) : (
-                <button type="submit" disabled={isSubmitting} className="bg-[#C9A961] text-[#1B4D3E] px-10 py-3 text-xs tracking-widest uppercase font-bold hover:bg-[#1B4D3E] hover:text-white transition disabled:opacity-50">
+                <button type="submit" disabled={isSubmitting} className="bg-[#C9A961] text-[#4B2A48] px-10 py-3 text-xs tracking-widest uppercase font-bold hover:bg-[#4B2A48] hover:text-white transition disabled:opacity-50">
                   {isSubmitting ? 'Submitting...' : 'Submit Enquiry'}
                 </button>
               )}
@@ -635,7 +635,7 @@ function BespokeForm() {
 
 export default function BespokePage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#F5F0E6] text-[#1B4D3E]">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#F5F0E6] text-[#4B2A48]">Loading...</div>}>
       <BespokeForm />
     </Suspense>
   )

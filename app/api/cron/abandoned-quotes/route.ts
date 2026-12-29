@@ -61,7 +61,7 @@ export async function GET(request: Request) {
           preheader: `Your private proposal ${quote.booking_ref} is still available to review.`,
           heading: 'Your private proposal is still waiting',
           bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(customer.full_name)},</p>
-            <p style="margin:0 0 14px 0;">We noticed you have not yet had a chance to review your personalised travel proposal, reference <strong style="color:#1B4D3E;">${esc(quote.booking_ref)}</strong>.</p>
+            <p style="margin:0 0 14px 0;">We noticed you have not yet had a chance to review your personalised travel proposal, reference <strong style="color:#4B2A48;">${esc(quote.booking_ref)}</strong>.</p>
             <p style="margin:0;">Your quote is still available. Prices and availability can change, and we would love to help you secure your journey.</p>`,
           button: { label: 'Review your proposal', url: `https://peaceandafrova.com/portal/quote?ref=${encodeURIComponent(quote.booking_ref)}` },
           afterButtonHtml: 'Questions? Message us on WhatsApp or write to hello@peaceandafrova.com. This link opens your proposal directly, with no account needed.',

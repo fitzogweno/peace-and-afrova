@@ -25,8 +25,8 @@ export default function ShopHome() {
     <main className="bg-[#F5F0E6] text-[#1A1A1A] font-sans">
       <ShopHeader />
 
-      <section className="relative bg-[#1B4D3E] text-white overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1B4D3E] via-[#1B4D3E] to-[#0f3328]" />
+      <section className="relative bg-[#4B2A48] text-white overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#4B2A48] via-[#4B2A48] to-[#2A1630]" />
         <div className="relative max-w-5xl mx-auto px-6 py-24 md:py-36 text-center">
           <div className="text-xs tracking-[0.3em] uppercase text-[#C9A961] mb-6 font-bold">Hair · Beauty · Perfumery</div>
           <h1 className="font-serif text-5xl md:text-7xl leading-tight mb-8">Show us the look.<br />We’ll sort the hair.</h1>
@@ -35,7 +35,7 @@ export default function ShopHome() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={whatsappLink('Hello Peace and Afrova, I would like to order. Here is the look I want:')} target="_blank" rel="noopener noreferrer"
-               className="bg-[#C9A961] text-[#1B4D3E] px-8 py-4 text-xs tracking-widest uppercase font-bold hover:bg-white transition">
+               className="bg-[#C9A961] text-[#4B2A48] px-8 py-4 text-xs tracking-widest uppercase font-bold hover:bg-white transition">
               Order on WhatsApp
             </a>
             <a href="#how" className="border border-white text-white px-8 py-4 text-xs tracking-widest uppercase font-bold hover:bg-white/10 transition">
@@ -48,8 +48,8 @@ export default function ShopHome() {
       <section id="shop" className="py-24 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <div className="text-xs tracking-[0.3em] uppercase text-[#3D8B8B] mb-3 font-bold">The range</div>
-            <h2 className="font-serif text-4xl md:text-5xl text-[#1B4D3E]">What we sell</h2>
+            <div className="text-xs tracking-[0.3em] uppercase text-[#A3502F] mb-3 font-bold">The range</div>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#4B2A48]">What we sell</h2>
             <p className="text-[#4A4A4A] mt-4 max-w-2xl mx-auto font-light">
               A deliberately focused range. Current stock and prices are confirmed on WhatsApp, and the online catalogue is being added.
             </p>
@@ -58,10 +58,10 @@ export default function ShopHome() {
             {CATEGORIES.map((c) => (
               <div key={c.title} className="bg-white border border-[#E5DFD3] p-8 flex flex-col">
                 <div className="w-10 h-px bg-[#C9A961] mb-6" />
-                <h3 className="font-serif text-2xl text-[#1B4D3E] mb-3">{c.title}</h3>
+                <h3 className="font-serif text-2xl text-[#4B2A48] mb-3">{c.title}</h3>
                 <p className="text-sm text-[#4A4A4A] font-light leading-relaxed flex-1">{c.text}</p>
                 <a href={whatsappLink(`Hello Peace and Afrova, I would like to ask about ${c.ask}.`)} target="_blank" rel="noopener noreferrer"
-                   className="mt-6 text-xs tracking-widest uppercase font-bold text-[#1B4D3E] hover:text-[#C9A961] transition">
+                   className="mt-6 text-xs tracking-widest uppercase font-bold text-[#4B2A48] hover:text-[#C9A961] transition">
                   Ask about this →
                 </a>
               </div>
@@ -73,20 +73,20 @@ export default function ShopHome() {
       <section id="how" className="py-24 px-6 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <div className="text-xs tracking-[0.3em] uppercase text-[#3D8B8B] mb-3 font-bold">Simple by design</div>
-            <h2 className="font-serif text-4xl md:text-5xl text-[#1B4D3E]">How it works</h2>
+            <div className="text-xs tracking-[0.3em] uppercase text-[#A3502F] mb-3 font-bold">Simple by design</div>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#4B2A48]">How it works</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {STEPS.map((s) => (
               <div key={s.n}>
                 <div className="text-[#C9A961] font-serif italic text-3xl mb-3">{s.n}</div>
-                <h3 className="font-serif text-2xl text-[#1B4D3E] mb-3">{s.title}</h3>
+                <h3 className="font-serif text-2xl text-[#4B2A48] mb-3">{s.title}</h3>
                 <p className="text-sm text-[#4A4A4A] font-light leading-relaxed">{s.text}</p>
               </div>
             ))}
           </div>
           <div className="mt-16 border border-[#E5DFD3] bg-[#FAF7F0] p-8 md:p-10 text-center">
-            <h3 className="font-serif text-2xl text-[#1B4D3E] mb-3">Hairstyle kits</h3>
+            <h3 className="font-serif text-2xl text-[#4B2A48] mb-3">Hairstyle kits</h3>
             <p className="text-sm text-[#4A4A4A] font-light max-w-2xl mx-auto leading-relaxed">
               Not sure what a style needs? Ask for a kit: a pre-assembled bundle, such as a knotless braid kit, with the right types and quantities already chosen.
             </p>
@@ -102,14 +102,14 @@ export default function ShopHome() {
             { t: 'Delivered to you', d: 'Courier delivery in Mauritius. You do not need to find a shop.' },
           ].map((x) => (
             <div key={x.t} className="bg-white border border-[#E5DFD3] p-8">
-              <h3 className="font-serif text-xl text-[#1B4D3E] mb-3">{x.t}</h3>
+              <h3 className="font-serif text-xl text-[#4B2A48] mb-3">{x.t}</h3>
               <p className="text-sm text-[#4A4A4A] font-light leading-relaxed">{x.d}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="py-14 px-6 bg-[#1B4D3E] text-white text-center">
+      <section className="py-14 px-6 bg-[#4B2A48] text-white text-center">
         <p className="text-xs tracking-[0.25em] uppercase text-[#C9A961] mb-3">Registered in Mauritius</p>
         <p className="text-sm font-light opacity-90">
           {BUSINESS.legalName} · Business Registration Number {BUSINESS.brn}

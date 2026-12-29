@@ -132,11 +132,10 @@ export default function ExperiencesPage() {
     <main className="min-h-screen bg-[#F5F0E6] font-sans text-[#1A1A1A] pb-24">
       
       {/* NAVIGATION */}
-      <nav className="bg-[#1B4D3E] px-6 py-8">
+      <nav className="bg-[#4B2A48] px-6 py-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link href="/" className="text-white">
-            <div className="text-xs tracking-[0.3em] uppercase opacity-90 font-light">Peace and Afrova</div>
-            <div className="text-xl font-serif tracking-wide">Group Company Ltd</div>
+            <img src="/brand/horizontal-reversed.svg" alt="Peace and Afrova" className="h-16 w-auto" />
           </Link>
           <NavLinks />
           <MobileMenu />
@@ -146,7 +145,7 @@ export default function ExperiencesPage() {
       {/* HERO SECTION */}
       <section className="relative h-[50vh] flex items-center justify-center overflow-hidden">
         <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=2000" alt="Indian Ocean" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1B4D3E]/70 via-[#1B4D3E]/40 to-[#1B4D3E]/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#4B2A48]/70 via-[#4B2A48]/40 to-[#4B2A48]/80" />
         <div className="relative z-10 text-center text-white px-6 max-w-4xl mt-12">
           <div className="text-xs tracking-[0.3em] uppercase text-[#C9A961] mb-6 font-bold">The Peace and Afrova Difference</div>
           <h1 className="font-serif text-5xl md:text-6xl mb-6 leading-tight">
@@ -162,7 +161,7 @@ export default function ExperiencesPage() {
       <section className="py-20 px-6 bg-white border-b border-[#E5DFD3]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl text-[#1B4D3E]">Discover Your Indian Ocean</h2>
+            <h2 className="font-serif text-3xl text-[#4B2A48]">Discover Your Indian Ocean</h2>
             <div className="w-16 h-px bg-[#C9A961] mx-auto mt-4 mb-4" />
             <p className="text-[#777777] font-light">Click an island to explore its dedicated destination guide.</p>
           </div>
@@ -171,7 +170,7 @@ export default function ExperiencesPage() {
             {destinations.map((dest) => (
               <Link href={`/destinations/${dest.slug}`} key={dest.name} className="group relative overflow-hidden rounded-sm shadow-md h-80">
                 <img src={dest.img} alt={dest.name} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1B4D3E] via-[#1B4D3E]/20 to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#4B2A48] via-[#4B2A48]/20 to-transparent opacity-80" />
                 <div className="absolute bottom-0 left-0 p-6 text-white w-full">
                   <h3 className="font-serif text-2xl mb-2">{dest.name}</h3>
                   <p className="text-xs text-white/80 font-light leading-relaxed opacity-0 group-hover:opacity-100 transition duration-300 transform translate-y-2 group-hover:translate-y-0 mb-4">
@@ -193,7 +192,7 @@ export default function ExperiencesPage() {
           
           <div className="flex flex-col md:flex-row justify-between items-end mb-12">
             <div>
-              <h2 className="font-serif text-4xl text-[#1B4D3E] mb-2">Signature Experiences</h2>
+              <h2 className="font-serif text-4xl text-[#4B2A48] mb-2">Signature Experiences</h2>
               <p className="text-[#777777] font-light">Select items to add to your custom itinerary wishlist.</p>
             </div>
             
@@ -204,7 +203,7 @@ export default function ExperiencesPage() {
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2 text-[10px] tracking-widest uppercase transition ${
                     activeCategory === cat 
-                      ? 'bg-[#1B4D3E] text-white' 
+                      ? 'bg-[#4B2A48] text-white' 
                       : 'bg-white border border-[#E5DFD3] text-gray-600 hover:border-[#C9A961]'
                   }`}
                 >
@@ -221,7 +220,7 @@ export default function ExperiencesPage() {
                 onClick={() => setActiveDestination(dest.name)}
                 className={`px-6 py-2 text-xs tracking-widest uppercase whitespace-nowrap border transition ${
                   activeDestination === dest.name 
-                    ? 'bg-[#C9A961] border-[#C9A961] text-[#1B4D3E] font-bold' 
+                    ? 'bg-[#C9A961] border-[#C9A961] text-[#4B2A48] font-bold' 
                     : 'bg-transparent border-[#E5DFD3] text-gray-500 hover:border-[#C9A961]'
                 }`}
               >
@@ -242,17 +241,17 @@ export default function ExperiencesPage() {
                   <div key={exp.id} className={`group bg-white border transition-all duration-300 flex flex-col overflow-hidden ${isSelected ? 'border-[#C9A961] shadow-lg' : 'border-[#E5DFD3] hover:shadow-xl'}`}>
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <img src={exp.image_url || 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800'} alt={exp.name} className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-                      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#1B4D3E]">{exp.category}</div>
+                      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#4B2A48]">{exp.category}</div>
                     </div>
                     
                     <div className="p-6 flex flex-col flex-1">
-                      <div className="text-[10px] text-[#3D8B8B] font-bold uppercase tracking-widest mb-2 flex items-center gap-1"><MapPin size={12} /> {activeDestination}</div>
-                      <h3 className="font-serif text-2xl text-[#1B4D3E] mb-3">{exp.name}</h3>
+                      <div className="text-[10px] text-[#A3502F] font-bold uppercase tracking-widest mb-2 flex items-center gap-1"><MapPin size={12} /> {activeDestination}</div>
+                      <h3 className="font-serif text-2xl text-[#4B2A48] mb-3">{exp.name}</h3>
                       <p className="text-sm text-gray-600 font-light leading-relaxed mb-6 line-clamp-2">{exp.description || 'A luxurious addition to your bespoke itinerary.'}</p>
                       
                       <div className="mt-auto pt-4 border-t border-[#E5DFD3] flex items-center justify-between">
-                        <span className="text-lg font-serif text-[#1B4D3E]">{formatPrice(exp.sell_price)}</span>
-                        <button onClick={() => toggleItinerary(exp)} className={`text-xs tracking-widest uppercase transition-colors font-bold flex items-center gap-1 px-3 py-1.5 rounded-sm ${isSelected ? 'bg-[#1B4D3E] text-white' : 'text-[#3D8B8B] hover:text-[#1B4D3E] border border-[#E5DFD3]'}`}>
+                        <span className="text-lg font-serif text-[#4B2A48]">{formatPrice(exp.sell_price)}</span>
+                        <button onClick={() => toggleItinerary(exp)} className={`text-xs tracking-widest uppercase transition-colors font-bold flex items-center gap-1 px-3 py-1.5 rounded-sm ${isSelected ? 'bg-[#4B2A48] text-white' : 'text-[#A3502F] hover:text-[#4B2A48] border border-[#E5DFD3]'}`}>
                           {isSelected ? <><CheckCircle size={14} /> Added</> : <><Plus size={14} /> Add to Itinerary</>}
                         </button>
                       </div>
@@ -271,17 +270,17 @@ export default function ExperiencesPage() {
                   <div key={index} className="group bg-white border border-[#E5DFD3] flex flex-col overflow-hidden hover:shadow-xl transition duration-300">
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <img src={exp.img} alt={exp.name} className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-                      <div className="absolute top-4 left-4 bg-[#1B4D3E] text-[#C9A961] px-3 py-1 text-[10px] font-bold uppercase tracking-widest">Signature Request</div>
+                      <div className="absolute top-4 left-4 bg-[#4B2A48] text-[#C9A961] px-3 py-1 text-[10px] font-bold uppercase tracking-widest">Signature Request</div>
                     </div>
                     
                     <div className="p-6 flex flex-col flex-1">
-                      <div className="text-[10px] text-[#3D8B8B] font-bold uppercase tracking-widest mb-2 flex items-center gap-1"><MapPin size={12} /> {activeDestination}</div>
-                      <h3 className="font-serif text-2xl text-[#1B4D3E] mb-3">{exp.name}</h3>
+                      <div className="text-[10px] text-[#A3502F] font-bold uppercase tracking-widest mb-2 flex items-center gap-1"><MapPin size={12} /> {activeDestination}</div>
+                      <h3 className="font-serif text-2xl text-[#4B2A48] mb-3">{exp.name}</h3>
                       <p className="text-sm text-gray-600 font-light leading-relaxed mb-6 line-clamp-2">{exp.desc}</p>
                       
                       <div className="mt-auto pt-4 border-t border-[#E5DFD3] flex items-center justify-between">
-                        <span className="text-sm text-gray-500 font-light">From <span className="text-lg font-serif text-[#1B4D3E]">{exp.price}</span></span>
-                        <button onClick={() => setIsBespokeFormOpen(true)} className="text-xs tracking-widest uppercase text-[#C9A961] hover:text-[#1B4D3E] transition-colors font-bold flex items-center gap-1">
+                        <span className="text-sm text-gray-500 font-light">From <span className="text-lg font-serif text-[#4B2A48]">{exp.price}</span></span>
+                        <button onClick={() => setIsBespokeFormOpen(true)} className="text-xs tracking-widest uppercase text-[#C9A961] hover:text-[#4B2A48] transition-colors font-bold flex items-center gap-1">
                           Request Details <ArrowUpRight size={14} />
                         </button>
                       </div>
@@ -293,12 +292,12 @@ export default function ExperiencesPage() {
               {/* CTA to Destination Page */}
               <div className="mt-16 bg-white border border-[#E5DFD3] p-10 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div>
-                  <h3 className="font-serif text-2xl text-[#1B4D3E] mb-2">Want to see more of {activeDestination}?</h3>
+                  <h3 className="font-serif text-2xl text-[#4B2A48] mb-2">Want to see more of {activeDestination}?</h3>
                   <p className="text-gray-500 font-light text-sm">Explore our full destination guide, including weather, flight times, and the best time to visit.</p>
                 </div>
                 <Link 
                   href={`/destinations/${destinations.find(d => d.name === activeDestination)?.slug}`}
-                  className="bg-[#1B4D3E] text-white px-8 py-3 text-xs tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#1B4D3E] transition whitespace-nowrap"
+                  className="bg-[#4B2A48] text-white px-8 py-3 text-xs tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#4B2A48] transition whitespace-nowrap"
                 >
                   Explore {activeDestination} Guide
                 </Link>
@@ -310,10 +309,10 @@ export default function ExperiencesPage() {
 
       {/* STICKY ITINERARY BAR */}
       {itinerary.length > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 bg-[#1B4D3E] text-white p-4 shadow-[0_-10px_40px_rgba(0,0,0,0.2)] z-50 animate-in slide-in-from-bottom-10">
+        <div className="fixed bottom-0 left-0 right-0 bg-[#4B2A48] text-white p-4 shadow-[0_-10px_40px_rgba(0,0,0,0.2)] z-50 animate-in slide-in-from-bottom-10">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-4">
-              <div className="bg-[#C9A961] text-[#1B4D3E] w-8 h-8 rounded-full flex items-center justify-center font-bold">{itinerary.length}</div>
+              <div className="bg-[#C9A961] text-[#4B2A48] w-8 h-8 rounded-full flex items-center justify-center font-bold">{itinerary.length}</div>
               <div>
                 <div className="font-serif text-lg">Your Journey Wishlist</div>
                 <div className="text-xs text-white/70">Experiences selected for curation.</div>
@@ -321,7 +320,7 @@ export default function ExperiencesPage() {
             </div>
             <div className="flex gap-4 w-full md:w-auto">
               <button onClick={() => setItinerary([])} className="text-xs tracking-widest uppercase text-white/60 hover:text-white transition">Clear</button>
-              <button onClick={() => setIsBespokeFormOpen(true)} className="bg-[#C9A961] text-[#1B4D3E] px-8 py-3 text-xs tracking-widest uppercase font-bold hover:bg-white transition flex-1 md:flex-none">Request This Itinerary</button>
+              <button onClick={() => setIsBespokeFormOpen(true)} className="bg-[#C9A961] text-[#4B2A48] px-8 py-3 text-xs tracking-widest uppercase font-bold hover:bg-white transition flex-1 md:flex-none">Request This Itinerary</button>
             </div>
           </div>
         </div>
@@ -336,15 +335,15 @@ export default function ExperiencesPage() {
             {isSuccess ? (
               <div className="text-center py-12">
                 <CheckCircle size={56} className="text-[#C9A961] mx-auto mb-6" />
-                <h3 className="font-serif text-3xl text-[#1B4D3E] mb-4">Your request has been received.</h3>
+                <h3 className="font-serif text-3xl text-[#4B2A48] mb-4">Your request has been received.</h3>
                 <p className="text-gray-600 font-light mb-8">Our Journey Designers are reviewing your preferences and will contact you within 48 hours with a tailored proposal.</p>
-                <button onClick={() => { setIsSuccess(false); setIsBespokeFormOpen(false); }} className="bg-[#1B4D3E] text-white px-8 py-3 text-xs uppercase tracking-widest font-bold hover:bg-[#C9A961] transition">Close</button>
+                <button onClick={() => { setIsSuccess(false); setIsBespokeFormOpen(false); }} className="bg-[#4B2A48] text-white px-8 py-3 text-xs uppercase tracking-widest font-bold hover:bg-[#C9A961] transition">Close</button>
               </div>
             ) : (
               <>
                 <div className="text-center mb-8">
-                  <div className="text-xs tracking-[0.3em] uppercase text-[#3D8B8B] mb-2 font-bold">Bespoke Travel</div>
-                  <h2 className="font-serif text-3xl text-[#1B4D3E]">Design Your Indian Ocean Journey</h2>
+                  <div className="text-xs tracking-[0.3em] uppercase text-[#A3502F] mb-2 font-bold">Bespoke Travel</div>
+                  <h2 className="font-serif text-3xl text-[#4B2A48]">Design Your Indian Ocean Journey</h2>
                   {itinerary.length > 0 && <p className="text-sm text-[#C9A961] font-medium mt-2">{itinerary.length} experience(s) added to your request.</p>}
                 </div>
 
@@ -369,7 +368,7 @@ export default function ExperiencesPage() {
                   </div>
 
                   <div className="bg-white p-4 border border-[#E5DFD3]">
-                    <h4 className="text-xs tracking-widest uppercase text-[#1B4D3E] font-bold mb-4 flex items-center gap-2"><Users size={14} /> Who is travelling?</h4>
+                    <h4 className="text-xs tracking-widest uppercase text-[#4B2A48] font-bold mb-4 flex items-center gap-2"><Users size={14} /> Who is travelling?</h4>
                     <div className="grid grid-cols-2 gap-4 mb-4">
                       <div><label className="block text-[10px] tracking-widest uppercase text-gray-500 font-bold mb-2">Adults *</label><input required name="adults" type="number" min="1" defaultValue="2" className="w-full border-b border-[#E5DFD3] py-2 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#C9A961] bg-transparent" /></div>
                       <div><label className="block text-[10px] tracking-widest uppercase text-gray-500 font-bold mb-2">Children</label><input name="children" type="number" min="0" value={numChildren} onChange={(e) => setNumChildren(Number(e.target.value))} className="w-full border-b border-[#E5DFD3] py-2 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#C9A961] bg-transparent" /></div>
@@ -385,7 +384,7 @@ export default function ExperiencesPage() {
 
                   <div><label className="block text-[10px] tracking-widest uppercase text-gray-500 font-bold mb-2">Tell us about your dream holiday</label><textarea name="message" rows={3} placeholder="E.g., We are looking for a 10-day family holiday combining luxury villas and kid-friendly dining." className="w-full border-b border-[#E5DFD3] py-2 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#C9A961] bg-transparent resize-none"></textarea></div>
 
-                  <button type="submit" disabled={isSubmitting} className="w-full bg-[#1B4D3E] text-white py-4 text-xs tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#1B4D3E] transition disabled:opacity-50 flex items-center justify-center gap-2 mt-4">
+                  <button type="submit" disabled={isSubmitting} className="w-full bg-[#4B2A48] text-white py-4 text-xs tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#4B2A48] transition disabled:opacity-50 flex items-center justify-center gap-2 mt-4">
                     {isSubmitting ? 'Sending...' : 'Request a Custom Proposal'} <Send size={16} />
                   </button>
                 </form>
@@ -396,7 +395,7 @@ export default function ExperiencesPage() {
       )}
 
       {/* FOOTER */}
-      <footer className="bg-[#1B4D3E] text-white/60 py-16 px-6 mt-12">
+      <footer className="bg-[#4B2A48] text-white/60 py-16 px-6 mt-12">
         <div className="max-w-7xl mx-auto text-center font-light">
           <div className="text-xs tracking-[0.3em] uppercase text-[#C9A961] mb-2 font-medium">Peace and Afrova</div>
           <div className="font-serif text-lg text-white mb-6">Group Company Ltd</div>

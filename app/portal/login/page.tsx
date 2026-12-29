@@ -80,43 +80,43 @@ export default function ClientLogin() {
       <div className="bg-white p-10 max-w-md w-full shadow-xl border border-[#E5DFD3]">
         <div className="text-center mb-10">
           <Link href="/" className="inline-block mb-6">
-            <img src="/logo-dark.png" alt="Peace and Afrova" className="h-16 w-auto mx-auto" />
+            <img src="/brand/horizontal-colour.svg" alt="Peace and Afrova" className="h-16 w-auto mx-auto" />
           </Link>
-          <p className="text-xs tracking-[0.2em] uppercase text-[#3D8B8B]">
+          <p className="text-xs tracking-[0.2em] uppercase text-[#A3502F]">
             {isRegistering ? 'Create your account' : 'Client Portal'}
           </p>
         </div>
 
-        {notice && <div className="bg-[#1B4D3E]/10 text-[#1B4D3E] p-3 text-sm mb-6 text-center border border-[#1B4D3E]/20">{notice}</div>}
+        {notice && <div className="bg-[#4B2A48]/10 text-[#4B2A48] p-3 text-sm mb-6 text-center border border-[#4B2A48]/20">{notice}</div>}
 
         {error && <div className="bg-red-50 text-red-600 p-3 text-sm mb-6 text-center border border-red-200">{error}</div>}
 
         <form onSubmit={handleAuth} className="space-y-6">
           <div>
-            <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-2 font-medium">Email Address</label>
+            <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-2 font-medium">Email Address</label>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="w-full border-b border-[#E5DFD3] bg-transparent py-2 focus:outline-none focus:border-[#C9A961]" />
           </div>
           <div>
-            <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-2 font-medium">Password</label>
+            <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-2 font-medium">Password</label>
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required className="w-full border-b border-[#E5DFD3] bg-transparent py-2 focus:outline-none focus:border-[#C9A961]" />
           </div>
-          <button type="submit" disabled={loading} className="w-full bg-[#1B4D3E] text-white py-4 text-xs tracking-widest uppercase hover:bg-[#C9A961] hover:text-[#1B4D3E] transition disabled:opacity-50">
+          <button type="submit" disabled={loading} className="w-full bg-[#4B2A48] text-white py-4 text-xs tracking-widest uppercase hover:bg-[#C9A961] hover:text-[#4B2A48] transition disabled:opacity-50">
             {loading ? 'Processing...' : isRegistering ? 'Create Account' : 'Sign In'}
           </button>
         </form>
 
         <div className="mt-6 pt-6 border-t border-[#E5DFD3] text-center">
-          <button type="button" onClick={sendMagicLink} disabled={loading} className="w-full border border-[#1B4D3E] text-[#1B4D3E] py-3 text-xs tracking-widest uppercase hover:bg-[#1B4D3E] hover:text-white transition disabled:opacity-50">
+          <button type="button" onClick={sendMagicLink} disabled={loading} className="w-full border border-[#4B2A48] text-[#4B2A48] py-3 text-xs tracking-widest uppercase hover:bg-[#4B2A48] hover:text-white transition disabled:opacity-50">
             Email me a sign-in link instead
           </button>
           <p className="text-[11px] text-gray-400 mt-2">No password needed. Use the email address you gave us.</p>
         </div>
 
         <div className="mt-8 text-center space-y-4">
-          <button onClick={() => { setIsRegistering(!isRegistering); setError('') }} className="text-xs text-[#3D8B8B] underline block mx-auto">
+          <button onClick={() => { setIsRegistering(!isRegistering); setError('') }} className="text-xs text-[#A3502F] underline block mx-auto">
             {isRegistering ? 'Already have an account? Sign In' : 'Need an account? Register here'}
           </button>
-          <Link href="/" className="text-xs text-gray-400 hover:text-[#1B4D3E] block">
+          <Link href="/" className="text-xs text-gray-400 hover:text-[#4B2A48] block">
             &larr; Back to Website
           </Link>
         </div>

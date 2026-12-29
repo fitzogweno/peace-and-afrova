@@ -15,7 +15,7 @@ export default function TripCountdown({ travelStart, paymentStatus, intakeSubmit
   if (!c) return null
   const current = c.steps.findIndex((s) => !s.done)
   return (
-    <section className="bg-[#1B4D3E] text-white p-5 md:p-6 mb-8 print:hidden" aria-label="Trip countdown">
+    <section className="bg-[#4B2A48] text-white p-5 md:p-6 mb-8 print:hidden" aria-label="Trip countdown">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
         <div>
           <div className="text-[10px] tracking-[0.25em] uppercase text-[#C9A961] mb-1">Mission clock</div>
@@ -31,7 +31,7 @@ export default function TripCountdown({ travelStart, paymentStatus, intakeSubmit
               <span className={`h-px flex-1 ${i === 0 ? 'bg-transparent' : s.done || i === current ? 'bg-[#C9A961]' : 'bg-white/25'}`} />
               <span
                 className={`w-5 h-5 shrink-0 rounded-full flex items-center justify-center border ${
-                  s.done ? 'bg-[#C9A961] border-[#C9A961] text-[#1B4D3E]' : i === current ? 'border-[#C9A961] text-[#C9A961]' : 'border-white/30 text-transparent'
+                  s.done ? 'bg-[#C9A961] border-[#C9A961] text-[#4B2A48]' : i === current ? 'border-[#C9A961] text-[#C9A961]' : 'border-white/30 text-transparent'
                 }`}
                 aria-label={`${s.label}: ${s.done ? 'done' : 'not yet'}`}
               >
@@ -45,7 +45,7 @@ export default function TripCountdown({ travelStart, paymentStatus, intakeSubmit
       </ol>
 
       {change && (
-        <p className="mt-5 text-sm bg-[#C9A961] text-[#1B4D3E] px-3 py-2 font-medium" role="status">
+        <p className="mt-5 text-sm bg-[#C9A961] text-[#4B2A48] px-3 py-2 font-medium" role="status">
           Flight change: your pickup moved from {change.from} to {change.to}. We have already adjusted your chauffeur.
         </p>
       )}

@@ -9,8 +9,8 @@ export default function ShopAbout() {
     <main className="bg-[#F5F0E6] text-[#1A1A1A] font-sans min-h-screen">
       <ShopHeader />
       <div className="max-w-3xl mx-auto px-6 py-20">
-        <div className="text-xs tracking-[0.3em] uppercase text-[#3D8B8B] mb-3 font-bold">About us</div>
-        <h1 className="font-serif text-4xl md:text-5xl text-[#1B4D3E] mb-8">Hair and beauty, made simple</h1>
+        <div className="text-xs tracking-[0.3em] uppercase text-[#A3502F] mb-3 font-bold">About us</div>
+        <h1 className="font-serif text-4xl md:text-5xl text-[#4B2A48] mb-8">Hair and beauty, made simple</h1>
         <div className="space-y-6 text-[#4A4A4A] font-light leading-relaxed">
           <p>
             Peace and Afrova sells braiding hair, wigs, extensions and accessories, together with perfumery and cosmetic articles, online and with delivery in Mauritius. We serve
@@ -25,7 +25,7 @@ export default function ShopAbout() {
           </p>
         </div>
         <div className="mt-12 bg-white border border-[#E5DFD3] p-8 text-sm">
-          <h2 className="font-serif text-2xl text-[#1B4D3E] mb-4">Company details</h2>
+          <h2 className="font-serif text-2xl text-[#4B2A48] mb-4">Company details</h2>
           <dl className="space-y-2">
             <div className="flex gap-4"><dt className="w-48 text-[#4A4A4A]">Legal name</dt><dd>{BUSINESS.legalName}</dd></div>
             <div className="flex gap-4"><dt className="w-48 text-[#4A4A4A]">Business Registration No.</dt><dd>{BUSINESS.brn}</dd></div>
@@ -33,7 +33,7 @@ export default function ShopAbout() {
           </dl>
         </div>
         <a href={whatsappLink('Hello Peace and Afrova, I would like help choosing products.')} target="_blank" rel="noopener noreferrer"
-           className="inline-block mt-10 bg-[#1B4D3E] text-white px-8 py-4 text-xs tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#1B4D3E] transition">
+           className="inline-block mt-10 bg-[#4B2A48] text-white px-8 py-4 text-xs tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#4B2A48] transition">
           Talk to us on WhatsApp
         </a>
       </div>

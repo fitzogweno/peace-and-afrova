@@ -106,7 +106,7 @@ export default function CareersPage() {
 
   return (
     <main className="min-h-screen bg-[#F5F0E6] font-sans text-[#1A1A1A] pb-24">
-      <nav className="bg-[#1B4D3E] px-6 py-8">
+      <nav className="bg-[#4B2A48] px-6 py-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link href="/" className="text-white">
             <div className="text-xs tracking-[0.3em] uppercase opacity-90 font-light">Peace and Afrova</div>
@@ -120,11 +120,11 @@ export default function CareersPage() {
       {/* MANIFESTO HERO SECTION */}
       <section className="pt-24 pb-16 px-6 text-center border-b border-[#E5DFD3]">
         <div className="max-w-4xl mx-auto">
-          <Link href="/" className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#3D8B8B] hover:text-[#1B4D3E] transition mb-8">
+          <Link href="/" className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#A3502F] hover:text-[#4B2A48] transition mb-8">
             <ArrowLeft size={16} /> Back to Home
           </Link>
           
-          <h1 className="font-serif text-5xl md:text-7xl text-[#1B4D3E] mb-6 font-light tracking-tight">
+          <h1 className="font-serif text-5xl md:text-7xl text-[#4B2A48] mb-6 font-light tracking-tight">
             Build Something Exceptional.
           </h1>
           <p className="text-sm tracking-[0.3em] uppercase text-[#C9A961] mb-8 font-medium">
@@ -145,7 +145,7 @@ export default function CareersPage() {
               "Quality over quantity",
               "Integrity over shortcuts"
             ].map((value, i) => (
-              <div key={i} className="flex items-center gap-2 text-sm text-[#1B4D3E]">
+              <div key={i} className="flex items-center gap-2 text-sm text-[#4B2A48]">
                 <CheckCircle2 size={16} className="text-[#C9A961] shrink-0" />
                 <span className="font-medium">{value}</span>
               </div>
@@ -155,11 +155,11 @@ export default function CareersPage() {
       </section>
 
       <section className="pt-16 px-6 max-w-4xl mx-auto">
-        <h2 className="font-serif text-3xl text-[#1B4D3E] mb-8 text-center">Open Positions</h2>
+        <h2 className="font-serif text-3xl text-[#4B2A48] mb-8 text-center">Open Positions</h2>
         
         {/* Empty & Loading States */}
         {loading ? (
-          <div className="text-center py-12 text-[#3D8B8B] animate-pulse">
+          <div className="text-center py-12 text-[#A3502F] animate-pulse">
             Loading current opportunities...
           </div>
         ) : loadError ? (
@@ -170,7 +170,7 @@ export default function CareersPage() {
         ) : jobs.length === 0 ? (
           <div className="bg-white p-12 text-center border border-[#E5DFD3] shadow-sm">
             <Briefcase size={32} className="mx-auto text-[#C9A961] mb-4" />
-            <h3 className="font-serif text-xl text-[#1B4D3E] mb-2">No open positions right now</h3>
+            <h3 className="font-serif text-xl text-[#4B2A48] mb-2">No open positions right now</h3>
             <p className="text-sm text-gray-500 max-w-md mx-auto">
               We are not actively recruiting at this moment, but we are always looking for exceptional talent. Feel free to reach out to us directly.
             </p>
@@ -180,13 +180,13 @@ export default function CareersPage() {
             {jobs.map(job => (
               <div key={job.id} className="bg-white p-6 md:p-8 shadow-sm border border-[#E5DFD3] flex flex-col md:flex-row justify-between items-start md:items-center gap-6 hover:border-[#C9A961] transition">
                 <div>
-                  <h3 className="font-serif text-2xl text-[#1B4D3E] mb-2">{job.title}</h3>
+                  <h3 className="font-serif text-2xl text-[#4B2A48] mb-2">{job.title}</h3>
                   <div className="flex items-center gap-4 text-xs tracking-widest uppercase text-gray-500">
                     <span className="flex items-center gap-1"><Briefcase size={14}/> {job.department}</span>
                     <span className="flex items-center gap-1"><MapPin size={14}/> {job.location}</span>
                   </div>
                 </div>
-                <button onClick={() => { setSelectedJob(job); setSuccess(false); setApplicationError(""); setCvFile(null); }} className="bg-[#1B4D3E] text-white px-6 py-3 text-sm tracking-widest uppercase hover:bg-[#C9A961] hover:text-[#1B4D3E] transition whitespace-nowrap">
+                <button onClick={() => { setSelectedJob(job); setSuccess(false); setApplicationError(""); setCvFile(null); }} className="bg-[#4B2A48] text-white px-6 py-3 text-sm tracking-widest uppercase hover:bg-[#C9A961] hover:text-[#4B2A48] transition whitespace-nowrap">
                   View & Apply
                 </button>
               </div>
@@ -203,7 +203,7 @@ export default function CareersPage() {
               <X size={24} />
             </button>
             
-            <h2 className="font-serif text-3xl text-[#1B4D3E] mb-2">{selectedJob.title}</h2>
+            <h2 className="font-serif text-3xl text-[#4B2A48] mb-2">{selectedJob.title}</h2>
             <p className="text-sm text-gray-600 mb-8 whitespace-pre-wrap">{selectedJob.description}</p>
 
             {success ? (
@@ -224,27 +224,27 @@ export default function CareersPage() {
                 {/* Honeypot: hidden from people, bots fill it in */}
                 <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
                 <div>
-                  <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-1 font-medium">Full Name</label>
+                  <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-1 font-medium">Full Name</label>
                   <input required name="full_name" type="text" className="w-full border border-[#E5DFD3] bg-white p-3 text-sm focus:outline-none focus:border-[#C9A961]" />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-1 font-medium">Email</label>
+                    <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-1 font-medium">Email</label>
                     <input required name="email" type="email" className="w-full border border-[#E5DFD3] bg-white p-3 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                   <div>
-                    <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-1 font-medium">Phone</label>
+                    <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-1 font-medium">Phone</label>
                     <input required name="phone" type="tel" className="w-full border border-[#E5DFD3] bg-white p-3 text-sm focus:outline-none focus:border-[#C9A961]" />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-1 font-medium">Cover Letter</label>
+                  <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-1 font-medium">Cover Letter</label>
                   <textarea required name="cover_letter" rows={4} className="w-full border border-[#E5DFD3] bg-white p-3 text-sm focus:outline-none focus:border-[#C9A961]"></textarea>
                 </div>
 
                 {/* CV UPLOAD UI */}
                 <div>
-                  <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-1 font-medium">CV / Resume (PDF or Word, max 5 MB)</label>
+                  <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-1 font-medium">CV / Resume (PDF or Word, max 5 MB)</label>
                   <div className="border border-dashed border-[#C9A961] bg-white p-4 flex items-center justify-center relative hover:bg-[#FAF7F0] transition cursor-pointer">
                     <input 
                       type="file" 
@@ -265,7 +265,7 @@ export default function CareersPage() {
                   </div>
                 </div>
 
-                <button type="submit" disabled={isSubmitting} className="w-full bg-[#1B4D3E] text-white py-4 text-sm tracking-widest uppercase hover:bg-[#2A6B58] transition disabled:opacity-50 mt-4">
+                <button type="submit" disabled={isSubmitting} className="w-full bg-[#4B2A48] text-white py-4 text-sm tracking-widest uppercase hover:bg-[#6B3F68] transition disabled:opacity-50 mt-4">
                   {isSubmitting ? 'Submitting...' : 'Submit Application'}
                 </button>
               </form>

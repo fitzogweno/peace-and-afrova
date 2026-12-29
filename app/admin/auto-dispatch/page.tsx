@@ -123,10 +123,10 @@ export default function AutoDispatchPage() {
     <div className="p-6 md:p-12">
       <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-8">
         <div>
-          <h1 className="font-serif text-4xl text-[#1B4D3E] flex items-center gap-3"><Zap className="text-[#C9A961]" size={28} /> Auto-Dispatch</h1>
+          <h1 className="font-serif text-4xl text-[#4B2A48] flex items-center gap-3"><Zap className="text-[#C9A961]" size={28} /> Auto-Dispatch</h1>
           <p className="text-sm text-gray-500 mt-1">Transfers are offered to your best-ranked licensed supplier, then the next, until one accepts.</p>
         </div>
-        <button onClick={runNow} disabled={busyId === 'all'} className="flex items-center gap-2 bg-[#1B4D3E] text-white px-5 py-3 text-xs tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#1B4D3E] transition disabled:opacity-50">
+        <button onClick={runNow} disabled={busyId === 'all'} className="flex items-center gap-2 bg-[#4B2A48] text-white px-5 py-3 text-xs tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#4B2A48] transition disabled:opacity-50">
           <RefreshCw size={14} className={busyId === 'all' ? 'animate-spin' : ''} /> Run now
         </button>
       </div>
@@ -140,13 +140,13 @@ export default function AutoDispatchPage() {
         ))}
       </div>
 
-      <h2 className="font-serif text-2xl text-[#1B4D3E] mb-4">Jobs</h2>
+      <h2 className="font-serif text-2xl text-[#4B2A48] mb-4">Jobs</h2>
       <div className="bg-white border border-[#E5DFD3] overflow-x-auto mb-12">
         {loading ? <p className="p-8 text-center text-gray-500">Loading...</p> : jobs.length === 0 ? (
           <p className="p-8 text-center text-gray-500">No jobs yet. Open Operations & Bookings and press Auto-dispatch on a transfer line.</p>
         ) : (
           <table className="w-full text-left text-sm">
-            <thead><tr className="bg-[#FAF7F0] border-b border-[#E5DFD3] text-xs tracking-widest uppercase text-[#3D8B8B]">
+            <thead><tr className="bg-[#FAF7F0] border-b border-[#E5DFD3] text-xs tracking-widest uppercase text-[#A3502F]">
               <th className="p-4 font-medium">Service</th><th className="p-4 font-medium">When</th><th className="p-4 font-medium">Offer</th><th className="p-4 font-medium">Status</th><th className="p-4 font-medium">Now</th><th className="p-4 font-medium">Actions</th>
             </tr></thead>
             <tbody>
@@ -156,12 +156,12 @@ export default function AutoDispatchPage() {
                 const minsLeft = open && now ? Math.round((Date.parse(open.expires_at) - now) / 60000) : null
                 return (
                   <tr key={j.id} className="border-b border-[#E5DFD3] align-top">
-                    <td className="p-4"><div className="font-medium text-[#1B4D3E]">{j.service_description}</div><div className="text-xs text-gray-400">{[j.vehicle_class, j.pax ? `${j.pax} pax` : ''].filter(Boolean).join(' · ')}</div></td>
+                    <td className="p-4"><div className="font-medium text-[#4B2A48]">{j.service_description}</div><div className="text-xs text-gray-400">{[j.vehicle_class, j.pax ? `${j.pax} pax` : ''].filter(Boolean).join(' · ')}</div></td>
                     <td className="p-4">{String(j.service_date || '').slice(0, 10)}<div className="text-xs text-gray-500">{j.pickup_time ? String(j.pickup_time).slice(0, 5) : ''}</div></td>
                     <td className="p-4">{j.dispatch_price != null ? `${j.dispatch_currency || 'MUR'} ${Number(j.dispatch_price).toLocaleString()}` : ''}</td>
                     <td className="p-4"><span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-sm ${STATUS_STYLE[j.dispatch_status] || 'bg-gray-100 text-gray-500'}`}>{STATUS_TEXT[j.dispatch_status] || j.dispatch_status}</span></td>
                     <td className="p-4 text-xs">
-                      {j.dispatch_status === 'assigned' ? <div><div className="font-medium text-[#1B4D3E]">{j.supplier_name}</div><div className="text-gray-500">{j.driver_name}</div></div>
+                      {j.dispatch_status === 'assigned' ? <div><div className="font-medium text-[#4B2A48]">{j.supplier_name}</div><div className="text-gray-500">{j.driver_name}</div></div>
                         : open ? <div><div className="font-medium">{partnerName(open.partner_id)}</div><div className={minsLeft !== null && minsLeft < 3 ? 'text-red-600' : 'text-gray-500'}>{minsLeft !== null ? (minsLeft > 0 ? `answers within ${minsLeft} min` : 'time is up, next on the next run') : ''}</div></div>
                         : j.dispatch_status === 'escalated' ? <span className="text-red-600">Nobody left to ask. Enable more suppliers or book by hand.</span> : ''}
                       {jo.filter((o) => ['declined', 'expired'].includes(o.status)).length > 0 && (
@@ -171,11 +171,11 @@ export default function AutoDispatchPage() {
                     <td className="p-4">
                       <div className="flex gap-2 flex-wrap">
                         {['pending', 'offered'].includes(j.dispatch_status) && <>
-                          <button disabled={busyId === j.id} onClick={() => act(String(j.id), 'run')} className="text-xs border border-[#1B4D3E] text-[#1B4D3E] px-3 py-1 hover:bg-[#1B4D3E] hover:text-white transition">Nudge</button>
+                          <button disabled={busyId === j.id} onClick={() => act(String(j.id), 'run')} className="text-xs border border-[#4B2A48] text-[#4B2A48] px-3 py-1 hover:bg-[#4B2A48] hover:text-white transition">Nudge</button>
                           <button disabled={busyId === j.id} onClick={() => act(String(j.id), 'cancel')} className="text-xs border border-gray-300 text-gray-600 px-3 py-1 hover:bg-gray-100 transition">Stop</button>
                         </>}
                         {['escalated', 'cancelled'].includes(j.dispatch_status) && (
-                          <button disabled={busyId === j.id} onClick={() => act(String(j.id), 'restart')} className="text-xs bg-[#C9A961] text-[#1B4D3E] font-bold px-3 py-1 hover:bg-[#b09552] transition">Restart</button>
+                          <button disabled={busyId === j.id} onClick={() => act(String(j.id), 'restart')} className="text-xs bg-[#C9A961] text-[#4B2A48] font-bold px-3 py-1 hover:bg-[#b09552] transition">Restart</button>
                         )}
                       </div>
                     </td>
@@ -187,12 +187,12 @@ export default function AutoDispatchPage() {
         )}
       </div>
 
-      <h2 className="font-serif text-2xl text-[#1B4D3E] mb-2">Transport suppliers</h2>
+      <h2 className="font-serif text-2xl text-[#4B2A48] mb-2">Transport suppliers</h2>
       <p className="text-sm text-gray-500 mb-4">A supplier is only offered jobs when auto-dispatch is on and the earliest expiry of their licence, insurance and vehicle papers is after the pickup date. Add partners of type transport in B2B Partners.</p>
       <div className="bg-white border border-[#E5DFD3] overflow-x-auto">
         {partners.length === 0 ? <p className="p-8 text-center text-gray-500">No transport partners yet.</p> : (
           <table className="w-full text-left text-sm">
-            <thead><tr className="bg-[#FAF7F0] border-b border-[#E5DFD3] text-xs tracking-widest uppercase text-[#3D8B8B]">
+            <thead><tr className="bg-[#FAF7F0] border-b border-[#E5DFD3] text-xs tracking-widest uppercase text-[#A3502F]">
               <th className="p-4 font-medium">Supplier</th><th className="p-4 font-medium">Record</th><th className="p-4 font-medium">Auto-dispatch</th><th className="p-4 font-medium">Papers valid until</th><th className="p-4 font-medium">Vehicles (none = any)</th><th className="p-4 font-medium">State</th><th className="p-4"></th>
             </tr></thead>
             <tbody>
@@ -201,7 +201,7 @@ export default function AutoDispatchPage() {
                 const st = stats[String(p.id)]; const el = eligibility(p, d)
                 return (
                   <tr key={p.id} className="border-b border-[#E5DFD3] align-top">
-                    <td className="p-4"><div className="font-medium text-[#1B4D3E]">{p.company_name}</div><div className="text-xs text-gray-500">{p.contact_name} · {p.phone}</div></td>
+                    <td className="p-4"><div className="font-medium text-[#4B2A48]">{p.company_name}</div><div className="text-xs text-gray-500">{p.contact_name} · {p.phone}</div></td>
                     <td className="p-4 text-xs text-gray-600">{st && st.jobs > 0 ? `${Math.round(100 * st.onTime / st.jobs)}% on time (${st.jobs} jobs)` : 'new'}<br />{st && st.offered > 0 ? `${Math.round(100 * st.accepted / st.offered)}% accept` : ''}</td>
                     <td className="p-4"><input type="checkbox" checked={d.enabled} onChange={(e) => setDrafts((x) => ({ ...x, [p.id]: { ...d, enabled: e.target.checked } }))} /></td>
                     <td className="p-4"><input type="date" className={input} value={d.expiry} onChange={(e) => setDrafts((x) => ({ ...x, [p.id]: { ...d, expiry: e.target.value } }))} /></td>
@@ -209,7 +209,7 @@ export default function AutoDispatchPage() {
                       <label key={c} className="text-xs flex items-center gap-1"><input type="checkbox" checked={d.classes.includes(c)} onChange={(e) => setDrafts((x) => ({ ...x, [p.id]: { ...d, classes: e.target.checked ? [...d.classes, c] : d.classes.filter((k) => k !== c) } }))} />{c}</label>
                     ))}</div></td>
                     <td className="p-4"><span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-sm ${el.ok ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>{el.text}</span></td>
-                    <td className="p-4"><button disabled={busyId === p.id} onClick={() => saveSupplier(p.id)} className="text-xs bg-[#1B4D3E] text-white px-4 py-2 hover:bg-[#C9A961] hover:text-[#1B4D3E] transition disabled:opacity-50">Save</button></td>
+                    <td className="p-4"><button disabled={busyId === p.id} onClick={() => saveSupplier(p.id)} className="text-xs bg-[#4B2A48] text-white px-4 py-2 hover:bg-[#C9A961] hover:text-[#4B2A48] transition disabled:opacity-50">Save</button></td>
                   </tr>
                 )
               })}

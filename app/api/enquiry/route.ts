@@ -148,7 +148,7 @@ export async function POST(req: Request) {
         subject: `🔔 New Journey Request: ${data.name}`,
         html: `
           <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-            <h2 style="color: #1B4D3E;">New Bespoke Enquiry</h2>
+            <h2 style="color: #4B2A48;">New Bespoke Enquiry</h2>
             <p><strong>Client:</strong> ${esc(data.name)} (${esc(data.email)})</p>
             <p><strong>Destinations:</strong> ${esc(data.destination)}</p>
             <p><strong>Travel Date:</strong> ${esc(data.travel_start)}</p>
@@ -156,8 +156,8 @@ export async function POST(req: Request) {
             <div style="background-color: #FAF7F0; padding: 15px; border-left: 4px solid #C9A961; margin: 20px 0;">
               <p style="margin: 0; white-space: pre-wrap;">${esc(data.interests)}</p>
             </div>
-            <p style="color: #3D8B8B; font-weight: bold;">${esc(draftSummary)}</p>
-            <a href="https://peaceandafrova.com/admin/quote?id=${esc(enquiry.id)}" style="background-color: #1B4D3E; color: white; padding: 10px 20px; text-decoration: none; display: inline-block;">Open the Quote Builder</a>
+            <p style="color: #A3502F; font-weight: bold;">${esc(draftSummary)}</p>
+            <a href="https://peaceandafrova.com/admin/quote?id=${esc(enquiry.id)}" style="background-color: #4B2A48; color: white; padding: 10px 20px; text-decoration: none; display: inline-block;">Open the Quote Builder</a>
           </div>
         `
       })
@@ -181,14 +181,14 @@ export async function POST(req: Request) {
             <p style="margin:0 0 14px 0;">Dear ${esc(first)},</p>
             <p style="margin:0 0 14px 0;">Thank you for sharing your vision with us. Our Journey Designers are reviewing your preferences and preparing a tailored proposal.</p>
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0;"><tr><td style="background:#FAF7F0;border-left:3px solid #C9A961;padding:16px 18px;font-size:14px;line-height:1.7;">
-              <strong style="color:#1B4D3E;">Your request</strong><br>
+              <strong style="color:#4B2A48;">Your request</strong><br>
               Destinations: ${esc(data.destination)}<br>
               Travel date: ${esc(data.travel_start)}<br>
               Party: ${esc(data.party_size)}
             </td></tr></table>
             ${guestPricing ? `
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0;font-size:14px;line-height:1.6;">
-              <tr><td colspan="2" style="padding:0 0 8px 0;color:#1B4D3E;font-weight:bold;">Your indicative price</td></tr>
+              <tr><td colspan="2" style="padding:0 0 8px 0;color:#4B2A48;font-weight:bold;">Your indicative price</td></tr>
               ${guestPricing.rows.map(r => `<tr><td style="padding:6px 12px 6px 0;border-top:1px solid #EEE8DA;">${esc(r.description)}${r.pax > 1 ? ` (x${r.pax})` : ''}</td><td align="right" style="padding:6px 0;border-top:1px solid #EEE8DA;white-space:nowrap;">Rs ${r.amount.toLocaleString('en-US')}</td></tr>`).join('')}
               <tr><td style="padding:10px 12px 6px 0;border-top:2px solid #C9A961;font-weight:bold;">Estimated total, incl. VAT</td><td align="right" style="padding:10px 0 6px 0;border-top:2px solid #C9A961;font-weight:bold;white-space:nowrap;">Rs ${guestPricing.total.toLocaleString('en-US')}</td></tr>
               <tr><td colspan="2" style="padding:4px 0 0 0;font-size:12px;color:#666;">Likely range: Rs ${guestPricing.low.toLocaleString('en-US')} to Rs ${guestPricing.high.toLocaleString('en-US')}. About US$ ${Math.round(guestPricing.total * 0.021079).toLocaleString('en-US')} at today's rate.</td></tr>

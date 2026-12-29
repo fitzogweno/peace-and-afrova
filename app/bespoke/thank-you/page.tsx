@@ -6,7 +6,7 @@ export default function ThankYou() {
     <main className="min-h-screen bg-[#F5F0E6] font-sans">
       
       {/* BRAND HEADER */}
-      <nav className="bg-[#1B4D3E] px-6 py-8 text-center">
+      <nav className="bg-[#4B2A48] px-6 py-8 text-center">
         <Link href="/" className="text-white inline-block">
           <div className="text-xs tracking-[0.3em] uppercase opacity-90 font-light">
             Peace and Afrova
@@ -29,7 +29,7 @@ export default function ThankYou() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
         </div>
 
-        <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#1B4D3E] mb-4">
+        <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#4B2A48] mb-4">
           Your journey begins here.
         </h1>
 
@@ -48,7 +48,7 @@ export default function ThankYou() {
 
         {/* WHAT HAPPENS NEXT */}
         <div className="mb-12">
-          <h3 className="font-serif text-2xl text-[#1B4D3E] mb-10">
+          <h3 className="font-serif text-2xl text-[#4B2A48] mb-10">
             What happens next?
           </h3>
 
@@ -58,7 +58,7 @@ export default function ThankYou() {
                 <MailCheck className="text-[#C9A961]" size={20} />
               </div>
               <div>
-                <h4 className="font-medium text-[#1B4D3E]">Enquiry received</h4>
+                <h4 className="font-medium text-[#4B2A48]">Enquiry received</h4>
                 <p className="text-[#777777] text-sm mt-1">Your travel preferences have been shared with our team.</p>
               </div>
             </div>
@@ -68,7 +68,7 @@ export default function ThankYou() {
                 <Compass className="text-[#C9A961]" size={20} />
               </div>
               <div>
-                <h4 className="font-medium text-[#1B4D3E]">Journey design</h4>
+                <h4 className="font-medium text-[#4B2A48]">Journey design</h4>
                 <p className="text-[#777777] text-sm mt-1">We review your requirements and explore the most suitable options.</p>
               </div>
             </div>
@@ -78,7 +78,7 @@ export default function ThankYou() {
                 <Sparkles className="text-[#C9A961]" size={20} />
               </div>
               <div>
-                <h4 className="font-medium text-[#1B4D3E]">Your personalised proposal</h4>
+                <h4 className="font-medium text-[#4B2A48]">Your personalised proposal</h4>
                 <p className="text-[#777777] text-sm mt-1">Our team will be in touch within 48 hours to discuss your bespoke journey.</p>
               </div>
             </div>
@@ -87,14 +87,14 @@ export default function ThankYou() {
 
         <div className="w-full h-px bg-[#E5DFD3] mb-12" />
 
-        <p className="font-serif italic text-2xl text-[#1B4D3E] mb-10 leading-relaxed">
+        <p className="font-serif italic text-2xl text-[#4B2A48] mb-10 leading-relaxed">
           Your vision. Our expertise.<br />
           An extraordinary journey.
         </p>
 
         <Link
           href="/"
-          className="inline-flex items-center justify-center gap-3 w-full md:w-auto bg-[#1B4D3E] text-white px-12 py-5 text-xs tracking-[0.2em] uppercase font-bold hover:bg-[#C9A961] hover:text-[#1B4D3E] transition-colors duration-300 shadow-lg"
+          className="inline-flex items-center justify-center gap-3 w-full md:w-auto bg-[#4B2A48] text-white px-12 py-5 text-xs tracking-[0.2em] uppercase font-bold hover:bg-[#C9A961] hover:text-[#4B2A48] transition-colors duration-300 shadow-lg"
         >
           Explore The Indian Ocean
           <ArrowRight size={16} />
@@ -103,7 +103,7 @@ export default function ThankYou() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#1B4D3E] text-center py-10 px-6">
+      <footer className="bg-[#4B2A48] text-center py-10 px-6">
         <p className="text-[#C9A961] text-[10px] md:text-xs tracking-widest uppercase font-bold mb-3">
           Mauritius · Rodrigues · Seychelles · Réunion · Beyond
         </p>

@@ -29,15 +29,12 @@ export default function Footer() {
 
   if (!TOUR_OPERATOR_ENABLED) {
     return (
-      <footer className="bg-[#1B4D3E] text-white font-sans pt-16 pb-8 px-6 border-t border-white/10">
+      <footer className="bg-[#4B2A48] text-white font-sans pt-16 pb-8 px-6 border-t border-white/10">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
             <div>
               <Link href="/" className="inline-block mb-5">
-                <div className="bg-white inline-block px-4 py-3 rounded-sm">
-                  <div className="text-[#1B4D3E] font-serif text-xl font-bold tracking-wider leading-tight">PEACE & AFROVA</div>
-                  <div className="text-[#3D8B8B] text-[10px] tracking-[0.2em] uppercase text-center mt-1">Group Company Ltd</div>
-                </div>
+                <img src="/brand/horizontal-reversed.svg" alt="Peace and Afrova" className="h-20 w-auto" />
               </Link>
               <p className="text-white/70 text-sm leading-relaxed font-light">Braiding hair, wigs, extensions, accessories, perfumery and cosmetics, delivered in Mauritius.</p>
             </div>
@@ -73,15 +70,12 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-[#1B4D3E] text-white font-sans pt-20 pb-8 px-6 border-t border-white/10">
+    <footer className="bg-[#4B2A48] text-white font-sans pt-20 pb-8 px-6 border-t border-white/10">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div className="lg:pr-8">
             <Link href="/" className="inline-block mb-6">
-              <div className="bg-white inline-block px-4 py-3 rounded-sm mb-4">
-                <div className="text-[#1B4D3E] font-serif text-xl font-bold tracking-wider leading-tight">PEACE & AFROVA</div>
-                <div className="text-[#3D8B8B] text-[10px] tracking-[0.2em] uppercase text-center mt-1">Group Company Ltd</div>
-              </div>
+              <img src="/brand/horizontal-reversed.svg" alt="Peace and Afrova" className="h-24 w-auto mb-4 -ml-3" />
             </Link>
             <p className="text-[#C9A961] font-serif italic text-lg leading-relaxed mb-6">— Curating exceptional Indian Ocean journeys with absolute precision.</p>
             <p className="text-white/70 text-sm leading-relaxed mb-6 font-light">Peace and Afrova is a Destination Management Company based in Mauritius, specialising in tailor-made, luxury travel across Mauritius, Rodrigues, Réunion, and Seychelles.</p>
@@ -117,10 +111,10 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-8 flex flex-col lg:flex-row justify-between items-center gap-6">
           <div className="text-xs text-white/50 text-center lg:text-left">© {year ?? ''} Peace and Afrova Group Company Ltd. — All rights reserved.</div>
           <div className="flex gap-3">
-            <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#C9A961] hover:text-[#1B4D3E] transition-all" aria-label="Facebook"><Facebook size={16} /></a>
-            <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#C9A961] hover:text-[#1B4D3E] transition-all" aria-label="Instagram"><Instagram size={16} /></a>
-            <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#C9A961] hover:text-[#1B4D3E] transition-all" aria-label="TikTok"><TikTok size={16} /></a>
-            <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#C9A961] hover:text-[#1B4D3E] transition-all" aria-label="LinkedIn"><Linkedin size={16} /></a>
+            <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#C9A961] hover:text-[#4B2A48] transition-all" aria-label="Facebook"><Facebook size={16} /></a>
+            <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#C9A961] hover:text-[#4B2A48] transition-all" aria-label="Instagram"><Instagram size={16} /></a>
+            <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#C9A961] hover:text-[#4B2A48] transition-all" aria-label="TikTok"><TikTok size={16} /></a>
+            <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#C9A961] hover:text-[#4B2A48] transition-all" aria-label="LinkedIn"><Linkedin size={16} /></a>
             <a href="https://wa.me/23057400125" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-all" aria-label="WhatsApp"><MessageCircle size={16} /></a>
           </div>
           <div className="flex flex-wrap justify-center gap-4 text-xs text-white/50 uppercase tracking-widest">

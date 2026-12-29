@@ -62,12 +62,12 @@ export async function POST(req: Request) {
       subject: `🤝 New Partner Application: ${data.company_name}`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-          <h2 style="color: #1B4D3E;">New Partner Application</h2>
+          <h2 style="color: #4B2A48;">New Partner Application</h2>
           <p><strong>Company:</strong> ${esc(data.company_name)}</p>
           <p><strong>Type:</strong> ${esc(data.partner_type)}</p>
           <p><strong>Contact:</strong> ${esc(data.contact_name)} (${esc(data.email)})</p>
           <p><strong>Reference:</strong> ${esc(applicationRef)}</p>
-          <a href="https://peaceandafrova.com/admin/partners" style="display: inline-block; background-color: #1B4D3E; color: white; padding: 10px 20px; text-decoration: none; margin-top: 20px;">Review in Dashboard</a>
+          <a href="https://peaceandafrova.com/admin/partners" style="display: inline-block; background-color: #4B2A48; color: white; padding: 10px 20px; text-decoration: none; margin-top: 20px;">Review in Dashboard</a>
         </div>
       `
     })

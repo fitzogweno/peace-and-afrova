@@ -63,7 +63,7 @@ export default function RouteMap({ bookingRef, landing }: { bookingRef: string; 
   const chooser = (
     <label className="block text-xs text-white/70">
       {data.needs_stay ? 'Where will you be staying? Pick an area to preview your drive.' : 'Preview another area'}
-      <select value={area} onChange={e => setArea(e.target.value)} className="mt-1 w-full bg-[#133A2E] border border-[#C9A961]/50 text-white text-sm px-3 py-2">
+      <select value={area} onChange={e => setArea(e.target.value)} className="mt-1 w-full bg-[#32193A] border border-[#C9A961]/50 text-white text-sm px-3 py-2">
         <option value="">{data.needs_stay ? 'Choose an area…' : 'My stay'}</option>
         {areas.map(a => <option key={a.key} value={a.key}>{a.name}</option>)}
       </select>
@@ -81,7 +81,7 @@ export default function RouteMap({ bookingRef, landing }: { bookingRef: string; 
   } : null
 
   return (
-    <section className="bg-[#1B4D3E] text-white mb-8 print:hidden" aria-label="Airport to stay route">
+    <section className="bg-[#4B2A48] text-white mb-8 print:hidden" aria-label="Airport to stay route">
       <div className="px-5 pt-5 md:px-6 flex flex-wrap items-end justify-between gap-2">
         <div>
           <div className="text-[10px] tracking-[0.25em] uppercase text-[#C9A961] mb-1">Flight path</div>
@@ -102,11 +102,11 @@ export default function RouteMap({ bookingRef, landing }: { bookingRef: string; 
               <pattern id="rmgrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" strokeOpacity="0.07" /></pattern>
               <filter id="rmglow"><feGaussianBlur stdDeviation="3" /></filter>
             </defs>
-            <rect width={W} height={H} fill="#133A2E" /><rect width={W} height={H} fill="url(#rmgrid)" />
+            <rect width={W} height={H} fill="#32193A" /><rect width={W} height={H} fill="url(#rmgrid)" />
             <path d={view.d} fill="none" stroke="#C9A961" strokeWidth="7" strokeOpacity="0.45" strokeLinecap="round" strokeLinejoin="round" filter="url(#rmglow)" />
             <path id="rmpath" d={view.d} fill="none" stroke="#C9A961" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={route.approx ? '6 7' : undefined} />
             <circle r="4.5" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#rmpath" /></animateMotion></circle>
-            <g transform={`translate(${view.a[0]} ${view.a[1]})`}><circle r="8" fill="#1B4D3E" stroke="#fff" strokeWidth="2" /><text y="-14" textAnchor="middle" fontSize="12" fill="#fff">{route.from.name}</text></g>
+            <g transform={`translate(${view.a[0]} ${view.a[1]})`}><circle r="8" fill="#4B2A48" stroke="#fff" strokeWidth="2" /><text y="-14" textAnchor="middle" fontSize="12" fill="#fff">{route.from.name}</text></g>
             <g transform={`translate(${view.b[0]} ${view.b[1]})`}><circle r="8" fill="#C9A961" stroke="#fff" strokeWidth="2" /><text y="22" textAnchor="middle" fontSize="12" fill="#fff">{route.to.name.length > 34 ? route.to.name.slice(0, 33) + '…' : route.to.name}</text></g>
           </svg>
 
@@ -117,7 +117,7 @@ export default function RouteMap({ bookingRef, landing }: { bookingRef: string; 
               { icon: <Navigation size={14} />, t: `Drive ${fmt(lo)}${hi > lo ? ` to ${fmt(hi)}` : ''}`, s: 'Longer at rush hour' },
               { icon: <MapPin size={14} />, t: `About +${fmt(OFFSET_MEET + lo)}`, s: `Arrive at ${route.to.name.length > 22 ? 'your stay' : route.to.name}` },
             ].map((x, i) => (
-              <li key={i} className="bg-[#1B4D3E] p-3"><div className="flex items-center gap-1.5 text-[#C9A961] mb-1">{x.icon}<span className="font-medium">{x.t}</span></div><div className="text-white/70">{x.s}</div></li>
+              <li key={i} className="bg-[#4B2A48] p-3"><div className="flex items-center gap-1.5 text-[#C9A961] mb-1">{x.icon}<span className="font-medium">{x.t}</span></div><div className="text-white/70">{x.s}</div></li>
             ))}
           </ol>
           <div className="px-5 md:px-6 py-4 flex flex-wrap items-center justify-between gap-3">

@@ -4,14 +4,14 @@ import ShopHeader from '../ShopHeader'
 
 export const metadata: Metadata = { title: 'Terms of Sale', description: 'Terms of sale, delivery, returns and company details.' }
 
-const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-serif text-2xl text-[#1B4D3E] mt-10 mb-3">{children}</h2>
+const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-serif text-2xl text-[#4B2A48] mt-10 mb-3">{children}</h2>
 
 export default function ShopTerms() {
   return (
     <main className="bg-[#F5F0E6] text-[#1A1A1A] font-sans min-h-screen">
       <ShopHeader />
       <div className="max-w-3xl mx-auto px-6 py-20 text-sm text-[#4A4A4A] font-light leading-relaxed">
-        <h1 className="font-serif text-4xl text-[#1B4D3E] mb-6">Terms of Sale and Legal Notice</h1>
+        <h1 className="font-serif text-4xl text-[#4B2A48] mb-6">Terms of Sale and Legal Notice</h1>
         <p>These terms apply to purchases of hair products, perfumery and cosmetic articles from {BUSINESS.legalName} (Business Registration Number {BUSINESS.brn}), {BUSINESS.address}.</p>
 
         <H>Orders and prices</H>

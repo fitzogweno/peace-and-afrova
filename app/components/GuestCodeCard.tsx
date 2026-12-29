@@ -7,11 +7,11 @@ import { ShieldCheck } from 'lucide-react'
 export default function GuestCodeCard({ code }: { code?: string | null }) {
   if (!code) return null
   return (
-    <section className="bg-[#FAF7F0] border-l-4 border-[#1B4D3E] p-4 mb-8 print:hidden" aria-label="Your security code">
-      <div className="text-xs tracking-widest uppercase text-[#1B4D3E] mb-1 font-medium flex items-center gap-2">
+    <section className="bg-[#FAF7F0] border-l-4 border-[#4B2A48] p-4 mb-8 print:hidden" aria-label="Your security code">
+      <div className="text-xs tracking-widest uppercase text-[#4B2A48] mb-1 font-medium flex items-center gap-2">
         <ShieldCheck size={14} /> Your security code
       </div>
-      <div className="font-mono text-2xl tracking-[0.25em] font-bold text-[#1B4D3E]">{code}</div>
+      <div className="font-mono text-2xl tracking-[0.25em] font-bold text-[#4B2A48]">{code}</div>
       <p className="text-xs text-[#4A4A4A] mt-2 leading-relaxed">
         Every genuine email and phone alert about this booking shows this code. If a message about your booking does not, do not pay or reply. Write to hello@peaceandafrova.com.
       </p>

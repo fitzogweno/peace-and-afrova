@@ -21,7 +21,7 @@ const REASONS: [string, string][] = [['completed', 'Trip completed'], ['lapsed',
 const stageTone: Record<string, string> = {
   enquiry: 'bg-gray-100 text-gray-700', drafting: 'bg-gray-100 text-gray-700', proposal_sent: 'bg-blue-50 text-blue-800', tailoring: 'bg-amber-100 text-amber-900',
   awaiting_deposit: 'bg-amber-50 text-amber-800', planning: 'bg-emerald-50 text-emerald-800', ready: 'bg-emerald-100 text-emerald-900',
-  travelling: 'bg-[#1B4D3E] text-white', finished: 'bg-purple-50 text-purple-800', closed: 'bg-gray-200 text-gray-600',
+  travelling: 'bg-[#4B2A48] text-white', finished: 'bg-purple-50 text-purple-800', closed: 'bg-gray-200 text-gray-600',
 }
 const ago = (d: number) => (d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`)
 const when = (iso: string) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Indian/Mauritius' })
@@ -50,11 +50,11 @@ function Detail({ id, onChanged }: { id: string; onChanged: () => void }) {
   }
   if (!data) return <p className="p-4 text-sm text-gray-500">Loading history...</p>
   const t = data.trip
-  const btn = 'border border-[#1B4D3E] text-[#1B4D3E] px-3 py-1.5 text-xs uppercase tracking-widest disabled:opacity-40'
+  const btn = 'border border-[#4B2A48] text-[#4B2A48] px-3 py-1.5 text-xs uppercase tracking-widest disabled:opacity-40'
   return (
     <div className="border-t border-[#E5DFD3] bg-[#FAF7F0] p-4 grid md:grid-cols-2 gap-6">
       <div>
-        <h3 className="font-serif text-lg text-[#1B4D3E] mb-2">History</h3>
+        <h3 className="font-serif text-lg text-[#4B2A48] mb-2">History</h3>
         <ol className="space-y-2 text-sm">
           {data.timeline.slice().reverse().map((e, i) => (
             <li key={i} className="flex gap-3">
@@ -66,7 +66,7 @@ function Detail({ id, onChanged }: { id: string; onChanged: () => void }) {
         </ol>
       </div>
       <div>
-        <h3 className="font-serif text-lg text-[#1B4D3E] mb-2">Details</h3>
+        <h3 className="font-serif text-lg text-[#4B2A48] mb-2">Details</h3>
         <dl className="text-sm text-gray-700 space-y-1 mb-4">
           <div><dt className="inline text-gray-500">Guest: </dt><dd className="inline">{t.customer.name}{t.customer.country ? `, ${t.customer.country}` : ''}</dd></div>
           {t.customer.email && <div><dt className="inline text-gray-500">Email: </dt><dd className="inline">{t.customer.email}</dd></div>}
@@ -77,7 +77,7 @@ function Detail({ id, onChanged }: { id: string; onChanged: () => void }) {
           {t.paused && <div className="text-amber-800">Automatic reminders are paused{t.pausedUntil && new Date(t.pausedUntil).getFullYear() > new Date().getFullYear() + 2 ? ' (stopped)' : ` until ${when(t.pausedUntil!)}`}.</div>}
           {t.closedAt && <div className="text-gray-700">Closed {when(t.closedAt)}: {REASONS.find((r) => r[0] === t.closedReason)?.[1] || t.closedReason}</div>}
         </dl>
-        <p className="text-sm bg-white border border-[#E5DFD3] p-3 mb-4"><strong className="text-[#1B4D3E]">Next:</strong> {t.nextAction}</p>
+        <p className="text-sm bg-white border border-[#E5DFD3] p-3 mb-4"><strong className="text-[#4B2A48]">Next:</strong> {t.nextAction}</p>
         <div className="flex flex-wrap gap-2 mb-3">
           {t.canRemind && <button disabled={busy} className={btn} onClick={() => confirm('Email the guest a reminder now?') && act({ action: 'remind' }, 'Reminder sent to the guest.')}>Remind now</button>}
           {!t.closedAt && !t.paused && <button disabled={busy} className={btn} onClick={() => act({ action: 'snooze', days: 7 }, 'Reminders paused for 7 days.')}>Pause 7 days</button>}
@@ -96,7 +96,7 @@ function Detail({ id, onChanged }: { id: string; onChanged: () => void }) {
           <input aria-label="Add a note" value={text} onChange={(e) => setText(e.target.value)} maxLength={500} placeholder="Add a note to the history" className="flex-1 border border-[#E5DFD3] bg-white px-2 py-1.5 text-sm" />
           <button disabled={busy || !text.trim()} className={btn} onClick={() => act({ action: 'note', text }, 'Note added.')}>Add</button>
         </div>
-        {msg && <p role="status" className="mt-3 text-sm text-[#1B4D3E]">{msg}</p>}
+        {msg && <p role="status" className="mt-3 text-sm text-[#4B2A48]">{msg}</p>}
       </div>
     </div>
   )
@@ -138,10 +138,10 @@ export default function TripsPage() {
     return !s || [t.customer.name, t.customer.email, t.ref, t.bookingRef, t.destination].some((v) => (v || '').toLowerCase().includes(s))
   })
 
-  const chip = (on: boolean) => `px-3 py-1.5 text-xs uppercase tracking-widest border ${on ? 'bg-[#0E1210] text-white border-[#0E1210]' : 'bg-white text-[#0E1210] border-[#E3E1D9]'}`
+  const chip = (on: boolean) => `px-3 py-1.5 text-xs uppercase tracking-widest border ${on ? 'bg-[#140F14] text-white border-[#140F14]' : 'bg-white text-[#140F14] border-[#E3E1D9]'}`
   return (
     <div className="max-w-6xl mx-auto">
-      <h1 className="font-serif text-3xl text-[#1B4D3E] mb-1">Trips</h1>
+      <h1 className="font-serif text-3xl text-[#4B2A48] mb-1">Trips</h1>
       <p className="text-sm text-gray-600 mb-6">Every enquiry from first contact to the day it is closed. The stage is worked out from what has actually happened, so it is never out of date. Guests who go quiet are reminded automatically, and you get one summary email a day.</p>
       {error && <div role="alert" className="mb-4 bg-red-50 border border-red-200 text-red-800 text-sm p-3">{error}</div>}
 
@@ -162,7 +162,7 @@ export default function TripsPage() {
               <li key={t.enquiryId} className="bg-white border border-[#E5DFD3]" data-stage={t.stage}>
                 <button className="w-full text-left p-4 flex flex-wrap gap-x-6 gap-y-2 items-start" aria-expanded={isOpen} onClick={() => setOpenId(isOpen ? null : t.enquiryId)}>
                   <div className="min-w-[200px] flex-1">
-                    <div className="font-medium text-[#1B4D3E]">{t.customer.name}</div>
+                    <div className="font-medium text-[#4B2A48]">{t.customer.name}</div>
                     <div className="text-xs text-gray-500">{t.bookingRef || t.ref || 'No proposal yet'}{t.destination ? `, ${t.destination}` : ''}{t.partySize ? `, ${t.partySize} guests` : ''}</div>
                   </div>
                   <span className={`text-xs px-2 py-1 uppercase tracking-widest ${stageTone[t.stage] || 'bg-gray-100'}`}>{t.stageLabel}</span>

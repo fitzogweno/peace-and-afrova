@@ -59,7 +59,7 @@ export async function POST(req: Request) {
       lang: fr ? 'FR' : 'EN',
       preheader: fr ? `Votre proposition de voyage est prête. Réf. ${body.quoteRef}` : `Your travel proposal is ready to review. Ref. ${body.quoteRef}`,
       heading: fr ? 'Votre proposition de voyage est prête' : 'Your travel proposal is ready',
-      bodyHtml: `<p style="margin:0 0 14px 0;">${esc(greeting)}</p><p style="margin:0 0 14px 0;">${esc(intro)}</p><p style="margin:0;color:#6B6B6B;font-size:13px;">${fr ? 'Référence' : 'Reference'}: <strong style="color:#1B4D3E;">${esc(body.quoteRef)}</strong></p>`,
+      bodyHtml: `<p style="margin:0 0 14px 0;">${esc(greeting)}</p><p style="margin:0 0 14px 0;">${esc(intro)}</p><p style="margin:0;color:#6B6B6B;font-size:13px;">${fr ? 'Référence' : 'Reference'}: <strong style="color:#4B2A48;">${esc(body.quoteRef)}</strong></p>`,
       button: { label: cta, url: clientPortalLink },
       afterButtonHtml: fr
         ? "Ce lien s'ouvre directement, sans compte ni mot de passe. Gardez-le privé : il donne accès à votre proposition."

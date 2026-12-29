@@ -44,12 +44,12 @@ export default function SupplierScorecard() {
     <div className="max-w-7xl mx-auto">
       <div className="flex justify-between items-end mb-8">
         <div>
-          <h1 className="font-serif text-4xl text-[#1B4D3E]">Supplier Performance</h1>
+          <h1 className="font-serif text-4xl text-[#4B2A48]">Supplier Performance</h1>
           <p className="text-sm text-gray-500 mt-1">Data-driven partner reliability scorecard.</p>
         </div>
         <div className="text-right">
           <div className="text-xs uppercase tracking-widest text-gray-500">Total Active Drivers</div>
-          <div className="font-serif text-2xl text-[#1B4D3E]">{suppliers.length}</div>
+          <div className="font-serif text-2xl text-[#4B2A48]">{suppliers.length}</div>
         </div>
       </div>
       
@@ -59,7 +59,7 @@ export default function SupplierScorecard() {
         <div className="bg-white shadow-sm border border-[#E5DFD3] overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#FAF7F0] border-b border-[#E5DFD3] text-xs tracking-widest uppercase text-[#3D8B8B]">
+              <tr className="bg-[#FAF7F0] border-b border-[#E5DFD3] text-xs tracking-widest uppercase text-[#A3502F]">
                 <th className="p-4 font-medium">Driver / Supplier</th>
                 <th className="p-4 font-medium text-center">Total Jobs</th>
                 <th className="p-4 font-medium text-center">On-Time Rate</th>
@@ -70,7 +70,7 @@ export default function SupplierScorecard() {
             <tbody className="text-sm text-[#4A4A4A] font-light">
               {suppliers.map((driver) => (
                 <tr key={driver.name} className="border-b border-[#E5DFD3] hover:bg-[#FAF7F0] transition">
-                  <td className="p-4 font-medium text-[#1B4D3E]">{driver.name}</td>
+                  <td className="p-4 font-medium text-[#4B2A48]">{driver.name}</td>
                   <td className="p-4 text-center">{driver.totalJobs}</td>
                   <td className="p-4 text-center font-bold">
                     <span className={driver.onTimeRate >= 90 ? 'text-green-600' : driver.onTimeRate >= 70 ? 'text-orange-500' : 'text-red-600'}>{driver.onTimeRate}%</span>

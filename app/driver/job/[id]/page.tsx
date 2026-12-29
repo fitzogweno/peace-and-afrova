@@ -46,7 +46,7 @@ function MagicLinkJobPageContent() {
     setIsUpdating(false)
   }
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center bg-[#F5F0E6] text-[#1B4D3E] font-serif text-2xl">Loading Job...</div>
+  if (loading) return <div className="min-h-screen flex items-center justify-center bg-[#F5F0E6] text-[#4B2A48] font-serif text-2xl">Loading Job...</div>
   if (!job) return <div className="min-h-screen flex items-center justify-center bg-[#F5F0E6] text-red-600 font-serif text-2xl">Job not found.</div>
 
   const quotation = Array.isArray(job.quotations) ? job.quotations[0] : job.quotations
@@ -57,7 +57,7 @@ function MagicLinkJobPageContent() {
     <div className="min-h-screen bg-[#F5F0E6] p-6 font-sans text-[#1A1A1A] flex items-center justify-center">
       <div className="bg-white max-w-md w-full shadow-2xl border border-[#E5DFD3] overflow-hidden">
         
-        <div className="bg-[#1B4D3E] p-6 text-white text-center">
+        <div className="bg-[#4B2A48] p-6 text-white text-center">
           <div className="text-xs tracking-[0.3em] uppercase text-[#C9A961] mb-1">Peace and Afrova</div>
           <h1 className="font-serif text-2xl">Driver Dispatch</h1>
           <div className="mt-2 text-sm opacity-80">Ref: {job.confirmation_number}</div>
@@ -66,7 +66,7 @@ function MagicLinkJobPageContent() {
         <div className="p-6 space-y-4">
           <div className="bg-[#FAF7F0] p-4 border border-[#E5DFD3] rounded-sm">
             <div className="text-xs text-gray-500 uppercase tracking-widest mb-1">Client</div>
-            <div className="font-serif text-xl text-[#1B4D3E] mb-3">{booking?.customer_name}</div>
+            <div className="font-serif text-xl text-[#4B2A48] mb-3">{booking?.customer_name}</div>
             
             <div className="space-y-3 text-sm">
               <div className="flex items-start gap-2">
@@ -109,13 +109,13 @@ function MagicLinkJobPageContent() {
 
           <div className="pt-4 space-y-3">
             {job.job_status === 'Pending' || !job.job_status ? (
-              <button onClick={() => updateStatus('Accepted')} disabled={isUpdating} className="w-full bg-[#1B4D3E] text-white py-4 text-sm tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#1B4D3E] transition disabled:opacity-50 flex justify-center items-center gap-2">
+              <button onClick={() => updateStatus('Accepted')} disabled={isUpdating} className="w-full bg-[#4B2A48] text-white py-4 text-sm tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#4B2A48] transition disabled:opacity-50 flex justify-center items-center gap-2">
                 <CheckCircle size={18} /> Accept This Job
               </button>
             ) : job.job_status === 'Accepted' ? (
               <>
               <ShareLocation token={jobId} />
-              <button onClick={() => updateStatus('Picked Up')} disabled={isUpdating} className="w-full bg-[#C9A961] text-[#1B4D3E] py-4 text-sm tracking-widest uppercase font-bold hover:bg-[#1B4D3E] hover:text-white transition disabled:opacity-50 flex justify-center items-center gap-2">
+              <button onClick={() => updateStatus('Picked Up')} disabled={isUpdating} className="w-full bg-[#C9A961] text-[#4B2A48] py-4 text-sm tracking-widest uppercase font-bold hover:bg-[#4B2A48] hover:text-white transition disabled:opacity-50 flex justify-center items-center gap-2">
                 <User size={18} /> Mark as Picked Up
               </button>
               </>
@@ -135,7 +135,7 @@ function MagicLinkJobPageContent() {
 // Route params are runtime data: the content must render inside Suspense for Cache Components prerendering.
 export default function MagicLinkJobPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#F5F0E6] text-[#1B4D3E] font-serif text-2xl">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#F5F0E6] text-[#4B2A48] font-serif text-2xl">Loading...</div>}>
       <MagicLinkJobPageContent />
     </Suspense>
   )

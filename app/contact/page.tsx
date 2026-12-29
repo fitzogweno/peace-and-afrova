@@ -25,10 +25,10 @@ export default function ContactPage() {
 
   return (
     <main className="min-h-screen bg-[#F5F0E6] font-sans text-[#1A1A1A] pb-24">
-      <nav className="bg-[#1B4D3E] px-6 py-8">
+      <nav className="bg-[#4B2A48] px-6 py-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center">
-            <img src="/logo-light.png" alt="Peace and Afrova" className="h-12 w-auto" />
+            <img src="/brand/horizontal-reversed.svg" alt="Peace and Afrova" className="h-16 w-auto" />
           </Link>
           <NavLinks />
           <MobileMenu />
@@ -37,10 +37,10 @@ export default function ContactPage() {
 
       <section className="pt-24 pb-16 px-6 text-center">
         <div className="max-w-3xl mx-auto">
-          <Link href="/" className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#3D8B8B] hover:text-[#1B4D3E] transition mb-8">
+          <Link href="/" className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#A3502F] hover:text-[#4B2A48] transition mb-8">
             <ArrowLeft size={16} /> Back to Home
           </Link>
-          <h1 className="font-serif text-5xl md:text-6xl text-[#1B4D3E] mb-6 font-light">Contact Us</h1>
+          <h1 className="font-serif text-5xl md:text-6xl text-[#4B2A48] mb-6 font-light">Contact Us</h1>
           <div className="w-16 h-px bg-[#C9A961] mx-auto mb-8" />
           <p className="text-lg text-[#4A4A4A] leading-relaxed font-light mb-12">
             Whether you have a question, need a custom itinerary, or are ready to book, our team is here to help.
@@ -50,21 +50,21 @@ export default function ContactPage() {
         <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
           <div className="bg-white p-8 text-center shadow-sm border border-[#E5DFD3]">
             <Mail className="mx-auto mb-6 text-[#C9A961]" size={32} strokeWidth={1.5} />
-            <h3 className="font-serif text-xl text-[#1B4D3E] mb-2">Email Us</h3>
+            <h3 className="font-serif text-xl text-[#4B2A48] mb-2">Email Us</h3>
             <p className="text-sm text-gray-500 mb-4">For enquiries and proposals.</p>
-            <a href="mailto:hello@peaceandafrova.com" className="text-[#3D8B8B] font-medium hover:text-[#1B4D3E] transition">hello@peaceandafrova.com</a>
+            <a href="mailto:hello@peaceandafrova.com" className="text-[#A3502F] font-medium hover:text-[#4B2A48] transition">hello@peaceandafrova.com</a>
           </div>
           <div className="bg-white p-8 text-center shadow-sm border border-[#E5DFD3]">
             <MessageCircle className="mx-auto mb-6 text-[#C9A961]" size={32} strokeWidth={1.5} />
-            <h3 className="font-serif text-xl text-[#1B4D3E] mb-2">WhatsApp</h3>
+            <h3 className="font-serif text-xl text-[#4B2A48] mb-2">WhatsApp</h3>
             <p className="text-sm text-gray-500 mb-4">For instant chat.</p>
-            <a href="https://wa.me/23057400125" target="_blank" rel="noopener noreferrer" className="text-[#3D8B8B] font-medium hover:text-[#1B4D3E] transition">+230 5740 0125</a>
+            <a href="https://wa.me/23057400125" target="_blank" rel="noopener noreferrer" className="text-[#A3502F] font-medium hover:text-[#4B2A48] transition">+230 5740 0125</a>
           </div>
           <div className="bg-white p-8 text-center shadow-sm border border-[#E5DFD3]">
             <MapPin className="mx-auto mb-6 text-[#C9A961]" size={32} strokeWidth={1.5} />
-            <h3 className="font-serif text-xl text-[#1B4D3E] mb-2">Location</h3>
+            <h3 className="font-serif text-xl text-[#4B2A48] mb-2">Location</h3>
             <p className="text-sm text-gray-500 mb-4">Our registered office.</p>
-            <p className="text-[#3D8B8B] font-medium">Curepipe Forest Side,<br/>Mauritius</p>
+            <p className="text-[#A3502F] font-medium">Curepipe Forest Side,<br/>Mauritius</p>
           </div>
         </div>
       </section>
@@ -72,7 +72,7 @@ export default function ContactPage() {
       <section className="py-16 px-6 bg-white">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl text-[#1B4D3E] mb-4">Frequently Asked Questions</h2>
+            <h2 className="font-serif text-3xl text-[#4B2A48] mb-4">Frequently Asked Questions</h2>
             <div className="w-12 h-px bg-[#C9A961] mx-auto" />
           </div>
           <div className="space-y-4">
@@ -80,7 +80,7 @@ export default function ContactPage() {
               <div key={faq.id} className="border border-[#E5DFD3]">
                 <button 
                   onClick={() => setOpenFaq(openFaq === faq.id ? null : faq.id)}
-                  className="w-full flex items-center justify-between p-4 text-left font-medium text-[#1B4D3E] hover:bg-[#FAF7F0] transition"
+                  className="w-full flex items-center justify-between p-4 text-left font-medium text-[#4B2A48] hover:bg-[#FAF7F0] transition"
                 >
                   {faq.question}
                   <ChevronDown size={20} className={`transform transition-transform ${openFaq === faq.id ? 'rotate-180' : ''}`} />
@@ -98,7 +98,7 @@ export default function ContactPage() {
 
       <section className="py-20 bg-[#F5F0E6] overflow-hidden">
         <div className="text-center mb-12">
-          <h2 className="font-serif text-3xl text-[#1B4D3E] mb-4">What Our Clients Say</h2>
+          <h2 className="font-serif text-3xl text-[#4B2A48] mb-4">What Our Clients Say</h2>
           <div className="w-12 h-px bg-[#C9A961] mx-auto" />
         </div>
         
@@ -110,7 +110,7 @@ export default function ContactPage() {
                   {[...Array(review.rating)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}
                 </div>
                 <p className="text-gray-600 italic mb-6">&quot;{review.review_text}&quot;</p>
-                <div className="text-xs tracking-widest uppercase text-[#1B4D3E] font-medium">
+                <div className="text-xs tracking-widest uppercase text-[#4B2A48] font-medium">
                   — {review.client_name}
                 </div>
               </div>
@@ -121,7 +121,7 @@ export default function ContactPage() {
                   {[...Array(review.rating)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}
                 </div>
                 <p className="text-gray-600 italic mb-6">&quot;{review.review_text}&quot;</p>
-                <div className="text-xs tracking-widest uppercase text-[#1B4D3E] font-medium">
+                <div className="text-xs tracking-widest uppercase text-[#4B2A48] font-medium">
                   — {review.client_name}
                 </div>
               </div>
@@ -131,10 +131,10 @@ export default function ContactPage() {
       </section>
 
       <section className="pt-16 px-6 text-center">
-        <h3 className="font-serif text-2xl text-[#1B4D3E] mb-4">Ready to start planning?</h3>
+        <h3 className="font-serif text-2xl text-[#4B2A48] mb-4">Ready to start planning?</h3>
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
           <Link href="/bespoke" className="btn-primary">Fill out the Bespoke Form</Link>
-          <Link href="/reviews/submit" className="inline-block px-8 py-4 border border-[#1B4D3E] text-[#1B4D3E] text-sm tracking-luxury uppercase hover:bg-[#1B4D3E] hover:text-[#F5F0E6] transition-colors duration-300">
+          <Link href="/reviews/submit" className="inline-block px-8 py-4 border border-[#4B2A48] text-[#4B2A48] text-sm tracking-luxury uppercase hover:bg-[#4B2A48] hover:text-[#F5F0E6] transition-colors duration-300">
             Leave a Review
           </Link>
         </div>

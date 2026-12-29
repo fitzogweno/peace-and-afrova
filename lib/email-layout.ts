@@ -6,7 +6,7 @@ import { esc } from './html'
  * No images: many mail apps block them, so the header is a wordmark that always shows.
  * Callers pass bodyHtml already escaped (use esc() on anything a guest typed).
  */
-const C = { green: '#1B4D3E', gold: '#C9A961', cream: '#F5F0E6', ink: '#1A1A1A', muted: '#6B6B6B', line: '#E5DFD3', warn: '#FAF7F0' }
+const C = { green: '#4B2A48', gold: '#C9A961', cream: '#F5F0E6', ink: '#1A1A1A', muted: '#6B6B6B', line: '#E5DFD3', warn: '#FAF7F0' }
 const SERIF = "Georgia, 'Times New Roman', serif"
 const SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 

@@ -1,8 +1,8 @@
 /* Admin look: black chrome, hairlines, square corners, tabular numbers, one gold accent. Scoped to .adm so the public site is untouched.
    The rules below also restyle the existing screens (they use the old cream and serif classes) without editing every page. */
 .adm {
-  --adm-bg: #F7F6F2; --adm-panel: #FFFFFF; --adm-soft: #FAFAF7; --adm-line: #E3E1D9; --adm-ink: #0E1210; --adm-mute: #6B6F6A;
-  --adm-side: #090C0B; --adm-gold: #C9A961; --adm-green: #1B4D3E;
+  --adm-bg: #F7F6F2; --adm-panel: #FFFFFF; --adm-soft: #FAFAF7; --adm-line: #E3E1D9; --adm-ink: #140F14; --adm-mute: #6B6F6A;
+  --adm-side: #0D090D; --adm-gold: #C9A961; --adm-green: #4B2A48;
   --adm-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
   color: var(--adm-ink);
@@ -32,8 +32,8 @@
 .adm-page > .mx-auto.fixed, .adm-page > .fixed { max-width: none; }
 
 /* Buttons: ink for the main action, outlined gold for the secondary ones (was solid green and solid gold blocks). */
-.adm button[class*="bg-[#1B4D3E]"], .adm a[class*="bg-[#1B4D3E]"]:not([class*="rounded-full"]) { background-color: var(--adm-ink); }
-.adm button[class*="bg-[#1B4D3E]"]:hover:not(:disabled), .adm a[class*="bg-[#1B4D3E]"]:hover { background-color: #2B312E; }
+.adm button[class*="bg-[#4B2A48]"], .adm a[class*="bg-[#4B2A48]"]:not([class*="rounded-full"]) { background-color: var(--adm-ink); }
+.adm button[class*="bg-[#4B2A48]"]:hover:not(:disabled), .adm a[class*="bg-[#4B2A48]"]:hover { background-color: #2B312E; }
 .adm button[class*="bg-[#C9A961]"], .adm a[class*="bg-[#C9A961]"] { background-color: transparent; color: var(--adm-ink); border: 1px solid var(--adm-gold); }
 .adm button[class*="bg-[#C9A961]"]:hover:not(:disabled), .adm a[class*="bg-[#C9A961]"]:hover { background-color: var(--adm-gold); color: var(--adm-ink); }
 

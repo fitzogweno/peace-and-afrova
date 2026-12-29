@@ -94,12 +94,12 @@ export default function DispatchBoard() {
     <div className="max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <div>
-          <h1 className="font-serif text-4xl text-[#1B4D3E]">Dispatch Board</h1>
+          <h1 className="font-serif text-4xl text-[#4B2A48]">Dispatch Board</h1>
           <p className="text-sm text-gray-500 mt-1">Daily transport manifest</p>
         </div>
         <div className="flex items-center gap-4 bg-white p-3 border border-[#E5DFD3] shadow-sm">
           <Calendar className="text-[#C9A961]" size={20} />
-          <input type="date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} className="border-none bg-transparent focus:outline-none text-[#1B4D3E] font-medium cursor-pointer" />
+          <input type="date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} className="border-none bg-transparent focus:outline-none text-[#4B2A48] font-medium cursor-pointer" />
         </div>
       </div>
 
@@ -112,7 +112,7 @@ export default function DispatchBoard() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#FAF7F0] border-b border-[#E5DFD3] text-xs tracking-widest uppercase text-[#3D8B8B]">
+                <tr className="bg-[#FAF7F0] border-b border-[#E5DFD3] text-xs tracking-widest uppercase text-[#A3502F]">
                   <th className="p-4 font-medium">Client & Alerts</th><th className="p-4 font-medium">Service</th><th className="p-4 font-medium">Flight</th><th className="p-4 font-medium">Pickup Location</th><th className="p-4 font-medium w-48">Pickup Time</th><th className="p-4 font-medium">Driver / Vehicle</th>
                 </tr>
               </thead>
@@ -120,7 +120,7 @@ export default function DispatchBoard() {
                 {bookings.map((b) => (
                   <tr key={b.id} className="border-b border-[#E5DFD3] hover:bg-[#FAF7F0] transition">
                     <td className="p-4">
-                      <div className="font-medium text-[#1B4D3E] mb-1">{b.clientName || b.supplier || 'Partner service'}</div>
+                      <div className="font-medium text-[#4B2A48] mb-1">{b.clientName || b.supplier || 'Partner service'}</div>
                       <div className="flex flex-col gap-1">
                         {b.carSeats && <div className="flex items-center gap-1 text-[10px] font-bold text-orange-700 bg-orange-100 px-2 py-0.5 rounded w-max"><AlertTriangle size={10} /> Car Seat: {b.carSeats}</div>}
                         {b.dietary && <div className="flex items-center gap-1 text-[10px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded w-max"><AlertTriangle size={10} /> Diet: {b.dietary}</div>}
@@ -142,8 +142,8 @@ export default function DispatchBoard() {
                       {b.driver ? (
                         <div>
                           <div className="flex items-center justify-between gap-4">
-                            <div className="flex items-center gap-1 font-medium text-[#1B4D3E]"><User size={14}/> {b.driver}</div>
-                            <button onClick={() => { navigator.clipboard.writeText(`${window.location.origin}/driver/job/${b.token}`); alert("Magic link copied. Paste it into the driver's WhatsApp."); }} className="text-[10px] bg-[#C9A961] text-[#1B4D3E] px-2 py-1 rounded-sm hover:bg-[#b09552] transition font-bold uppercase tracking-wider">Copy Link</button>
+                            <div className="flex items-center gap-1 font-medium text-[#4B2A48]"><User size={14}/> {b.driver}</div>
+                            <button onClick={() => { navigator.clipboard.writeText(`${window.location.origin}/driver/job/${b.token}`); alert("Magic link copied. Paste it into the driver's WhatsApp."); }} className="text-[10px] bg-[#C9A961] text-[#4B2A48] px-2 py-1 rounded-sm hover:bg-[#b09552] transition font-bold uppercase tracking-wider">Copy Link</button>
                           </div>
                           <div className="text-xs mt-1 bg-gray-100 px-2 py-0.5 rounded text-gray-600 inline-block">{b.plate || 'No Plate'}</div>
                         </div>

@@ -37,7 +37,7 @@ export default function AboutPage() {
     <main className="min-h-screen bg-[#F5F0E6] font-sans text-[#1A1A1A] pb-24">
       
       {/* NAVIGATION */}
-      <nav className="bg-[#1B4D3E] px-6 py-8">
+      <nav className="bg-[#4B2A48] px-6 py-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link href="/" className="text-white">
             <div className="text-xs tracking-[0.3em] uppercase opacity-90 font-light">Peace and Afrova</div>
@@ -51,10 +51,10 @@ export default function AboutPage() {
       {/* HERO SECTION */}
       <section className="pt-24 pb-20 px-6 text-center">
         <div className="max-w-4xl mx-auto">
-          <Link href="/" className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#3D8B8B] hover:text-[#1B4D3E] transition mb-8 font-medium">
+          <Link href="/" className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#A3502F] hover:text-[#4B2A48] transition mb-8 font-medium">
             <ArrowLeft size={16} /> Back to Home
           </Link>
-          <h1 className="font-serif text-5xl md:text-7xl text-[#1B4D3E] mb-6 font-light leading-tight">
+          <h1 className="font-serif text-5xl md:text-7xl text-[#4B2A48] mb-6 font-light leading-tight">
             The Art of Effortless Travel
           </h1>
           <div className="w-16 h-px bg-[#C9A961] mx-auto mb-8" />
@@ -67,14 +67,14 @@ export default function AboutPage() {
       {/* THE CORE PHILOSOPHY */}
       <section className="px-6 py-16 bg-white border-y border-[#E5DFD3]">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-[#1B4D3E] mb-8">
+          <h2 className="font-serif text-3xl md:text-4xl text-[#4B2A48] mb-8">
             The Journey Is Yours. The Arrangements Are Ours.
           </h2>
           <p className="text-lg text-[#4A4A4A] leading-relaxed font-light max-w-3xl mx-auto mb-6">
             Wealthy travellers do not pay for the absence of amenities; they pay for the absence of friction. Peace and Afrova Group Company Ltd was founded to eliminate the stress of coordinating different companies for airport transfers, hotels, activities, and departures.
           </p>
           <p className="text-lg text-[#4A4A4A] leading-relaxed font-light max-w-3xl mx-auto">
-            We operate as a modern, remote-first Destination Management Company (DMC). By acting as your single point of contact, we invest entirely in what matters: <strong className="text-[#1B4D3E] font-medium">our people, our network, and your peace of mind.</strong>
+            We operate as a modern, remote-first Destination Management Company (DMC). By acting as your single point of contact, we invest entirely in what matters: <strong className="text-[#4B2A48] font-medium">our people, our network, and your peace of mind.</strong>
           </p>
         </div>
       </section>
@@ -83,7 +83,7 @@ export default function AboutPage() {
       <section className="px-6 py-20">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl text-[#1B4D3E]">When You Arrive</h2>
+            <h2 className="font-serif text-3xl text-[#4B2A48]">When You Arrive</h2>
             <p className="text-sm tracking-widest uppercase text-[#C9A961] mt-2 font-bold">The Peace and Afrova Standard</p>
           </div>
           
@@ -92,7 +92,7 @@ export default function AboutPage() {
               <div className="w-16 h-16 rounded-full bg-[#FAF7F0] border border-[#E5DFD3] flex items-center justify-center mb-6">
                 <PlaneTakeoff className="text-[#C9A961]" size={28} strokeWidth={1.5} />
               </div>
-              <h3 className="font-serif text-xl text-[#1B4D3E] mb-3">Seamless Arrival</h3>
+              <h3 className="font-serif text-xl text-[#4B2A48] mb-3">Seamless Arrival</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 From the moment you land, your luggage is handled and your private chauffeur is waiting. No queues, no confusion.
               </p>
@@ -102,7 +102,7 @@ export default function AboutPage() {
               <div className="w-16 h-16 rounded-full bg-[#FAF7F0] border border-[#E5DFD3] flex items-center justify-center mb-6">
                 <Key className="text-[#C9A961]" size={28} strokeWidth={1.5} />
               </div>
-              <h3 className="font-serif text-xl text-[#1B4D3E] mb-3">Pre-Arranged Perfection</h3>
+              <h3 className="font-serif text-xl text-[#4B2A48] mb-3">Pre-Arranged Perfection</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Your villa is stocked, your dietary requirements are briefed, and every reservation is confirmed before you even check in.
               </p>
@@ -112,7 +112,7 @@ export default function AboutPage() {
               <div className="w-16 h-16 rounded-full bg-[#FAF7F0] border border-[#E5DFD3] flex items-center justify-center mb-6">
                 <Sparkles className="text-[#C9A961]" size={28} strokeWidth={1.5} />
               </div>
-              <h3 className="font-serif text-xl text-[#1B4D3E] mb-3">Dedicated Concierge</h3>
+              <h3 className="font-serif text-xl text-[#4B2A48] mb-3">Dedicated Concierge</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 One point of contact is available throughout your journey. If plans change, we fix it before you even notice.
               </p>
@@ -125,7 +125,7 @@ export default function AboutPage() {
       <section className="px-6 py-16 bg-[#FAF7F0] border-y border-[#E5DFD3]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl text-[#1B4D3E]">Our Indian Ocean</h2>
+            <h2 className="font-serif text-3xl text-[#4B2A48]">Our Indian Ocean</h2>
             <p className="text-[#777777] mt-2 font-light">Curated journeys across four distinct island personalities.</p>
           </div>
           
@@ -137,7 +137,7 @@ export default function AboutPage() {
                   alt={dest.name} 
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700" 
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1B4D3E] via-[#1B4D3E]/40 to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#4B2A48] via-[#4B2A48]/40 to-transparent opacity-80" />
                 <div className="absolute bottom-0 left-0 p-6 text-white">
                   <h3 className="font-serif text-2xl mb-2">{dest.name}</h3>
                   <p className="text-xs text-white/80 font-light leading-relaxed opacity-0 group-hover:opacity-100 transition duration-300 transform translate-y-2 group-hover:translate-y-0">
@@ -152,14 +152,14 @@ export default function AboutPage() {
 
       {/* CTA BLOCK */}
       <section className="px-6 py-24">
-        <div className="max-w-4xl mx-auto bg-[#1B4D3E] p-12 md:p-20 text-center shadow-2xl relative overflow-hidden">
+        <div className="max-w-4xl mx-auto bg-[#4B2A48] p-12 md:p-20 text-center shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#C9A961] to-transparent"></div>
           
           <h3 className="font-serif text-3xl md:text-4xl text-white mb-6">Arrive as a guest. Leave with memories.</h3>
           <p className="text-ivory/80 leading-relaxed mb-10 font-light max-w-2xl mx-auto text-lg">
             We take care of the Indian Ocean in between. Your accommodation, airport reception, ground transportation, and experiences—thoughtfully coordinated through one company.
           </p>
-          <Link href="/bespoke" className="inline-block bg-[#C9A961] text-[#1B4D3E] px-10 py-4 text-xs font-bold tracking-widest uppercase hover:bg-white transition-colors duration-300">
+          <Link href="/bespoke" className="inline-block bg-[#C9A961] text-[#4B2A48] px-10 py-4 text-xs font-bold tracking-widest uppercase hover:bg-white transition-colors duration-300">
             Begin Your Journey
           </Link>
         </div>

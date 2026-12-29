@@ -27,7 +27,7 @@ export async function POST(req: Request) {
       preheader: `New job ${bookingRef}: open the details before you set off.`,
       heading: 'New job assignment',
       bodyHtml: `<p style="margin:0 0 14px 0;">Hello ${esc(driverName)},</p>
-        <p style="margin:0 0 14px 0;">You have been assigned a new transfer or tour for booking <strong style="color:#1B4D3E;">${esc(bookingRef)}</strong>.</p>
+        <p style="margin:0 0 14px 0;">You have been assigned a new transfer or tour for booking <strong style="color:#4B2A48;">${esc(bookingRef)}</strong>.</p>
         <p style="margin:0;">Open the button below to see the guest details, flight number and hotel pickup location.</p>`,
       button: { label: 'View my job details', url: driverLink },
       afterButtonHtml: 'This link is private to you. Please do not share it. Tap Accept on the page to confirm the job.',

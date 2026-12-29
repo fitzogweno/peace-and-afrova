@@ -86,11 +86,11 @@ function OfferContent() {
 
   const mmss = secondsLeft === null ? '' : `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, '0')}`
   const input = 'w-full border border-[#E5DFD3] bg-white p-3 text-base focus:outline-none focus:border-[#C9A961]'
-  const label = 'block text-xs tracking-widest uppercase text-[#1B4D3E] mb-1 font-medium'
+  const label = 'block text-xs tracking-widest uppercase text-[#4B2A48] mb-1 font-medium'
 
   return (
     <main className="min-h-screen bg-[#F5F0E6] text-[#1A1A1A] font-sans">
-      <header className="bg-[#1B4D3E] text-white px-6 py-5">
+      <header className="bg-[#4B2A48] text-white px-6 py-5">
         <div className="max-w-xl mx-auto">
           <div className="text-xs tracking-[0.3em] uppercase text-[#C9A961]">Peace and Afrova</div>
           <div className="font-serif text-xl">Transfer job offer</div>
@@ -102,14 +102,14 @@ function OfferContent() {
 
         {!loading && notFound && (
           <div className="bg-white border border-[#E5DFD3] p-8 text-center">
-            <h1 className="font-serif text-2xl text-[#1B4D3E] mb-3">Offer not found</h1>
+            <h1 className="font-serif text-2xl text-[#4B2A48] mb-3">Offer not found</h1>
             <p className="text-sm text-[#4A4A4A]">This link is not valid. Please check the message you received or contact the dispatch team.</p>
           </div>
         )}
 
         {!loading && offer && !result && offer.status !== 'sent' && (
           <div className="bg-white border border-[#E5DFD3] p-8 text-center">
-            <h1 className="font-serif text-2xl text-[#1B4D3E] mb-3">
+            <h1 className="font-serif text-2xl text-[#4B2A48] mb-3">
               {offer.status === 'accepted' ? 'You accepted this job' : offer.status === 'declined' ? 'You declined this job' : 'This offer has closed'}
             </h1>
             <p className="text-sm text-[#4A4A4A]">
@@ -122,16 +122,16 @@ function OfferContent() {
 
         {result?.type === 'accepted' && (
           <div className="bg-white border border-[#C9A961] p-8 text-center">
-            <h1 className="font-serif text-2xl text-[#1B4D3E] mb-3">Job accepted</h1>
+            <h1 className="font-serif text-2xl text-[#4B2A48] mb-3">Job accepted</h1>
             <p className="text-sm text-[#4A4A4A] mb-6">Thank you. The driver will receive the job card. You can also open it here and press each status as the trip progresses.</p>
             {result.jobLink && (
-              <a href={result.jobLink} className="inline-block bg-[#1B4D3E] text-white px-8 py-4 text-xs tracking-widest uppercase font-bold">Open job card</a>
+              <a href={result.jobLink} className="inline-block bg-[#4B2A48] text-white px-8 py-4 text-xs tracking-widest uppercase font-bold">Open job card</a>
             )}
           </div>
         )}
         {result?.type === 'declined' && (
           <div className="bg-white border border-[#E5DFD3] p-8 text-center">
-            <h1 className="font-serif text-2xl text-[#1B4D3E] mb-3">Thank you</h1>
+            <h1 className="font-serif text-2xl text-[#4B2A48] mb-3">Thank you</h1>
             <p className="text-sm text-[#4A4A4A]">The job has been passed to another supplier.</p>
           </div>
         )}
@@ -141,12 +141,12 @@ function OfferContent() {
             <div className="bg-white border border-[#E5DFD3] p-6">
               <div className="flex justify-between items-start gap-4 mb-5">
                 <div>
-                  <div className="text-xs tracking-widest uppercase text-[#3D8B8B] font-bold">{job.service}</div>
-                  <div className="font-serif text-2xl text-[#1B4D3E] mt-1">{[job.date, job.time].filter(Boolean).join(' at ')}</div>
+                  <div className="text-xs tracking-widest uppercase text-[#A3502F] font-bold">{job.service}</div>
+                  <div className="font-serif text-2xl text-[#4B2A48] mt-1">{[job.date, job.time].filter(Boolean).join(' at ')}</div>
                 </div>
                 <div className="text-right">
                   <div className="text-xs uppercase tracking-widest text-[#4A4A4A]">You earn</div>
-                  <div className="font-serif text-2xl text-[#1B4D3E]">{offer.price != null ? `${offer.currency} ${Number(offer.price).toLocaleString('en-US')}` : 'To be agreed'}</div>
+                  <div className="font-serif text-2xl text-[#4B2A48]">{offer.price != null ? `${offer.currency} ${Number(offer.price).toLocaleString('en-US')}` : 'To be agreed'}</div>
                 </div>
               </div>
               <dl className="text-sm space-y-2 text-[#4A4A4A]">
@@ -157,21 +157,21 @@ function OfferContent() {
                 {job.clientFirstName ? <div className="flex gap-3"><dt className="w-24 shrink-0 font-medium text-[#1A1A1A]">Guest</dt><dd>{job.clientFirstName} (full details after you accept)</dd></div> : null}
               </dl>
               {secondsLeft !== null && (
-                <div className={`mt-5 text-center py-2 text-sm font-bold tracking-widest uppercase ${secondsLeft < 120 ? 'bg-red-50 text-red-700' : 'bg-[#FAF7F0] text-[#1B4D3E]'}`}>
+                <div className={`mt-5 text-center py-2 text-sm font-bold tracking-widest uppercase ${secondsLeft < 120 ? 'bg-red-50 text-red-700' : 'bg-[#FAF7F0] text-[#4B2A48]'}`}>
                   Answer within {mmss}
                 </div>
               )}
             </div>
 
             <div className="bg-white border border-[#E5DFD3] p-6 space-y-4">
-              <h2 className="font-serif text-xl text-[#1B4D3E]">Driver for this job</h2>
+              <h2 className="font-serif text-xl text-[#4B2A48]">Driver for this job</h2>
               <div><label className={label} htmlFor="dn">Driver name *</label><input id="dn" className={input} value={driverName} onChange={(e) => setDriverName(e.target.value)} autoComplete="name" /></div>
               <div><label className={label} htmlFor="dp">Driver phone (WhatsApp) *</label><input id="dp" className={input} type="tel" value={driverPhone} onChange={(e) => setDriverPhone(e.target.value)} autoComplete="tel" placeholder="+230 5..." /></div>
               <div><label className={label} htmlFor="vp">Vehicle plate *</label><input id="vp" className={input} value={vehiclePlate} onChange={(e) => setVehiclePlate(e.target.value)} autoCapitalize="characters" /></div>
               <div><label className={label} htmlFor="de">Driver email (optional)</label><input id="de" className={input} type="email" value={driverEmail} onChange={(e) => setDriverEmail(e.target.value)} autoComplete="email" /></div>
               {message && <p className="text-sm text-red-700 bg-red-50 border border-red-200 p-3" role="alert">{message}</p>}
               <button disabled={busy} onClick={() => respond('accept')}
-                className="w-full bg-[#1B4D3E] text-white py-4 text-xs tracking-[0.2em] uppercase font-bold hover:bg-[#C9A961] hover:text-[#1B4D3E] transition disabled:opacity-50">
+                className="w-full bg-[#4B2A48] text-white py-4 text-xs tracking-[0.2em] uppercase font-bold hover:bg-[#C9A961] hover:text-[#4B2A48] transition disabled:opacity-50">
                 {busy ? 'Please wait...' : 'Accept this job'}
               </button>
               <button disabled={busy} onClick={() => respond('decline')}
@@ -189,7 +189,7 @@ function OfferContent() {
 
 export default function OfferPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F5F0E6] flex items-center justify-center text-[#1B4D3E] font-serif text-xl">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F5F0E6] flex items-center justify-center text-[#4B2A48] font-serif text-xl">Loading...</div>}>
       <OfferContent />
     </Suspense>
   )

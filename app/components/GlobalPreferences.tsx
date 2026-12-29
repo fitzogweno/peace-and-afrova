@@ -39,7 +39,7 @@ function CurrencySearch({
       <label className="text-[10px] text-gray-500 uppercase tracking-widest font-medium">{label}</label>
       <div 
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between border-b border-[#1B4D3E]/30 py-2 cursor-pointer text-[#1B4D3E] font-serif text-lg"
+        className="w-full flex items-center justify-between border-b border-[#4B2A48]/30 py-2 cursor-pointer text-[#4B2A48] font-serif text-lg"
       >
         <span>{value}</span>
         <ChevronDown size={16} className="text-[#C9A961]" />
@@ -55,7 +55,7 @@ function CurrencySearch({
                 placeholder="Search..." 
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-transparent text-sm py-1 outline-none text-[#1B4D3E]"
+                className="w-full bg-transparent text-sm py-1 outline-none text-[#4B2A48]"
               />
             </div>
           </div>
@@ -66,7 +66,7 @@ function CurrencySearch({
               <div 
                 key={curr}
                 onClick={() => { onChange(curr); setIsOpen(false); setSearch(''); }}
-                className={`px-3 py-2 text-sm cursor-pointer hover:bg-[#FAF7F0] ${value === curr ? 'font-medium text-[#1B4D3E]' : 'text-gray-600'}`}
+                className={`px-3 py-2 text-sm cursor-pointer hover:bg-[#FAF7F0] ${value === curr ? 'font-medium text-[#4B2A48]' : 'text-gray-600'}`}
               >
                 {curr}
               </div>
@@ -124,7 +124,7 @@ export default function GlobalPreferences() {
         <div className="fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4 backdrop-blur-sm">
           <div className="bg-[#F5F0E6] w-full max-w-md shadow-2xl relative flex flex-col">
             
-            <div className="bg-[#1B4D3E] text-white p-6 flex justify-between items-center">
+            <div className="bg-[#4B2A48] text-white p-6 flex justify-between items-center">
               <div>
                 <h3 className="font-serif text-xl">{t('global.preferences')}</h3>
                 <p className="text-xs text-[#C9A961] uppercase tracking-widest mt-1">One website. Your language. Your currency.</p>
@@ -142,7 +142,7 @@ export default function GlobalPreferences() {
                   <select 
                     value={tempLang} 
                     onChange={(e) => setTempLang(e.target.value as any)}
-                    className="w-full font-serif text-lg text-[#1B4D3E] focus:outline-none bg-transparent"
+                    className="w-full font-serif text-lg text-[#4B2A48] focus:outline-none bg-transparent"
                   >
                     <option value="EN">English (EN)</option>
                     <option value="FR">Français (FR)</option>
@@ -171,7 +171,7 @@ export default function GlobalPreferences() {
                     type="number" 
                     value={convertAmount} 
                     onChange={(e) => setConvertAmount(e.target.value)}
-                    className="w-full font-serif text-2xl border-b border-[#1B4D3E]/30 pb-1 focus:outline-none focus:border-[#C9A961] text-[#1B4D3E]" 
+                    className="w-full font-serif text-2xl border-b border-[#4B2A48]/30 pb-1 focus:outline-none focus:border-[#C9A961] text-[#4B2A48]" 
                   />
                 </div>
 
@@ -203,7 +203,7 @@ export default function GlobalPreferences() {
             <div className="p-6 bg-white border-t border-[#E5DFD3]">
               <button 
                 onClick={handleApply}
-                className="w-full bg-[#1B4D3E] text-white py-3 text-xs uppercase tracking-widest hover:bg-[#C9A961] hover:text-[#1B4D3E] transition"
+                className="w-full bg-[#4B2A48] text-white py-3 text-xs uppercase tracking-widest hover:bg-[#C9A961] hover:text-[#4B2A48] transition"
               >
                 Apply Preferences
               </button>

@@ -45,26 +45,26 @@ export default function PartnerBookings() {
     fetchBookings()
   }, [router])
 
-  if (loading) return <div className="flex items-center justify-center h-64 text-[#1B4D3E] animate-pulse">Loading bookings...</div>
+  if (loading) return <div className="flex items-center justify-center h-64 text-[#4B2A48] animate-pulse">Loading bookings...</div>
 
   return (
     <div className="animate-in fade-in duration-500">
       <div className="mb-8">
-        <h1 className="font-serif text-4xl text-[#1B4D3E]">My Bookings</h1>
+        <h1 className="font-serif text-4xl text-[#4B2A48]">My Bookings</h1>
         <p className="text-sm text-gray-500 mt-2">Confirmed operational assignments for your team.</p>
       </div>
 
       {bookings.length === 0 ? (
         <div className="bg-white p-12 text-center text-gray-500 shadow-sm border border-[#E5DFD3]">
           <Calendar className="mx-auto text-[#C9A961] mb-4" size={48} strokeWidth={1} />
-          <h2 className="font-serif text-2xl text-[#1B4D3E] mb-2">No confirmed bookings yet</h2>
+          <h2 className="font-serif text-2xl text-[#4B2A48] mb-2">No confirmed bookings yet</h2>
           <p>When a quote is accepted, the operational job will appear here.</p>
         </div>
       ) : (
         <div className="bg-white shadow-sm border border-[#E5DFD3] overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#FAF7F0] border-b border-[#E5DFD3] text-xs tracking-widest uppercase text-[#3D8B8B]">
+              <tr className="bg-[#FAF7F0] border-b border-[#E5DFD3] text-xs tracking-widest uppercase text-[#A3502F]">
                 <th className="p-4 font-medium">Ref & Client</th>
                 <th className="p-4 font-medium">Service</th>
                 <th className="p-4 font-medium">Date</th>
@@ -80,7 +80,7 @@ export default function PartnerBookings() {
                 return (
                   <tr key={booking.id} className="border-b border-[#E5DFD3] hover:bg-[#FAF7F0] transition">
                     <td className="p-4">
-                      <div className="font-medium text-[#1B4D3E]">{customer?.full_name || 'Client'}</div>
+                      <div className="font-medium text-[#4B2A48]">{customer?.full_name || 'Client'}</div>
                       <div className="text-xs text-gray-500">{quotation?.booking_ref}</div>
                     </td>
                     <td className="p-4">

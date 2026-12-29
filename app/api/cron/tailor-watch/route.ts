@@ -26,7 +26,7 @@ export async function GET(request: Request) {
     const list = rows.map((r) => {
       const e: any = Array.isArray(r.enquiries) ? r.enquiries[0] : r.enquiries
       const c: any = Array.isArray(e?.customers) ? e.customers[0] : e?.customers
-      return `<p style="margin:0 0 12px 0;"><strong style="color:#1B4D3E;">${esc(r.booking_ref)}</strong> ${esc(c?.full_name || 'Guest')}<br><span style="color:#6B6B6B;">${esc(String(r.amendment_request || '').slice(0, 300))}</span></p>`
+      return `<p style="margin:0 0 12px 0;"><strong style="color:#4B2A48;">${esc(r.booking_ref)}</strong> ${esc(c?.full_name || 'Guest')}<br><span style="color:#6B6B6B;">${esc(String(r.amendment_request || '').slice(0, 300))}</span></p>`
     }).join('')
     const { error: mailErr } = await new Resend(process.env.RESEND_API_KEY).emails.send({
       from: 'Peace and Afrova <bookings@peaceandafrova.com>',

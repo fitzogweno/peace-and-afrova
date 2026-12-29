@@ -29,7 +29,7 @@ export default function AdminReviews() {
 
   return (
     <div className="max-w-7xl mx-auto">
-      <h1 className="font-serif text-4xl text-[#1B4D3E] mb-8">Manage Client Reviews</h1>
+      <h1 className="font-serif text-4xl text-[#4B2A48] mb-8">Manage Client Reviews</h1>
       
       {loading ? (
         <p>Loading reviews...</p>
@@ -44,7 +44,7 @@ export default function AdminReviews() {
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="font-medium text-[#1B4D3E]">{review.client_name}</span>
+                    <span className="font-medium text-[#4B2A48]">{review.client_name}</span>
                     {review.email && <span className="text-xs text-gray-400">({review.email})</span>}
                   </div>
                   <div className="flex gap-1 text-[#C9A961]">

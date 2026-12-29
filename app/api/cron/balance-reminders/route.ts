@@ -69,8 +69,8 @@ export async function GET(request: Request) {
           preheader: `Your final balance for ${booking.booking_ref} is due now. Departure is in 7 days.`,
           heading: 'Your final balance is due',
           bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(booking.customer_name)},</p>
-            <p style="margin:0 0 14px 0;">A friendly reminder that the final balance for your trip <strong style="color:#1B4D3E;">${esc(booking.booking_ref)}</strong> is due now, as your departure is in 7 days.</p>
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0;"><tr><td style="background:#FAF7F0;border-left:3px solid #C9A961;padding:14px 18px;font-size:14px;">Total trip cost: <strong style="color:#1B4D3E;">Rs ${Number(booking.total_amount).toLocaleString('en-US')}</strong></td></tr></table>
+            <p style="margin:0 0 14px 0;">A friendly reminder that the final balance for your trip <strong style="color:#4B2A48;">${esc(booking.booking_ref)}</strong> is due now, as your departure is in 7 days.</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0;"><tr><td style="background:#FAF7F0;border-left:3px solid #C9A961;padding:14px 18px;font-size:14px;">Total trip cost: <strong style="color:#4B2A48;">Rs ${Number(booking.total_amount).toLocaleString('en-US')}</strong></td></tr></table>
             <p style="margin:0;">Open your private portal to complete the payment and unlock your final travel documents.</p>`,
           button: { label: 'Go to your portal', url: `https://peaceandafrova.com/portal/hub?ref=${encodeURIComponent(booking.booking_ref)}` },
           afterButtonHtml: 'You will be asked to sign in. Choose "Email me a sign-in link" and use the email address you gave us. No password is needed.',

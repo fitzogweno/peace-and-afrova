@@ -13,7 +13,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
   return (
     <li className="flex items-center justify-between gap-3 py-1.5">
       <span><span className="text-gray-500">{label}: </span><strong className="break-all">{value}</strong></span>
-      <button type="button" aria-label={`Copy ${label}`} onClick={async () => { try { await navigator.clipboard.writeText(value); setDone(true); setTimeout(() => setDone(false), 1500) } catch { /* clipboard blocked */ } }} className="shrink-0 text-[#3D8B8B] hover:text-[#1B4D3E] p-1">
+      <button type="button" aria-label={`Copy ${label}`} onClick={async () => { try { await navigator.clipboard.writeText(value); setDone(true); setTimeout(() => setDone(false), 1500) } catch { /* clipboard blocked */ } }} className="shrink-0 text-[#A3502F] hover:text-[#4B2A48] p-1">
         {done ? <Check size={16} /> : <Copy size={16} />}
       </button>
     </li>
@@ -73,11 +73,11 @@ export default function PaymentPanel({ bookingRef }: { bookingRef: string }) {
   const label = type === 'Deposit' ? 'Deposit due now' : 'Final balance'
   return (
     <section id="pay" className="mt-8 bg-white border border-[#C9A961] p-6 md:p-8 shadow-sm" aria-label="Payment">
-      <div className="text-xs tracking-[0.2em] uppercase text-[#3D8B8B] mb-1">{label}</div>
-      <div className="font-serif text-3xl text-[#1B4D3E]">{formatMoney(side.remaining, cur)}</div>
+      <div className="text-xs tracking-[0.2em] uppercase text-[#A3502F] mb-1">{label}</div>
+      <div className="font-serif text-3xl text-[#4B2A48]">{formatMoney(side.remaining, cur)}</div>
       {side.received > 0 && <p className="text-xs text-gray-600 mt-1">Already received: {formatMoney(side.received, cur)}</p>}
 
-      <h4 className="text-xs tracking-widest uppercase text-[#1B4D3E] mt-6 mb-2 font-medium">Bank transfer details</h4>
+      <h4 className="text-xs tracking-widest uppercase text-[#4B2A48] mt-6 mb-2 font-medium">Bank transfer details</h4>
       <ul className="text-sm text-gray-700 bg-[#FAF7F0] px-4 py-2 divide-y divide-[#E5DFD3]">
         <CopyRow label="Bank" value={BANK.bank} />
         <CopyRow label="Account name" value={BANK.accountName} />
@@ -93,28 +93,28 @@ export default function PaymentPanel({ bookingRef }: { bookingRef: string }) {
           <strong>We received your payment notice.</strong> We confirm within one business day and email you straight away. International transfers can take two to three working days.
         </div>
       ) : !open ? (
-        <button type="button" onClick={() => { setOpen(true); setAmount(String(side.remaining)) }} className="mt-5 w-full bg-[#1B4D3E] text-white px-8 py-4 text-sm tracking-widest uppercase hover:bg-[#2A6B58] transition">I have paid</button>
+        <button type="button" onClick={() => { setOpen(true); setAmount(String(side.remaining)) }} className="mt-5 w-full bg-[#4B2A48] text-white px-8 py-4 text-sm tracking-widest uppercase hover:bg-[#6B3F68] transition">I have paid</button>
       ) : (
         <form onSubmit={submit} className="mt-5 space-y-4 bg-[#FAF7F0] border border-[#E5DFD3] p-5">
           <p className="text-sm text-gray-700">Tell us about your transfer so we can find it fast. Only the amount is required.</p>
-          <label className="block text-xs tracking-widest uppercase text-[#1B4D3E]">Amount you sent ({cur})
+          <label className="block text-xs tracking-widest uppercase text-[#4B2A48]">Amount you sent ({cur})
             <input required inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-1 w-full border border-[#E5DFD3] bg-white px-3 py-2 text-sm normal-case tracking-normal" />
           </label>
-          <label className="block text-xs tracking-widest uppercase text-[#1B4D3E]">Date sent
+          <label className="block text-xs tracking-widest uppercase text-[#4B2A48]">Date sent
             <input type="date" value={paidOn} max={new Date().toISOString().slice(0, 10)} onChange={(e) => setPaidOn(e.target.value)} className="mt-1 w-full border border-[#E5DFD3] bg-white px-3 py-2 text-sm normal-case tracking-normal" />
           </label>
-          <label className="block text-xs tracking-widest uppercase text-[#1B4D3E]">Your bank&apos;s transfer reference (optional)
+          <label className="block text-xs tracking-widest uppercase text-[#4B2A48]">Your bank&apos;s transfer reference (optional)
             <input value={bankRef} maxLength={80} onChange={(e) => setBankRef(e.target.value)} className="mt-1 w-full border border-[#E5DFD3] bg-white px-3 py-2 text-sm normal-case tracking-normal" />
           </label>
-          <label className="block text-xs tracking-widest uppercase text-[#1B4D3E]">Transfer receipt (optional)
+          <label className="block text-xs tracking-widest uppercase text-[#4B2A48]">Transfer receipt (optional)
             <span className="mt-1 flex items-center gap-2 border border-dashed border-[#C9A961] bg-white px-3 py-3 text-sm normal-case tracking-normal text-gray-700 cursor-pointer"><Upload size={16} />{file ? file.name : 'Photo or PDF, up to 4 MB'}
               <input type="file" accept="image/png,image/jpeg,image/webp,application/pdf" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] || null)} />
             </span>
           </label>
           {err && <p className="text-sm text-red-700" role="alert">{err}</p>}
           <div className="flex gap-3">
-            <button disabled={busy} className="flex-1 bg-[#1B4D3E] text-white px-6 py-3 text-sm tracking-widest uppercase hover:bg-[#2A6B58] transition disabled:opacity-50">{busy ? 'Sending...' : 'Send notice'}</button>
-            <button type="button" onClick={() => setOpen(false)} className="px-6 py-3 text-sm border border-[#1B4D3E] text-[#1B4D3E]">Cancel</button>
+            <button disabled={busy} className="flex-1 bg-[#4B2A48] text-white px-6 py-3 text-sm tracking-widest uppercase hover:bg-[#6B3F68] transition disabled:opacity-50">{busy ? 'Sending...' : 'Send notice'}</button>
+            <button type="button" onClick={() => setOpen(false)} className="px-6 py-3 text-sm border border-[#4B2A48] text-[#4B2A48]">Cancel</button>
           </div>
         </form>
       )}

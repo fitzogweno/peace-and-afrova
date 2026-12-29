@@ -181,7 +181,7 @@ export async function checkBooking(db: SupabaseClient, quotation: any, flightOve
           preheader: 'We have already adjusted your chauffeur. There is nothing you need to do.',
           heading: 'A quick update on your arrival',
           bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(customer.full_name)},</p>
-            <p style="margin:0 0 14px 0;">We can see that flight ${esc(flightNumber)} is now expected at <strong style="color:#1B4D3E;">${esc(eta)}</strong>. We have already adjusted your chauffeur, so there is nothing you need to do.</p>
+            <p style="margin:0 0 14px 0;">We can see that flight ${esc(flightNumber)} is now expected at <strong style="color:#4B2A48;">${esc(eta)}</strong>. We have already adjusted your chauffeur, so there is nothing you need to do.</p>
             <p style="margin:0;">Your driver will be waiting for you when you arrive.</p>`,
           guestCode: guestCode(quotation.booking_ref),
         }),

@@ -62,7 +62,7 @@ export async function POST(req: Request) {
       html: `
         <div style="font-family: Georgia, serif; color: #1A1A1A; max-width: 600px; margin: 0 auto; padding: 40px 20px; background-color: #F5F0E6;">
           <div style="text-align: center; margin-bottom: 40px;">
-            <h1 style="color: #1B4D3E; font-size: 28px; margin-bottom: 10px; font-weight: normal;">Tailor Request</h1>
+            <h1 style="color: #4B2A48; font-size: 28px; margin-bottom: 10px; font-weight: normal;">Tailor Request</h1>
             <div style="width: 50px; height: 1px; background-color: #C9A961; margin: 0 auto;"></div>
           </div>
           <div style="background-color: #FFFFFF; padding: 40px; border: 1px solid #E5DFD3;">
@@ -74,7 +74,7 @@ export async function POST(req: Request) {
               <p style="margin: 0; font-style: italic; color: #4A4A4A;">"${esc(body.message)}"</p>
             </div>
             <div style="text-align: center; margin-top: 30px;">
-              <a href="https://peaceandafrova.com/admin/bookings" style="background-color: #1B4D3E; color: #FFFFFF; padding: 14px 28px; text-decoration: none; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; display: inline-block;">
+              <a href="https://peaceandafrova.com/admin/bookings" style="background-color: #4B2A48; color: #FFFFFF; padding: 14px 28px; text-decoration: none; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; display: inline-block;">
                 Go to Operations Desk
               </a>
             </div>

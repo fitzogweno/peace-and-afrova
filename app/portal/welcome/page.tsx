@@ -49,7 +49,7 @@ function WelcomeContent() {
   }, [quoteRef, router])
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center text-[#1B4D3E] animate-pulse">Loading your guide...</div>
+    return <div className="min-h-screen flex items-center justify-center text-[#4B2A48] animate-pulse">Loading your guide...</div>
   }
 
   // Determine if we should show custom branding
@@ -61,7 +61,7 @@ function WelcomeContent() {
       <div className="max-w-3xl mx-auto">
         
         <div className="flex justify-between items-center mb-8">
-          <Link href={`/portal/hub?ref=${quoteRef}`} className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#3D8B8B] hover:text-[#1B4D3E] transition">
+          <Link href={`/portal/hub?ref=${quoteRef}`} className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#A3502F] hover:text-[#4B2A48] transition">
             <ArrowLeft size={16} /> Back to Portal
           </Link>
 
@@ -78,7 +78,7 @@ function WelcomeContent() {
           <div className="text-xs tracking-[0.3em] uppercase text-[#C9A961] mb-2 font-medium">Peace and Afrova</div>
           
           {/* CUSTOM WELCOME MESSAGE OR DEFAULT */}
-          <h1 className="font-serif text-4xl md:text-5xl text-[#1B4D3E] mb-4 leading-tight">
+          <h1 className="font-serif text-4xl md:text-5xl text-[#4B2A48] mb-4 leading-tight">
             {customWelcome ? booking.client_welcome_message : `Welcome to ${destination}`}
           </h1>
 
@@ -92,17 +92,17 @@ function WelcomeContent() {
           
           {/* EMERGENCY CONTACTS */}
           <div className="bg-white p-8 shadow-sm border border-[#E5DFD3]">
-            <h2 className="font-serif text-2xl text-[#1B4D3E] mb-4 flex items-center gap-2">
+            <h2 className="font-serif text-2xl text-[#4B2A48] mb-4 flex items-center gap-2">
               <Shield className="text-[#C9A961]" /> Emergency Contacts
             </h2>
             <div className="grid md:grid-cols-2 gap-4 text-sm">
               <div className="bg-[#FAF7F0] p-4 border border-[#E5DFD3]">
-                <p className="font-medium text-[#1B4D3E]">Police / Ambulance</p>
-                <p className="text-lg font-serif text-[#3D8B8B]">999 / 112</p>
+                <p className="font-medium text-[#4B2A48]">Police / Ambulance</p>
+                <p className="text-lg font-serif text-[#A3502F]">999 / 112</p>
               </div>
               <div className="bg-[#FAF7F0] p-4 border border-[#E5DFD3]">
-                <p className="font-medium text-[#1B4D3E]">Your Dedicated Concierge</p>
-                <p className="text-lg font-serif text-[#3D8B8B]">+230 5740 0125</p>
+                <p className="font-medium text-[#4B2A48]">Your Dedicated Concierge</p>
+                <p className="text-lg font-serif text-[#A3502F]">+230 5740 0125</p>
                 <a href="https://wa.me/23057400125" target="_blank" rel="noopener noreferrer" className="text-xs text-green-600 underline mt-1 inline-block hover:text-green-700">Chat on WhatsApp</a>
               </div>
             </div>
@@ -110,7 +110,7 @@ function WelcomeContent() {
 
           {/* SIM & WIFI */}
           <div className="bg-white p-8 shadow-sm border border-[#E5DFD3]">
-            <h2 className="font-serif text-2xl text-[#1B4D3E] mb-4 flex items-center gap-2">
+            <h2 className="font-serif text-2xl text-[#4B2A48] mb-4 flex items-center gap-2">
               <Wifi className="text-[#C9A961]" /> Staying Connected
             </h2>
             <div className="text-sm text-gray-600 space-y-3 leading-relaxed">
@@ -122,7 +122,7 @@ function WelcomeContent() {
 
           {/* LOCAL INFORMATION */}
           <div className="bg-white p-8 shadow-sm border border-[#E5DFD3]">
-            <h2 className="font-serif text-2xl text-[#1B4D3E] mb-4 flex items-center gap-2">
+            <h2 className="font-serif text-2xl text-[#4B2A48] mb-4 flex items-center gap-2">
               <Map className="text-[#C9A961]" /> Local Tips
             </h2>
             <ul className="text-sm text-gray-600 space-y-3 leading-relaxed list-disc list-inside">
@@ -140,7 +140,7 @@ function WelcomeContent() {
           <div className="mt-12 text-center flex flex-col items-center justify-center opacity-60">
             <span className="text-[10px] tracking-widest uppercase text-gray-400 mb-2">This guide was prepared exclusively for</span>
             <img src={booking.client_logo_url} alt="Client Logo" className="h-8 w-auto object-contain mb-2 grayscale" />
-            <span className="text-xs font-medium text-[#1B4D3E]">{booking.client_brand_name}</span>
+            <span className="text-xs font-medium text-[#4B2A48]">{booking.client_brand_name}</span>
           </div>
         )}
 
@@ -151,7 +151,7 @@ function WelcomeContent() {
 
 export default function WelcomePage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-[#1B4D3E]">Loading Guide...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-[#4B2A48]">Loading Guide...</div>}>
       <WelcomeContent />
     </Suspense>
   )

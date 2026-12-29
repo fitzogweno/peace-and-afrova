@@ -38,16 +38,16 @@ export default function AdminAccount() {
     setLoading(false)
   }
 
-  const input = 'w-full border-b border-[#1B4D3E]/30 bg-transparent py-2 focus:outline-none focus:border-[#C9A961] transition text-[#1A1A1A]'
-  const label = 'block text-xs tracking-widest uppercase text-[#1B4D3E] mb-2 font-medium'
+  const input = 'w-full border-b border-[#4B2A48]/30 bg-transparent py-2 focus:outline-none focus:border-[#C9A961] transition text-[#1A1A1A]'
+  const label = 'block text-xs tracking-widest uppercase text-[#4B2A48] mb-2 font-medium'
 
   return (
     <div className="max-w-xl">
-      <h1 className="font-serif text-3xl text-[#1B4D3E] mb-2">Account and security</h1>
+      <h1 className="font-serif text-3xl text-[#4B2A48] mb-2">Account and security</h1>
       <p className="text-sm text-[#4A4A4A] mb-8">Signed in as <strong>{email || '...'}</strong></p>
 
       <form onSubmit={submit} className="bg-white border border-[#E5DFD3] p-8 space-y-6">
-        <h2 className="font-serif text-xl text-[#1B4D3E]">Change password</h2>
+        <h2 className="font-serif text-xl text-[#4B2A48]">Change password</h2>
         {error && <div className="bg-red-100 text-red-700 p-3 text-sm font-medium border border-red-200">{error}</div>}
         {done && <div className="bg-green-100 text-green-800 p-3 text-sm font-medium border border-green-200">Password changed. Other devices have been signed out.</div>}
         <div>
@@ -63,7 +63,7 @@ export default function AdminAccount() {
           <label className={label}>Confirm new password</label>
           <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" className={input} required />
         </div>
-        <button type="submit" disabled={loading} className="bg-[#1B4D3E] text-white px-8 py-3 text-xs tracking-[0.2em] uppercase hover:bg-[#2A6B58] transition disabled:opacity-50 font-medium">
+        <button type="submit" disabled={loading} className="bg-[#4B2A48] text-white px-8 py-3 text-xs tracking-[0.2em] uppercase hover:bg-[#6B3F68] transition disabled:opacity-50 font-medium">
           {loading ? 'Saving...' : 'Change password'}
         </button>
       </form>

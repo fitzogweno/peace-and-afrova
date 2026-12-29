@@ -46,7 +46,7 @@ export async function POST(req: Request) {
       subject: `Concierge request from ${customerName.replace(/[\r\n]/g, ' ')}`,
       html: `
         <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-          <h2 style="color: #1B4D3E;">New Concierge Request</h2>
+          <h2 style="color: #4B2A48;">New Concierge Request</h2>
           <p><strong>Client:</strong> ${esc(customerName)}</p>
           <p><strong>Booking Ref:</strong> ${esc(booking.booking_ref)}</p>
           <p><strong>Type:</strong> ${esc(requestType)}</p>

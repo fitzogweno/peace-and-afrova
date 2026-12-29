@@ -111,7 +111,7 @@ function ItineraryContent() {
     }
   }
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center text-[#1B4D3E]">Loading...</div>
+  if (loading) return <div className="min-h-screen flex items-center justify-center text-[#4B2A48]">Loading...</div>
   if (!booking) return <div className="min-h-screen flex items-center justify-center text-red-600">Itinerary not found.</div>
 
   const quotation = Array.isArray(booking.quotations) ? booking.quotations[0] : booking.quotations;
@@ -134,10 +134,10 @@ function ItineraryContent() {
       {/* HEADER - HIDDEN ON PRINT */}
       <div className="no-print print:hidden max-w-4xl mx-auto mb-8 flex justify-between items-center">
         <div>
-          <h1 className="font-serif text-3xl text-[#1B4D3E]">Your Travel Itinerary</h1>
+          <h1 className="font-serif text-3xl text-[#4B2A48]">Your Travel Itinerary</h1>
           <p className="text-xs tracking-widest uppercase text-gray-500 mt-1">Ref: {booking.booking_ref}</p>
         </div>
-        <button onClick={() => window.print()} className="flex items-center gap-2 bg-[#1B4D3E] text-white px-6 py-3 text-sm uppercase tracking-widest hover:bg-[#C9A961] hover:text-[#1B4D3E] transition">
+        <button onClick={() => window.print()} className="flex items-center gap-2 bg-[#4B2A48] text-white px-6 py-3 text-sm uppercase tracking-widest hover:bg-[#C9A961] hover:text-[#4B2A48] transition">
           <Printer size={16} /> Print / Save as PDF
         </button>
       </div>
@@ -171,7 +171,7 @@ function ItineraryContent() {
         <div className="flex flex-col md:flex-row justify-between items-start border-b border-[#E5DFD3] pb-8 mb-8">
           <div>
             <div className="text-xs tracking-[0.3em] uppercase text-[#C9A961] mb-2 font-medium">Peace and Afrova</div>
-            <div className="font-serif text-3xl text-[#1B4D3E]">Travel Itinerary</div>
+            <div className="font-serif text-3xl text-[#4B2A48]">Travel Itinerary</div>
           </div>
           
           {/* CLIENT CO-BRANDING IN PRINT */}
@@ -182,13 +182,13 @@ function ItineraryContent() {
                 {/* Using standard img tag to ensure it renders perfectly on PDF print exports */}
                 <img src={booking.client_logo_url} alt="Client Logo" className="h-10 w-auto object-contain mb-2 print:max-h-12" />
                 {booking.client_brand_name && (
-                  <div className="font-medium text-[#1B4D3E] text-sm">{booking.client_brand_name}</div>
+                  <div className="font-medium text-[#4B2A48] text-sm">{booking.client_brand_name}</div>
                 )}
               </>
             ) : (
               <>
                 <div className="text-xs tracking-widest uppercase text-gray-500">Booking Reference</div>
-                <div className="font-medium text-[#1B4D3E] text-xl">{booking.booking_ref}</div>
+                <div className="font-medium text-[#4B2A48] text-xl">{booking.booking_ref}</div>
               </>
             )}
           </div>
@@ -196,26 +196,26 @@ function ItineraryContent() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8 bg-[#FAF7F0] p-6 border border-[#E5DFD3] print:bg-white print:border-gray-300">
           <div>
-            <div className="text-xs tracking-widest uppercase text-[#3D8B8B] mb-1 font-medium">Guest</div>
-            <div className="font-medium text-[#1B4D3E]">{booking.customer_name}</div>
+            <div className="text-xs tracking-widest uppercase text-[#A3502F] mb-1 font-medium">Guest</div>
+            <div className="font-medium text-[#4B2A48]">{booking.customer_name}</div>
           </div>
           <div>
-            <div className="text-xs tracking-widest uppercase text-[#3D8B8B] mb-1 font-medium">Arrival Date</div>
-            <div className="font-medium text-[#1B4D3E]">{booking.travel_start}</div>
+            <div className="text-xs tracking-widest uppercase text-[#A3502F] mb-1 font-medium">Arrival Date</div>
+            <div className="font-medium text-[#4B2A48]">{booking.travel_start}</div>
           </div>
           <div>
-            <div className="text-xs tracking-widest uppercase text-[#3D8B8B] mb-1 font-medium">Hotel</div>
-            <div className="font-medium text-[#1B4D3E]">{hotelDetails}</div>
+            <div className="text-xs tracking-widest uppercase text-[#A3502F] mb-1 font-medium">Hotel</div>
+            <div className="font-medium text-[#4B2A48]">{hotelDetails}</div>
           </div>
           <div>
-            <div className="text-xs tracking-widest uppercase text-[#3D8B8B] mb-1 font-medium">Pax</div>
-            <div className="font-medium text-[#1B4D3E]">{items[0]?.pax || 1} Persons</div>
+            <div className="text-xs tracking-widest uppercase text-[#A3502F] mb-1 font-medium">Pax</div>
+            <div className="font-medium text-[#4B2A48]">{items[0]?.pax || 1} Persons</div>
           </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 mb-10 break-inside-avoid">
           {weather && (
-            <div className="bg-[#1B4D3E] text-white p-6 flex items-center justify-between print:bg-white print:text-black print:border print:border-gray-300">
+            <div className="bg-[#4B2A48] text-white p-6 flex items-center justify-between print:bg-white print:text-black print:border print:border-gray-300">
               <div>
                 <div className="text-xs tracking-widest uppercase text-[#C9A961] mb-1 font-medium">{enquiry?.destination || 'Mauritius'} Weather</div>
                 <div className="text-2xl font-serif">{Math.round(weather.temp)}°C · {weather.main}</div>
@@ -227,15 +227,15 @@ function ItineraryContent() {
 
           {primaryTransfer && (
             <div className="bg-white border border-[#C9A961] p-6 relative overflow-hidden print:border-gray-300 break-inside-avoid">
-              <div className="text-xs tracking-widest uppercase text-[#1B4D3E] mb-1 font-medium flex items-center gap-2">
+              <div className="text-xs tracking-widest uppercase text-[#4B2A48] mb-1 font-medium flex items-center gap-2">
                 <Car size={14} /> Your Private Chauffeur
               </div>
               
               {isDriverUnlocked ? (
                 <>
-                  <div className="font-serif text-xl text-[#1B4D3E] mb-2">{primaryTransfer.driver_name || 'Assigned Driver'}</div>
+                  <div className="font-serif text-xl text-[#4B2A48] mb-2">{primaryTransfer.driver_name || 'Assigned Driver'}</div>
                   <div className="flex justify-between items-center text-sm text-gray-600 mb-4">
-                    <span>Plate: <strong className="text-[#1B4D3E]">{primaryTransfer.vehicle_plate || 'TBC'}</strong></span>
+                    <span>Plate: <strong className="text-[#4B2A48]">{primaryTransfer.vehicle_plate || 'TBC'}</strong></span>
                   </div>
                   {primaryTransfer.driver_phone && (
                     <a href={`https://wa.me/${primaryTransfer.driver_phone.replace(/\s+/g, '')}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-green-600 text-white py-2 text-xs uppercase tracking-widest hover:bg-green-700 transition print:hidden">
@@ -254,7 +254,7 @@ function ItineraryContent() {
         </div>
 
         <div className="mb-10 print:hidden">
-          <div className="text-xs tracking-widest uppercase text-[#1B4D3E] mb-2 font-medium flex items-center gap-2">
+          <div className="text-xs tracking-widest uppercase text-[#4B2A48] mb-2 font-medium flex items-center gap-2">
             <MapPin size={14} /> Your Route from SSR Airport
           </div>
           <iframe width="100%" height="250" style={{ border: 0 }} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" src={mapUrl}></iframe>
@@ -264,7 +264,7 @@ function ItineraryContent() {
         <div className="space-y-8">
           <div className="flex items-center gap-3 border-b border-[#E5DFD3] pb-2 break-inside-avoid">
             <Compass className="text-[#C9A961]" size={20} />
-            <h2 className="font-serif text-2xl text-[#1B4D3E]">Your Private Arrangements</h2>
+            <h2 className="font-serif text-2xl text-[#4B2A48]">Your Private Arrangements</h2>
           </div>
           
           {items.map((item: any, index: number) => {
@@ -273,7 +273,7 @@ function ItineraryContent() {
               <div key={item.id} className="relative print-card pl-6 border-l-2 border-[#C9A961] flex flex-col md:flex-row gap-6 justify-between items-start md:items-center break-inside-avoid">
                 <div className="flex-1">
                   <div className="text-xs tracking-widest uppercase text-gray-400 mb-1">Day {index + 1} / Service</div>
-                  <h3 className="font-serif text-xl text-[#1B4D3E] mb-3">{item.description}</h3>
+                  <h3 className="font-serif text-xl text-[#4B2A48] mb-3">{item.description}</h3>
                   
                   {savedBooking ? (
                     <span className="flex items-center gap-1.5 text-xs font-medium text-green-700 bg-green-50 px-3 py-1.5 border border-green-200 print:bg-white print:border-gray-300 print:text-black">
@@ -303,32 +303,32 @@ function ItineraryContent() {
             <div className="flex justify-center mb-2">
               <Sparkles className="text-[#C9A961]" size={28} />
             </div>
-            <h3 className="font-serif text-2xl text-[#1B4D3E]">Enhance Your Experience</h3>
+            <h3 className="font-serif text-2xl text-[#4B2A48]">Enhance Your Experience</h3>
             <p className="text-sm text-gray-500 mt-1">Need something extra? Our team is ready to help.</p>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <button onClick={() => { setRequestCategory('Private Chauffeur'); setShowRequestModal(true); }} className="bg-white border border-[#E5DFD3] p-4 text-center hover:border-[#C9A961] hover:shadow-md transition group">
               <Car className="mx-auto text-[#C9A961] mb-3 group-hover:scale-110 transition" size={24} />
-              <span className="text-xs font-bold text-[#1B4D3E] uppercase tracking-wider block">Private Chauffeur</span>
+              <span className="text-xs font-bold text-[#4B2A48] uppercase tracking-wider block">Private Chauffeur</span>
             </button>
             <button onClick={() => { setRequestCategory('Excursions & Tours'); setShowRequestModal(true); }} className="bg-white border border-[#E5DFD3] p-4 text-center hover:border-[#C9A961] hover:shadow-md transition group">
               <Compass className="mx-auto text-[#C9A961] mb-3 group-hover:scale-110 transition" size={24} />
-              <span className="text-xs font-bold text-[#1B4D3E] uppercase tracking-wider block">Excursions</span>
+              <span className="text-xs font-bold text-[#4B2A48] uppercase tracking-wider block">Excursions</span>
             </button>
             <button onClick={() => { setRequestCategory('Restaurant Booking'); setShowRequestModal(true); }} className="bg-white border border-[#E5DFD3] p-4 text-center hover:border-[#C9A961] hover:shadow-md transition group">
               <Utensils className="mx-auto text-[#C9A961] mb-3 group-hover:scale-110 transition" size={24} />
-              <span className="text-xs font-bold text-[#1B4D3E] uppercase tracking-wider block">Fine Dining</span>
+              <span className="text-xs font-bold text-[#4B2A48] uppercase tracking-wider block">Fine Dining</span>
             </button>
             <button onClick={() => { setRequestCategory('Special Occasion'); setShowRequestModal(true); }} className="bg-white border border-[#E5DFD3] p-4 text-center hover:border-[#C9A961] hover:shadow-md transition group">
               <PartyPopper className="mx-auto text-[#C9A961] mb-3 group-hover:scale-110 transition" size={24} />
-              <span className="text-xs font-bold text-[#1B4D3E] uppercase tracking-wider block">Special Event</span>
+              <span className="text-xs font-bold text-[#4B2A48] uppercase tracking-wider block">Special Event</span>
             </button>
           </div>
         </div>
 
         {/* CONCIERGE BOX */}
-        <div className="mt-12 bg-[#1B4D3E] p-6 text-white text-center print:bg-white print:text-black print:border print:border-gray-300 break-inside-avoid">
+        <div className="mt-12 bg-[#4B2A48] p-6 text-white text-center print:bg-white print:text-black print:border print:border-gray-300 break-inside-avoid">
           <h4 className="font-serif text-xl mb-2">Your Dedicated Concierge</h4>
           <p className="text-sm text-ivory/70 print:text-gray-600 mb-4">Should you require any assistance, please do not hesitate to contact us.</p>
           <div className="flex flex-col md:flex-row justify-center gap-6 text-sm">
@@ -350,17 +350,17 @@ function ItineraryContent() {
             {requestSuccess ? (
               <div className="text-center py-12">
                 <CheckCircle className="mx-auto text-green-500 mb-4" size={48} />
-                <h3 className="font-serif text-2xl text-[#1B4D3E] mb-2">Request Sent!</h3>
+                <h3 className="font-serif text-2xl text-[#4B2A48] mb-2">Request Sent!</h3>
                 <p className="text-sm text-gray-600">Our concierge will review your request and get back to you with options and pricing shortly.</p>
               </div>
             ) : (
               <>
-                <h3 className="font-serif text-2xl text-[#1B4D3E] mb-2">Request: {requestCategory}</h3>
+                <h3 className="font-serif text-2xl text-[#4B2A48] mb-2">Request: {requestCategory}</h3>
                 <p className="text-sm text-gray-500 mb-6">Tell us a little more about what you need.</p>
                 
                 <form onSubmit={handleRequestSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-xs tracking-widest uppercase text-[#1B4D3E] mb-1 font-medium">Details</label>
+                    <label className="block text-xs tracking-widest uppercase text-[#4B2A48] mb-1 font-medium">Details</label>
                     <textarea 
                       required 
                       value={requestDetails} 
@@ -373,7 +373,7 @@ function ItineraryContent() {
                   <button 
                     type="submit" 
                     disabled={isSubmitting} 
-                    className="w-full bg-[#1B4D3E] text-white py-3 text-xs uppercase tracking-widest font-bold hover:bg-[#C9A961] hover:text-[#1B4D3E] transition disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="w-full bg-[#4B2A48] text-white py-3 text-xs uppercase tracking-widest font-bold hover:bg-[#C9A961] hover:text-[#4B2A48] transition disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? 'Sending Request...' : 'Send Request'} <Send size={14} />
                   </button>

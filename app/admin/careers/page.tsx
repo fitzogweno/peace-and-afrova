@@ -65,14 +65,14 @@ export default function AdminCareers() {
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex items-center gap-3">
-        <h1 className="font-serif text-4xl text-[#1B4D3E]">Careers</h1>
+        <h1 className="font-serif text-4xl text-[#4B2A48]">Careers</h1>
         <span className="bg-orange-100 text-orange-700 font-bold px-3 py-1 rounded-full text-sm">{counts.New} new</span>
       </div>
 
       <div className="flex flex-wrap gap-2 items-center">
         {['All', ...STATUSES].map((s) => (
           <button key={s} onClick={() => setFilter(s)}
-            className={`px-3 py-1.5 text-xs uppercase tracking-widest border transition ${filter === s ? 'bg-[#1B4D3E] text-white border-[#1B4D3E]' : 'bg-white text-[#1B4D3E] border-[#E5DFD3] hover:border-[#C9A961]'}`}>
+            className={`px-3 py-1.5 text-xs uppercase tracking-widest border transition ${filter === s ? 'bg-[#4B2A48] text-white border-[#4B2A48]' : 'bg-white text-[#4B2A48] border-[#E5DFD3] hover:border-[#C9A961]'}`}>
             {s} {counts[s] ?? 0}
           </button>
         ))}
@@ -95,7 +95,7 @@ export default function AdminCareers() {
             <div key={a.id} className="bg-white border border-[#E5DFD3] shadow-sm">
               <button onClick={() => setOpen(open === a.id ? null : a.id)} className="w-full text-left p-5 flex flex-wrap items-center gap-3 justify-between">
                 <div>
-                  <div className="font-serif text-xl text-[#1B4D3E]">{a.full_name}</div>
+                  <div className="font-serif text-xl text-[#4B2A48]">{a.full_name}</div>
                   <div className="text-xs uppercase tracking-widest text-gray-500 flex items-center gap-2 mt-1">
                     <Briefcase size={12} /> {a.job_title} <span>·</span> {new Date(a.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </div>
@@ -109,28 +109,28 @@ export default function AdminCareers() {
               {open === a.id && (
                 <div className="border-t border-[#E5DFD3] p-5 space-y-4 text-sm">
                   <div className="flex flex-wrap gap-6">
-                    <a href={`mailto:${a.email}`} className="flex items-center gap-2 hover:text-[#1B4D3E]"><Mail size={14} className="text-[#C9A961]" /> {a.email}</a>
-                    <a href={`tel:${a.phone}`} className="flex items-center gap-2 hover:text-[#1B4D3E]"><Phone size={14} className="text-[#C9A961]" /> {a.phone}</a>
+                    <a href={`mailto:${a.email}`} className="flex items-center gap-2 hover:text-[#4B2A48]"><Mail size={14} className="text-[#C9A961]" /> {a.email}</a>
+                    <a href={`tel:${a.phone}`} className="flex items-center gap-2 hover:text-[#4B2A48]"><Phone size={14} className="text-[#C9A961]" /> {a.phone}</a>
                     {a.has_cv && (
-                      <button onClick={() => openCv(a.id)} disabled={busy === a.id} className="flex items-center gap-2 text-[#1B4D3E] font-medium underline disabled:opacity-50">
+                      <button onClick={() => openCv(a.id)} disabled={busy === a.id} className="flex items-center gap-2 text-[#4B2A48] font-medium underline disabled:opacity-50">
                         <FileText size={14} className="text-[#C9A961]" /> Open CV
                       </button>
                     )}
                   </div>
                   <div>
-                    <h4 className="font-bold text-[#1B4D3E] uppercase tracking-widest text-[10px] mb-1">Cover letter</h4>
+                    <h4 className="font-bold text-[#4B2A48] uppercase tracking-widest text-[10px] mb-1">Cover letter</h4>
                     <p className="whitespace-pre-wrap text-[#4A4A4A] leading-relaxed">{a.cover_letter}</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {STATUSES.map((s) => (
                       <button key={s} disabled={busy === a.id || a.status === s} onClick={() => patch(a.id, { status: s })}
-                        className={`px-3 py-1.5 text-xs uppercase tracking-widest border transition disabled:opacity-100 ${a.status === s ? 'bg-[#1B4D3E] text-white border-[#1B4D3E]' : 'bg-white text-[#1B4D3E] border-[#E5DFD3] hover:border-[#C9A961]'}`}>
+                        className={`px-3 py-1.5 text-xs uppercase tracking-widest border transition disabled:opacity-100 ${a.status === s ? 'bg-[#4B2A48] text-white border-[#4B2A48]' : 'bg-white text-[#4B2A48] border-[#E5DFD3] hover:border-[#C9A961]'}`}>
                         {s}
                       </button>
                     ))}
                   </div>
                   <div>
-                    <h4 className="font-bold text-[#1B4D3E] uppercase tracking-widest text-[10px] mb-1">Private notes</h4>
+                    <h4 className="font-bold text-[#4B2A48] uppercase tracking-widest text-[10px] mb-1">Private notes</h4>
                     <textarea defaultValue={a.notes} rows={2} placeholder="Only visible to you"
                       onBlur={(e) => { if (e.target.value !== a.notes) patch(a.id, { notes: e.target.value }) }}
                       className="w-full border border-[#E5DFD3] p-2 text-sm focus:outline-none focus:border-[#C9A961]" />

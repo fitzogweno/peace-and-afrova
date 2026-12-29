@@ -117,7 +117,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
           {process.env.NODE_ENV !== 'production' && (
             <p className="text-xs text-gray-500 mb-4">Local note: add this email to ADMIN_EMAILS in .env.local (comma separated), then restart the dev server.</p>
           )}
-          <button onClick={handleSignOut} className="mt-2 bg-[#0E1210] text-white px-6 py-3 text-xs tracking-widest uppercase">Sign out</button>
+          <button onClick={handleSignOut} className="mt-2 bg-[#140F14] text-white px-6 py-3 text-xs tracking-widest uppercase">Sign out</button>
         </div>
       </div>
     )
@@ -128,7 +128,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
         <div className="bg-white border border-[#E5DFD3] p-8 max-w-md w-full text-center">
           <h1 className="text-2xl mb-3">Could not check your access</h1>
           <p className="text-sm text-[#4A4A4A] mb-4">This is a connection or server problem, not a refusal. Please try again.</p>
-          <button onClick={() => setAttempt((n) => n + 1)} className="bg-[#0E1210] text-white px-6 py-3 text-xs tracking-widest uppercase">Try again</button>
+          <button onClick={() => setAttempt((n) => n + 1)} className="bg-[#140F14] text-white px-6 py-3 text-xs tracking-widest uppercase">Try again</button>
         </div>
       </div>
     )
@@ -140,7 +140,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
     <>
       <div className="px-5 pt-6 pb-5 border-b border-white/10">
         <div className="adm-label !text-[#C9A961]">Admin</div>
-        <div className="text-[15px] font-semibold tracking-tight mt-1">Peace and Afrova</div>
+        <div className="flex items-center gap-2 mt-2"><img src="/brand/mark-reversed.svg" alt="" className="h-6 w-auto" /><span className="text-[15px] font-semibold tracking-tight">Peace and Afrova</span></div>
       </div>
       <button onClick={() => setPaletteOpen(true)} className="mx-4 mt-4 flex items-center gap-2 border border-white/15 px-3 py-2 text-xs text-white/60 hover:text-white hover:border-white/40 transition" aria-label="Open command palette">
         <Search size={14} /> <span className="flex-1 text-left">Search or jump to</span> <span className="adm-kbd">Ctrl K</span>
@@ -171,12 +171,12 @@ function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="adm adm-canvas min-h-screen flex font-sans">
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex w-60 shrink-0 bg-[#090C0B] text-white flex-col fixed inset-y-0 left-0 print:hidden z-30">{sidebar}</aside>
+      <aside className="hidden md:flex w-60 shrink-0 bg-[#0D090D] text-white flex-col fixed inset-y-0 left-0 print:hidden z-30">{sidebar}</aside>
       {/* Mobile drawer */}
       {menuOpen && (
         <div className="md:hidden fixed inset-0 z-40 print:hidden" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="absolute inset-0 bg-black/60" onClick={() => setMenuOpen(false)} />
-          <aside onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setMenuOpen(false) }} className="absolute inset-y-0 left-0 w-72 bg-[#090C0B] text-white flex flex-col">{sidebar}</aside>
+          <aside onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setMenuOpen(false) }} className="absolute inset-y-0 left-0 w-72 bg-[#0D090D] text-white flex flex-col">{sidebar}</aside>
         </div>
       )}
 
@@ -185,11 +185,11 @@ function AdminShell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-20 h-12 bg-[#F7F6F2]/90 backdrop-blur border-b border-[#E3E1D9] flex items-center gap-4 px-4 md:px-10 print:hidden">
           <button className="md:hidden p-1 -ml-1" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
           <nav className="adm-label flex items-center gap-2 min-w-0" aria-label="Breadcrumb">
-            <span>{current?.group || 'Admin'}</span><span aria-hidden>/</span><span className="!text-[#0E1210] truncate">{crumb}</span>
+            <span>{current?.group || 'Admin'}</span><span aria-hidden>/</span><span className="!text-[#140F14] truncate">{crumb}</span>
           </nav>
           <div className="flex-1" />
-          <span className="adm-label hidden sm:inline" title="Mauritius time">MUT <span className="adm-num !text-[#0E1210] text-xs tracking-normal">{clock || '--:--'}</span></span>
-          <button onClick={() => setPaletteOpen(true)} className="hidden sm:flex items-center gap-2 border border-[#E3E1D9] bg-white px-2.5 py-1 text-xs text-[#6B6F6A] hover:border-[#0E1210] transition"><Search size={13} /> Jump to <span className="adm-kbd">/</span></button>
+          <span className="adm-label hidden sm:inline" title="Mauritius time">MUT <span className="adm-num !text-[#140F14] text-xs tracking-normal">{clock || '--:--'}</span></span>
+          <button onClick={() => setPaletteOpen(true)} className="hidden sm:flex items-center gap-2 border border-[#E3E1D9] bg-white px-2.5 py-1 text-xs text-[#6B6F6A] hover:border-[#140F14] transition"><Search size={13} /> Jump to <span className="adm-kbd">/</span></button>
           <button onClick={() => setPaletteOpen(true)} className="sm:hidden p-1" aria-label="Search"><Search size={18} /></button>
         </header>
 
@@ -207,7 +207,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
               {current.tabs.map((t) => {
                 const on = pathname === t.href || pathname.startsWith(t.href + '/')
                 return (
-                  <Link key={t.href} href={t.href} role="tab" aria-selected={on} className={`-mb-px pb-2.5 text-[13px] border-b-2 transition ${on ? 'border-[#0E1210] text-[#0E1210] font-medium' : 'border-transparent text-[#6B6F6A] hover:text-[#0E1210]'}`}>{t.label}</Link>
+                  <Link key={t.href} href={t.href} role="tab" aria-selected={on} className={`-mb-px pb-2.5 text-[13px] border-b-2 transition ${on ? 'border-[#140F14] text-[#140F14] font-medium' : 'border-transparent text-[#6B6F6A] hover:text-[#140F14]'}`}>{t.label}</Link>
                 )
               })}
             </div>
@@ -242,7 +242,7 @@ function CommandPalette({ onClose, onSignOut }: { onClose: () => void; onSignOut
   return (
     <div className="adm fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 print:hidden" role="dialog" aria-modal="true" aria-label="Command palette">
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
-      <div className="relative w-full max-w-lg bg-white border border-[#0E1210] shadow-2xl">
+      <div className="relative w-full max-w-lg bg-white border border-[#140F14] shadow-2xl">
         <div className="flex items-center gap-3 px-4 border-b border-[#E3E1D9]">
           <Search size={16} className="text-[#6B6F6A]" />
           <input autoFocus value={q} onChange={(e) => { setQ(e.target.value); setI(0) }} aria-label="Search screens and actions" placeholder="Jump to a screen or action"
@@ -259,7 +259,7 @@ function CommandPalette({ onClose, onSignOut }: { onClose: () => void; onSignOut
           {shown.map((c, n) => (
             <li key={c.label} role="option" aria-selected={n === i}>
               <button onMouseEnter={() => setI(n)} onClick={() => go(c)} className={`w-full text-left px-4 py-2.5 flex items-center gap-3 ${n === i ? 'bg-[#F1F0EA]' : ''}`}>
-                <span className="flex-1 min-w-0"><span className="block text-sm text-[#0E1210]">{c.label}</span><span className="block text-xs text-[#6B6F6A] truncate">{c.hint}</span></span>
+                <span className="flex-1 min-w-0"><span className="block text-sm text-[#140F14]">{c.label}</span><span className="block text-xs text-[#6B6F6A] truncate">{c.hint}</span></span>
                 {c.keys && <span className="adm-kbd">{c.keys}</span>}
               </button>
             </li>

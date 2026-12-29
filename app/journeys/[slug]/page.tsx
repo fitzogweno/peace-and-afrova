@@ -66,8 +66,8 @@ function JourneyContent() {
   if (!journey) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#F5F0E6]">
-        <h1 className="font-serif text-4xl text-[#1B4D3E] mb-4">Journey not found.</h1>
-        <Link href="/journeys" className="text-[#C9A961] hover:text-[#1B4D3E] underline uppercase tracking-widest text-xs font-bold">
+        <h1 className="font-serif text-4xl text-[#4B2A48] mb-4">Journey not found.</h1>
+        <Link href="/journeys" className="text-[#C9A961] hover:text-[#4B2A48] underline uppercase tracking-widest text-xs font-bold">
           Return to all journeys
         </Link>
       </div>
@@ -90,14 +90,14 @@ function JourneyContent() {
           <Link href="/journeys" className="inline-flex items-center gap-2 text-xs tracking-widest uppercase text-white hover:text-[#C9A961] transition-colors bg-black/40 px-4 py-2 backdrop-blur-sm rounded-sm border border-white/10">
             <ArrowLeft size={16} /> All Journeys
           </Link>
-          <Image src="/logo-light.png" alt="Logo" width={120} height={30} className="h-8 w-auto object-contain hidden md:block opacity-80" />
+          <Image src="/brand/horizontal-white.svg" alt="Peace and Afrova" width={130} height={32} className="h-8 w-auto object-contain hidden md:block opacity-90" />
         </div>
       </nav>
 
       {/* HERO */}
       <section className="relative h-[60vh] md:h-[85vh] flex items-center justify-center overflow-hidden">
         <Image src={journey.image} alt={journey.title} fill className="object-cover" priority />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#F5F0E6] via-[#1B4D3E]/50 to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#F5F0E6] via-[#4B2A48]/50 to-black/40" />
         
         <div className="relative z-10 text-center text-white px-6 mt-20 max-w-4xl mx-auto">
           <div className="flex items-center justify-center gap-4 text-xs tracking-[0.3em] uppercase text-[#C9A961] mb-6 font-bold">
@@ -119,7 +119,7 @@ function JourneyContent() {
               &quot;{journey.desc}&quot;
             </p>
 
-            <h2 className="font-serif text-3xl text-[#1B4D3E] mb-10 border-b border-[#E5DFD3] pb-4">Suggested Itinerary</h2>
+            <h2 className="font-serif text-3xl text-[#4B2A48] mb-10 border-b border-[#E5DFD3] pb-4">Suggested Itinerary</h2>
             <div className="space-y-10">
               {journey.itinerary.map((item: any, index: number) => (
                 <div key={index} className="flex flex-col md:flex-row gap-4 md:gap-8">
@@ -127,7 +127,7 @@ function JourneyContent() {
                     {item.day}
                   </div>
                   <div>
-                    <h3 className="font-bold text-[#1B4D3E] text-lg mb-2">{item.title}</h3>
+                    <h3 className="font-bold text-[#4B2A48] text-lg mb-2">{item.title}</h3>
                     <p className="text-[#4A4A4A] font-light leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
@@ -139,16 +139,16 @@ function JourneyContent() {
         {/* RIGHT: STICKY SIDEBAR */}
         <div className="md:col-span-1">
           <div className="bg-white p-8 border border-[#E5DFD3] shadow-xl sticky top-8 rounded-sm">
-            <h3 className="font-serif text-2xl text-[#1B4D3E] mb-6">What&apos;s Included</h3>
+            <h3 className="font-serif text-2xl text-[#4B2A48] mb-6">What&apos;s Included</h3>
             <ul className="space-y-4 mb-8">
               {journey.included.map((item: string, i: number) => (
                 <li key={i} className="flex items-start gap-3 text-sm text-[#4A4A4A] font-light">
-                  <CheckCircle size={18} className="text-[#3D8B8B] shrink-0 mt-0.5" /> {item}
+                  <CheckCircle size={18} className="text-[#A3502F] shrink-0 mt-0.5" /> {item}
                 </li>
               ))}
             </ul>
 
-            <h3 className="font-serif text-xl text-[#1B4D3E] mb-4">Not Included</h3>
+            <h3 className="font-serif text-xl text-[#4B2A48] mb-4">Not Included</h3>
             <ul className="space-y-3 mb-8 border-b border-[#E5DFD3] pb-8">
               {journey.excluded.map((item: string, i: number) => (
                 <li key={i} className="flex items-start gap-3 text-sm text-[#777777] font-light">
@@ -159,7 +159,7 @@ function JourneyContent() {
 
             <Link
               href={`/bespoke?${enquiryParams}`}
-              className="block w-full text-center bg-[#1B4D3E] text-white px-6 py-4 text-xs tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#1B4D3E] transition-colors shadow-md"
+              className="block w-full text-center bg-[#4B2A48] text-white px-6 py-4 text-xs tracking-widest uppercase font-bold hover:bg-[#C9A961] hover:text-[#4B2A48] transition-colors shadow-md"
             >
               Start Planning <ArrowRight size={14} className="inline ml-2" />
             </Link>
@@ -173,7 +173,7 @@ function JourneyContent() {
       {/* CROSS-SELL SECTION */}
       <section className="mt-24 py-16 bg-white border-t border-[#E5DFD3]">
         <div className="max-w-6xl mx-auto px-6">
-          <h2 className="font-serif text-3xl text-[#1B4D3E] text-center mb-12">You may also like</h2>
+          <h2 className="font-serif text-3xl text-[#4B2A48] text-center mb-12">You may also like</h2>
           <div className="grid md:grid-cols-2 gap-8">
             {Object.keys(journeyData).filter(k => k !== slug).map((key) => {
               const j = journeyData[key]
@@ -184,7 +184,7 @@ function JourneyContent() {
                   </div>
                   <div>
                     <div className="text-[10px] uppercase tracking-widest text-[#C9A961] font-bold mb-1">{j.duration} · {j.destination}</div>
-                    <h3 className="font-serif text-xl text-[#1B4D3E] group-hover:text-[#C9A961] transition">{j.title}</h3>
+                    <h3 className="font-serif text-xl text-[#4B2A48] group-hover:text-[#C9A961] transition">{j.title}</h3>
                   </div>
                 </Link>
               )
@@ -202,7 +202,7 @@ export default function JourneyDetailPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-[#F5F0E6] flex items-center justify-center">
-        <div className="text-[#1B4D3E] animate-pulse font-serif text-2xl">Loading Journey...</div>
+        <div className="text-[#4B2A48] animate-pulse font-serif text-2xl">Loading Journey...</div>
       </div>
     }>
       <JourneyContent />

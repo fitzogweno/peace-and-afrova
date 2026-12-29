@@ -56,7 +56,7 @@ export async function POST(req: Request) {
           preheader: 'Your application to the Peace and Afrova Partner Network has been approved.',
           heading: 'Application approved',
           bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(application.contact_name)},</p>
-            <p style="margin:0 0 14px 0;">We are pleased to welcome <strong style="color:#1B4D3E;">${esc(application.company_name)}</strong> to the Peace and Afrova Partner Network. Your application reference <strong>${esc(application.application_reference)}</strong> has been approved.</p>
+            <p style="margin:0 0 14px 0;">We are pleased to welcome <strong style="color:#4B2A48;">${esc(application.company_name)}</strong> to the Peace and Afrova Partner Network. Your application reference <strong>${esc(application.application_reference)}</strong> has been approved.</p>
             <p style="margin:0;">In the coming days you will receive a secure invitation link to your Partner Portal, where you can manage your services and availability and receive service requests.</p>`,
           showSafetyBox: true,
         }),

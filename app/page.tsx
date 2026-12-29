@@ -106,11 +106,11 @@ export default function Home() {
           
           <Link href="/" className="flex items-center" aria-label="Peace and Afrova Home">
             <Image 
-              src="/logo-light.png" 
+              src="/brand/horizontal-white.svg" 
               alt="Peace and Afrova" 
               width={220} 
-              height={60} 
-              className="w-auto h-12 md:h-16 object-contain" 
+              height={54} 
+              className="w-auto h-12 md:h-14 object-contain" 
               priority
             />
           </Link>
@@ -136,14 +136,14 @@ export default function Home() {
           </video>
           <div className="hidden motion-reduce:block absolute inset-0 bg-[url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=2000')] bg-cover bg-center" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1B4D3E]/70 via-[#1B4D3E]/40 to-[#1B4D3E]/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#4B2A48]/70 via-[#4B2A48]/40 to-[#4B2A48]/80" />
 
         <div className="relative z-10 text-center text-white px-6 max-w-4xl mt-12">
           <div className="text-xs tracking-[0.3em] uppercase text-[#C9A961] mb-6 font-bold">Private Island Experiences · Thoughtfully Curated</div>
           <h1 className="font-serif text-5xl md:text-7xl mb-8 leading-tight">The Indian Ocean,<br/>on your own terms.</h1>
           <p className="text-lg md:text-xl opacity-90 max-w-2xl mx-auto mb-12 font-light leading-relaxed">Discover Mauritius, Seychelles, Reunion Island, and Rodrigues through exceptional private experiences, thoughtfully designed around you.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/experiences" className="bg-[#C9A961] text-[#1B4D3E] px-8 py-4 text-xs tracking-widest uppercase font-bold hover:bg-white transition">Explore Experiences</Link>
+            <Link href="/experiences" className="bg-[#C9A961] text-[#4B2A48] px-8 py-4 text-xs tracking-widest uppercase font-bold hover:bg-white transition">Explore Experiences</Link>
             <Link href="/bespoke" className="border border-white text-white px-8 py-4 text-xs tracking-widest uppercase font-bold hover:bg-white/10 transition">Plan Bespoke Travel</Link>
           </div>
         </div>
@@ -153,7 +153,7 @@ export default function Home() {
       <section className="py-32 px-6 bg-[#F5F0E6]">
         <div className="max-w-3xl mx-auto text-center">
           <div className="text-[10px] tracking-[0.3em] uppercase text-[#777777] mb-6 font-bold">Our Approach</div>
-          <h2 className="font-serif text-4xl md:text-5xl text-[#1B4D3E] mb-8 leading-tight">Your islands. Your pace.</h2>
+          <h2 className="font-serif text-4xl md:text-5xl text-[#4B2A48] mb-8 leading-tight">Your islands. Your pace.</h2>
           <div className="w-16 h-px bg-[#C9A961] mx-auto mb-8" />
           <p className="text-lg text-[#4A4A4A] leading-relaxed font-light">Every journey begins with what matters to you. Tell us what you love, and we will coordinate the right experiences through our network of trusted local partners across the Indian Ocean — with the precision of Swiss hospitality and the warmth of island soil.</p>
         </div>
@@ -164,7 +164,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <div className="text-[10px] tracking-[0.3em] uppercase text-[#C9A961] mb-4 font-bold">The Signature Journeys</div>
-            <h2 className="font-serif text-4xl text-[#1B4D3E] mb-4">Curated inspirations. Entirely your own.</h2>
+            <h2 className="font-serif text-4xl text-[#4B2A48] mb-4">Curated inspirations. Entirely your own.</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {JOURNEYS.map((journey) => {
@@ -179,13 +179,13 @@ export default function Home() {
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover group-hover:scale-105 transition duration-700" 
                     />
-                    <div className="absolute top-4 left-4 bg-[#1B4D3E] text-[#C9A961] px-3 py-1 text-[10px] font-bold uppercase tracking-widest z-10">{journey.tag}</div>
+                    <div className="absolute top-4 left-4 bg-[#4B2A48] text-[#C9A961] px-3 py-1 text-[10px] font-bold uppercase tracking-widest z-10">{journey.tag}</div>
                   </div>
                   <div className="flex-1 flex flex-col">
                     <div className="flex justify-between items-center text-[10px] tracking-widest uppercase text-[#777777] font-bold mb-2"><span>{journey.destination}</span><span>{journey.duration}</span></div>
-                    <h3 className="font-serif text-2xl text-[#1B4D3E] mb-3">{journey.title}</h3>
+                    <h3 className="font-serif text-2xl text-[#4B2A48] mb-3">{journey.title}</h3>
                     <p className="text-sm text-[#777777] font-light leading-relaxed mb-6 flex-1">A thoughtfully designed journey combining luxury stays, private experiences, and seamless coordination.</p>
-                    <Link href={`/bespoke?${params}`} className="inline-flex items-center gap-2 text-xs tracking-widest uppercase text-[#1B4D3E] font-bold border-b border-[#C9A961] pb-1 self-start hover:text-[#C9A961] transition">Design this journey <ArrowRight size={14} /></Link>
+                    <Link href={`/bespoke?${params}`} className="inline-flex items-center gap-2 text-xs tracking-widest uppercase text-[#4B2A48] font-bold border-b border-[#C9A961] pb-1 self-start hover:text-[#C9A961] transition">Design this journey <ArrowRight size={14} /></Link>
                   </div>
                 </article>
               )
@@ -193,7 +193,7 @@ export default function Home() {
           </div>
 
           <div className="mt-16 text-center">
-            <Link href="/journeys" className="inline-block border border-[#1B4D3E] text-[#1B4D3E] px-10 py-4 text-xs tracking-widest uppercase font-bold hover:bg-[#1B4D3E] hover:text-white transition duration-300">
+            <Link href="/journeys" className="inline-block border border-[#4B2A48] text-[#4B2A48] px-10 py-4 text-xs tracking-widest uppercase font-bold hover:bg-[#4B2A48] hover:text-white transition duration-300">
               View All Signature Journeys
             </Link>
           </div>
@@ -205,7 +205,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <div className="text-[10px] tracking-[0.3em] uppercase text-[#C9A961] mb-4 font-bold">Across the Indian Ocean</div>
-            <h2 className="font-serif text-4xl text-[#1B4D3E] mb-4">Iconic Experiences</h2>
+            <h2 className="font-serif text-4xl text-[#4B2A48] mb-4">Iconic Experiences</h2>
             <p className="text-[#777777] font-light max-w-2xl mx-auto">One unforgettable highlight from each of our four destinations. Hover or tap to explore.</p>
           </div>
 
@@ -233,7 +233,7 @@ export default function Home() {
                 </div>
 
                 {/* Hover State: Glassmorphism Overlay */}
-                <div className="absolute inset-0 bg-[#1B4D3E]/90 backdrop-blur-[8px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-500 flex flex-col items-center justify-center p-6 text-center">
+                <div className="absolute inset-0 bg-[#4B2A48]/90 backdrop-blur-[8px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-500 flex flex-col items-center justify-center p-6 text-center">
                   
                   <h3 className="font-serif text-2xl text-[#C9A961] mb-1 transform translate-y-8 group-hover:translate-y-0 group-focus-within:translate-y-0 transition-all duration-500 delay-100">
                     {exp.title}
@@ -249,7 +249,7 @@ export default function Home() {
                   </p>
 
                   <div className="transform translate-y-8 group-hover:translate-y-0 group-focus-within:translate-y-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-500 delay-300">
-                    <Link href="/experiences" className="text-[10px] uppercase tracking-widest text-[#C9A961] border border-[#C9A961] px-6 py-2 hover:bg-[#C9A961] hover:text-[#1B4D3E] transition-colors flex items-center gap-2">
+                    <Link href="/experiences" className="text-[10px] uppercase tracking-widest text-[#C9A961] border border-[#C9A961] px-6 py-2 hover:bg-[#C9A961] hover:text-[#4B2A48] transition-colors flex items-center gap-2">
                       Discover <ArrowRight size={12} />
                     </Link>
                   </div>
@@ -263,7 +263,7 @@ export default function Home() {
       {/* INCLUSIVE JOURNEYS */}
       <section className="py-24 px-6 bg-white border-y border-[#E5DFD3]">
         <div className="max-w-5xl mx-auto">
-          <div className="bg-[#1B4D3E] text-white overflow-hidden shadow-2xl flex flex-col md:flex-row">
+          <div className="bg-[#4B2A48] text-white overflow-hidden shadow-2xl flex flex-col md:flex-row">
             <div className="md:w-1/2 relative min-h-[400px]">
               <Image 
                 src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=1200&q=80" 
@@ -280,7 +280,7 @@ export default function Home() {
               <h2 className="font-serif text-3xl md:text-4xl mb-6 leading-tight">The world belongs to everyone.</h2>
               <p className="text-white/80 font-light leading-relaxed mb-6 text-sm md:text-base">We believe extraordinary travel should be accessible to all. From carefully selected accommodation to thoughtfully arranged experiences, we design journeys around individual needs, preferences and comfort.</p>
               <p className="font-serif italic text-xl text-[#C9A961] mb-10">Travel differently. Experience everything.</p>
-              <Link href="/bespoke?journey_type=Inclusive" className="inline-block border border-[#C9A961] text-[#C9A961] px-8 py-4 text-xs tracking-widest uppercase font-bold text-center hover:bg-[#C9A961] hover:text-[#1B4D3E] transition duration-300">Plan an Inclusive Journey</Link>
+              <Link href="/bespoke?journey_type=Inclusive" className="inline-block border border-[#C9A961] text-[#C9A961] px-8 py-4 text-xs tracking-widest uppercase font-bold text-center hover:bg-[#C9A961] hover:text-[#4B2A48] transition duration-300">Plan an Inclusive Journey</Link>
             </div>
           </div>
         </div>
@@ -290,13 +290,13 @@ export default function Home() {
       <section className="py-24 px-6 bg-[#F5F0E6]">
         <div className="max-w-5xl mx-auto text-center">
           <div className="text-[10px] tracking-[0.3em] uppercase text-[#C9A961] mb-6 font-bold">The Peace and Afrova Standard</div>
-          <h2 className="font-serif text-4xl md:text-5xl text-[#1B4D3E] mb-8">Excellence is in every detail.</h2>
+          <h2 className="font-serif text-4xl md:text-5xl text-[#4B2A48] mb-8">Excellence is in every detail.</h2>
           <p className="text-lg text-[#4A4A4A] font-light max-w-2xl mx-auto mb-16">From your first enquiry to your final departure, every detail matters. Our commitment is to deliver a seamless, considered and personal experience throughout your journey.</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
-            <div className="flex flex-col items-center"><Clock className="text-[#C9A961] mb-4" size={32} strokeWidth={1.5} /><h3 className="font-bold text-sm mb-2 uppercase tracking-wider text-[#1B4D3E]">Punctuality</h3><p className="text-xs text-[#777777] leading-relaxed">Carefully coordinated arrivals and transfers.</p></div>
-            <div className="flex flex-col items-center"><UserCheck className="text-[#C9A961] mb-4" size={32} strokeWidth={1.5} /><h3 className="font-bold text-sm mb-2 uppercase tracking-wider text-[#1B4D3E]">Personal Attention</h3><p className="text-xs text-[#777777] leading-relaxed">A dedicated approach to every guest.</p></div>
-            <div className="flex flex-col items-center"><ShieldCheck className="text-[#C9A961] mb-4" size={32} strokeWidth={1.5} /><h3 className="font-bold text-sm mb-2 uppercase tracking-wider text-[#1B4D3E]">Reliability</h3><p className="text-xs text-[#777777] leading-relaxed">Trusted local partners and clear communication.</p></div>
-            <div className="flex flex-col items-center"><HeartHandshake className="text-[#C9A961] mb-4" size={32} strokeWidth={1.5} /><h3 className="font-bold text-sm mb-2 uppercase tracking-wider text-[#1B4D3E]">Care</h3><p className="text-xs text-[#777777] leading-relaxed">Thoughtful attention from beginning to end.</p></div>
+            <div className="flex flex-col items-center"><Clock className="text-[#C9A961] mb-4" size={32} strokeWidth={1.5} /><h3 className="font-bold text-sm mb-2 uppercase tracking-wider text-[#4B2A48]">Punctuality</h3><p className="text-xs text-[#777777] leading-relaxed">Carefully coordinated arrivals and transfers.</p></div>
+            <div className="flex flex-col items-center"><UserCheck className="text-[#C9A961] mb-4" size={32} strokeWidth={1.5} /><h3 className="font-bold text-sm mb-2 uppercase tracking-wider text-[#4B2A48]">Personal Attention</h3><p className="text-xs text-[#777777] leading-relaxed">A dedicated approach to every guest.</p></div>
+            <div className="flex flex-col items-center"><ShieldCheck className="text-[#C9A961] mb-4" size={32} strokeWidth={1.5} /><h3 className="font-bold text-sm mb-2 uppercase tracking-wider text-[#4B2A48]">Reliability</h3><p className="text-xs text-[#777777] leading-relaxed">Trusted local partners and clear communication.</p></div>
+            <div className="flex flex-col items-center"><HeartHandshake className="text-[#C9A961] mb-4" size={32} strokeWidth={1.5} /><h3 className="font-bold text-sm mb-2 uppercase tracking-wider text-[#4B2A48]">Care</h3><p className="text-xs text-[#777777] leading-relaxed">Thoughtful attention from beginning to end.</p></div>
           </div>
           <div className="border-t border-[#E5DFD3] pt-10"><p className="font-serif italic text-2xl text-[#C9A961]">&quot;Luxury is not what we promise. It is what you experience.&quot;</p></div>
         </div>
@@ -306,7 +306,7 @@ export default function Home() {
       <section className="py-24 bg-white border-y border-[#E5DFD3] overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 text-center mb-16">
           <div className="text-[10px] tracking-[0.3em] uppercase text-[#C9A961] mb-4 font-bold">The Guest Journal</div>
-          <h2 className="font-serif text-4xl text-[#1B4D3E] mb-4">Experiences that stay with you.</h2>
+          <h2 className="font-serif text-4xl text-[#4B2A48] mb-4">Experiences that stay with you.</h2>
           <p className="text-[#777777] font-light">A collection of moments and memories shared by our guests.</p>
         </div>
         <div className="relative w-full flex overflow-x-hidden group">
@@ -316,7 +316,7 @@ export default function Home() {
                 <div className="flex gap-1 text-[#C9A961] mb-6">{[...Array(review.rating)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}</div>
                 <p className="text-[#4A4A4A] font-light leading-relaxed italic mb-8 flex-1">&quot;{review.text}&quot;</p>
                 <div className="border-t border-[#E5DFD3] pt-4">
-                  <div className="font-bold text-[#1B4D3E] text-sm">{review.name}</div>
+                  <div className="font-bold text-[#4B2A48] text-sm">{review.name}</div>
                   <div className="text-xs text-[#777777]">{review.location} · {review.occasion}</div>
                   <div className="text-[10px] text-[#C9A961] uppercase tracking-widest mt-1 font-bold flex items-center gap-1"><MapPin size={10} /> {review.destination}</div>
                 </div>
@@ -327,29 +327,29 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="py-32 px-6 bg-[#1B4D3E]">
+      <section className="py-32 px-6 bg-[#4B2A48]">
         <div className="max-w-3xl mx-auto text-center">
           <div className="text-[10px] tracking-[0.3em] uppercase text-[#C9A961] mb-6 font-bold">Begin</div>
           <h2 className="font-serif text-4xl md:text-5xl text-white mb-6">Plan something exceptional</h2>
           <div className="w-16 h-px bg-[#C9A961] mx-auto mb-8" />
           <p className="text-lg text-white/70 mb-12 font-light">Tell us about your trip, and receive a proposal tailored to your needs.</p>
-          <Link href="/bespoke" className="inline-block bg-[#C9A961] text-[#1B4D3E] px-10 py-4 text-xs tracking-widest uppercase font-bold hover:bg-white transition">Begin Your Enquiry</Link>
+          <Link href="/bespoke" className="inline-block bg-[#C9A961] text-[#4B2A48] px-10 py-4 text-xs tracking-widest uppercase font-bold hover:bg-white transition">Begin Your Enquiry</Link>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#12382D] text-white/70 py-16 px-6">
+      <footer className="bg-[#32193A] text-white/70 py-16 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-4 gap-12 mb-12">
             
             <div>
               <Link href="/" className="inline-block mb-4">
                 <Image 
-                  src="/logo-light.png" 
+                  src="/brand/horizontal-reversed.svg" 
                   alt="Peace and Afrova" 
                   width={200} 
-                  height={50} 
-                  className="w-auto h-12 object-contain" 
+                  height={49} 
+                  className="w-auto h-16 object-contain" 
                 />
               </Link>
               <p className="text-xs font-light">Curating exceptional Indian Ocean journeys with absolute precision.</p>

@@ -53,12 +53,9 @@ export default function MobileMenu() {
 
       {mounted && open && createPortal(
         <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Main menu"
-             className="fixed inset-0 z-[100] bg-[#1B4D3E] text-white flex flex-col px-8 py-6 overflow-y-auto font-sans">
+             className="fixed inset-0 z-[100] bg-[#4B2A48] text-white flex flex-col px-8 py-6 overflow-y-auto font-sans">
           <div className="flex justify-between items-center mb-10">
-            <div>
-              <div className="text-xs tracking-[0.3em] uppercase opacity-90 font-light">Peace and Afrova</div>
-              <div className="text-xl font-serif tracking-wide">Group Company Ltd</div>
-            </div>
+            <img src="/brand/horizontal-reversed.svg" alt="Peace and Afrova" className="h-12 w-auto" />
             <button ref={closeBtn} type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="p-2 -mr-2">
               <X size={28} />
             </button>
@@ -90,7 +87,7 @@ export default function MobileMenu() {
             <a
               href={whatsappLink('Hello Peace and Afrova, I would like some help.')}
               target="_blank" rel="noopener noreferrer"
-              className="block text-center bg-[#C9A961] text-[#1B4D3E] px-6 py-4 text-xs tracking-widest uppercase font-bold"
+              className="block text-center bg-[#C9A961] text-[#4B2A48] px-6 py-4 text-xs tracking-widest uppercase font-bold"
             >
               Chat on WhatsApp
             </a>
