@@ -43,9 +43,6 @@ export const RATES = {
     Object.entries(COSTS.accommodationPerRoomNight).map(([k, v]) => [k, sell(v)])
   ) as Record<string, number>,
   defaultAccommodationStyle: '5-Star Resort',
-  // The guest's own per-night budget band (index matches the four options on the form) wins over the style when chosen.
-  // These are the guest's own figures, not our cost, so no markup is applied.
-  nightlyBudgetMid: [15000, 30000, 57500, 90000],
   // 'person' = priced per traveller, 'group' = one price for the party
   experiences: Object.fromEntries(
     Object.entries(COSTS.experiences).map(([k, v]) => [k, { price: sell(v.cost), per: v.per }])
@@ -57,6 +54,21 @@ export const RATES = {
     Object.entries(COSTS.interIsland).map(([k, v]) => [k, sell(v)])
   ) as Record<string, number>,
   interIslandDefault: sell(COSTS.interIslandDefault),
+}
+
+// Nightly budget bands per accommodation style (MUR per room per night). Each style has its own realistic market range, so a
+// guest choosing "Eco-Lodge" is never offered five-star prices. Four bands per style: edges[0]-edges[1], edges[1]-edges[2],
+// edges[2]-edges[3], and edges[3]+. These are the guest's own budget figures, so no markup is applied to them.
+export const BUDGET_BANDS: Record<string, number[]> = {
+  'Eco-Lodge': [2500, 4000, 7500, 12000],
+  'Boutique Hotel': [6000, 9500, 14000, 22000],
+  '5-Star Resort': [14000, 22000, 33000, 52000],
+  'Private Villa': [12000, 20000, 35000, 60000],
+}
+export function budgetBandMid(style: string, idx: number): number | null {
+  const e = BUDGET_BANDS[style]
+  if (!e || idx < 0 || idx > 3) return null
+  return idx < 3 ? Math.round((e[idx] + e[idx + 1]) / 2) : Math.round(e[3] * 1.3)
 }
 
 export const EXPERIENCE_NAMES = Object.keys(RATES.experiences)
@@ -99,7 +111,8 @@ export function sanitizeInput(raw: any): EstimateInput {
     children: int(raw?.children, 0, 30, 0),
     hasHotel: raw?.hasHotel === true,
     accommodationStyle: style,
-    nightlyBudgetIdx: int(raw?.nightlyBudgetIdx, -1, 3, -1),
+    // A budget band only means something together with a style, because the bands differ per style.
+    nightlyBudgetIdx: style ? int(raw?.nightlyBudgetIdx, -1, 3, -1) : -1,
     experiences: Array.from(new Set(exps)),
     transfers: raw?.transfers === true,
     chauffeur: raw?.chauffeur === true,
@@ -119,8 +132,9 @@ export function buildEstimate(input: EstimateInput) {
     const rooms = Math.max(1, Math.ceil(adults / 2)) + (children > 2 ? 1 : 0)
     let rate: number
     let style: string
-    if (input.nightlyBudgetIdx >= 0) {
-      rate = RATES.nightlyBudgetMid[input.nightlyBudgetIdx]
+    const bandMid = budgetBandMid(input.accommodationStyle, input.nightlyBudgetIdx)
+    if (bandMid !== null) {
+      rate = bandMid
       style = input.accommodationStyle || 'Your nightly budget'
     } else if (input.accommodationStyle) {
       rate = RATES.accommodationPerRoomNight[input.accommodationStyle]

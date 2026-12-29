@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { ArrowLeft, ArrowRight, CheckCircle, Accessibility, Sparkles } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { takeTurnstileToken } from '../../lib/turnstile-client'
-import { buildEstimate, sanitizeInput } from '../../lib/estimator'
+import { buildEstimate, sanitizeInput, BUDGET_BANDS } from '../../lib/estimator'
 import { errMsg } from '../../lib/errors'
 
 function BespokeForm() {
@@ -21,7 +21,6 @@ function BespokeForm() {
   const activityParam = searchParams.get('activity') || ''
   const totalSteps = 5
 
-  const hotelRanges = [10000, 20000, 40000, 75000]
   const totalRanges = [150000, 250000, 500000, 1000000]
 
   const [formData, setFormData] = useState({
@@ -78,7 +77,8 @@ function BespokeForm() {
       const checked = (e.target as HTMLInputElement).checked
       setFormData(prev => ({ ...prev, [name]: checked }))
     } else {
-      setFormData(prev => ({ ...prev, [name]: value }))
+      // A different style has different price bands, so a budget chosen for the old style is cleared.
+      setFormData(prev => ({ ...prev, [name]: value, ...(name === 'accommodation_type' ? { hotel_budget: '' } : {}) }))
     }
   }
 
@@ -116,12 +116,14 @@ function BespokeForm() {
   }
 
   // LIVE ESTIMATOR: the same function the server uses to prepare the draft quote (lib/estimator.ts), so the two always agree.
-  const hotelBudgetOptions = [
-    `${formatPrice(hotelRanges[0])} - ${formatPrice(hotelRanges[1])}`,
-    `${formatPrice(hotelRanges[1])} - ${formatPrice(hotelRanges[2])}`,
-    `${formatPrice(hotelRanges[2])} - ${formatPrice(hotelRanges[3])}`,
-    `${formatPrice(hotelRanges[3])}+`,
-  ]
+  // Budget bands depend on the chosen style (BUDGET_BANDS in lib/estimator.ts), so the prices offered are realistic for it.
+  const bandEdges = BUDGET_BANDS[formData.accommodation_type] || null
+  const hotelBudgetOptions = bandEdges ? [
+    `${formatPrice(bandEdges[0])} - ${formatPrice(bandEdges[1])}`,
+    `${formatPrice(bandEdges[1])} - ${formatPrice(bandEdges[2])}`,
+    `${formatPrice(bandEdges[2])} - ${formatPrice(bandEdges[3])}`,
+    `${formatPrice(bandEdges[3])}+`,
+  ] : []
   const selections = {
     destinations: formData.destinations,
     nights: Number(formData.duration) || 7,
@@ -378,13 +380,11 @@ function BespokeForm() {
                     <div className="grid md:grid-cols-2 gap-8">
                       <div>
                         <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Budget per Night ({currency})</label>
-                        <select name="hotel_budget" value={formData.hotel_budget} onChange={handleChange} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961]">
-                          <option value="">Select range...</option>
-                          <option value={`${formatPrice(hotelRanges[0])} - ${formatPrice(hotelRanges[1])}`}>{formatPrice(hotelRanges[0])} - {formatPrice(hotelRanges[1])}</option>
-                          <option value={`${formatPrice(hotelRanges[1])} - ${formatPrice(hotelRanges[2])}`}>{formatPrice(hotelRanges[1])} - {formatPrice(hotelRanges[2])}</option>
-                          <option value={`${formatPrice(hotelRanges[2])} - ${formatPrice(hotelRanges[3])}`}>{formatPrice(hotelRanges[2])} - {formatPrice(hotelRanges[3])}</option>
-                          <option value={`${formatPrice(hotelRanges[3])}+`}>{formatPrice(hotelRanges[3])}+</option>
+                        <select name="hotel_budget" value={formData.hotel_budget} onChange={handleChange} disabled={!bandEdges} className="w-full border-b border-[#E5DFD3] bg-transparent py-2 text-sm focus:outline-none focus:border-[#C9A961] disabled:text-gray-400">
+                          <option value="">{bandEdges ? 'Select range...' : 'Choose a style first'}</option>
+                          {hotelBudgetOptions.map(o => <option key={o} value={o}>{o}</option>)}
                         </select>
+                        {bandEdges && <p className="text-[10px] text-gray-500 mt-2">Typical for a {formData.accommodation_type.toLowerCase()} in Mauritius, per room per night{formData.accommodation_type === 'Private Villa' ? ' (whole villa)' : ''}.</p>}
                       </div>
                       <div>
                         <label className="block text-[10px] tracking-widest uppercase text-[#1B4D3E] mb-2 font-bold">Preferred Coast</label>
