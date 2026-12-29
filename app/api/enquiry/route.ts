@@ -9,6 +9,7 @@ import { verifyTurnstile } from '../../../lib/turnstile'
 import { buildEstimate, sanitizeInput, toQuoteItems } from '../../../lib/estimator'
 import { emailLayout } from '../../../lib/email-layout'
 import { errMsg } from '../../../lib/errors'
+import { endDateFor } from '../../../lib/brief'
 
 export async function POST(req: Request) {
   const limited = await rateLimit(req, 'enquiry', 5, 3600)
@@ -96,6 +97,8 @@ export async function POST(req: Request) {
             enquiry_id: enquiry.id,
             customer_id: customerId,
             travel_start: data.travel_start,
+            // Trip end worked out from the nights the guest chose, so it is already filled in when you open the quote.
+            travel_end: endDateFor(String(data.travel_start || ''), Number(data.selections?.nights) || null) || null,
             subtotal, vat, total,
             currency: 'MUR',
             quote_status: 'Draft'

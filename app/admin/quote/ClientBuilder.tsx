@@ -7,6 +7,7 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { supabase } from '../../utils/supabase'
 import { useApp } from '../../context/AppContext'
 import { adminFetch } from '../../../lib/admin-fetch'
+import { parseBrief, endDateFor } from '../../../lib/brief'
 
 function BuilderContent() {
   const router = useRouter()
@@ -19,6 +20,7 @@ function BuilderContent() {
   const [travelDate, setTravelDate] = useState('')
   const [travelEnd, setTravelEnd] = useState('') // last day of the trip; drives the Trips board ("travelling", "finished")
   const [enquiryDetails, setEnquiryDetails] = useState<any>(null)
+  const [endFromBrief, setEndFromBrief] = useState(false) // true while the end date still comes from the guest's nights
   const [isSaving, setIsSaving] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [savedRef, setSavedRef] = useState('')
@@ -58,6 +60,9 @@ function BuilderContent() {
         setCustomerName((clientData as unknown as { customers: { full_name: string; email: string } }).customers.full_name)
         setCustomerEmail((clientData as unknown as { customers: { full_name: string; email: string } }).customers.email)
         setTravelDate(clientData.travel_start)
+        // Older enquiries have no saved end date: work it out from the nights in the brief so you only confirm it.
+        const auto = endDateFor(clientData.travel_start, parseBrief(clientData.interests).nights)
+        if (auto) { setTravelEnd(prev => prev || auto); setEndFromBrief(true) }
       }
 
       // 2. Fetch Services Catalog
@@ -76,7 +81,7 @@ function BuilderContent() {
 
       if (draftData) {
         setSavedRef(draftData.booking_ref)
-        if (draftData.travel_end) setTravelEnd(draftData.travel_end)
+        if (draftData.travel_end) { setTravelEnd(draftData.travel_end); setEndFromBrief(false) }
         if (draftData.counter_offer_status === 'Pending') setGuestRequest(draftData.amendment_request || 'The guest asked for changes.')
         if (draftData.currency) setQuoteCurrency(draftData.currency)
         if (draftData.quotation_items && draftData.quotation_items.length > 0) {
@@ -231,7 +236,7 @@ function BuilderContent() {
       <main className="flex-1 max-w-5xl w-full mx-auto p-6 md:p-12 my-8 bg-white shadow-lg print:shadow-none print:my-0 print:p-0">
         
         {/* CLIENT BRIEF BOX */}
-        {enquiryDetails && (
+        {enquiryDetails && (() => { const brief = parseBrief(enquiryDetails.interests); const autoEnd = endDateFor(travelDate, brief.nights); return (
           <div className="bg-[#FAF7F0] border-l-4 border-[#C9A961] p-6 mb-8 print:border-none print:p-0">
             <h3 className="font-serif text-xl text-[#1B4D3E] mb-4 flex items-center gap-2">
               <FileText size={20} className="text-[#C9A961]"/> Client Brief
@@ -245,16 +250,30 @@ function BuilderContent() {
                 <span className="block text-xs uppercase text-gray-500 mb-1">Party Size</span>
                 <strong>{enquiryDetails.party_size} Persons</strong>
               </div>
-              <div className="col-span-2">
-                <span className="block text-xs uppercase text-gray-500 mb-1">Interests</span>
-                <strong>{enquiryDetails.interests || 'None specified'}</strong>
+              <div>
+                <span className="block text-xs uppercase text-gray-500 mb-1">Nights</span>
+                <strong>{brief.nights ? `${brief.nights} night${brief.nights === 1 ? '' : 's'}` : 'Not given'}</strong>
               </div>
             </div>
-            
+            {brief.rows.length > 0 ? (
+              <dl className="mt-4 grid md:grid-cols-2 gap-x-8 gap-y-3 text-sm text-gray-700">
+                {brief.rows.map(r => (
+                  <div key={r.label}>
+                    <dt className="text-xs uppercase text-gray-500">{r.label}</dt>
+                    <dd className="font-medium">{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p className="mt-4 text-sm font-medium text-gray-700">{enquiryDetails.interests || 'None specified'}</p>
+            )}
+
             <div className="mt-4 pt-4 border-t border-[#E5DFD3] flex flex-wrap items-center gap-3 text-sm print:hidden">
               <label htmlFor="trip-end" className="text-xs uppercase text-gray-500">Trip end date</label>
               <input id="trip-end" type="date" value={travelEnd} min={travelDate || undefined} onChange={(e) => setTravelEnd(e.target.value)} className="border border-[#E5DFD3] bg-white px-2 py-1 rounded-sm" />
-              <span className="text-xs text-gray-500">{travelEnd ? 'Used to mark the trip finished and close it.' : 'Optional. If left empty the trip is assumed to last 7 days.'}</span>
+              {autoEnd && travelEnd === autoEnd && <span className="text-xs px-2 py-0.5 bg-green-50 text-green-800 border border-green-200">Auto: {travelDate} + {brief.nights} nights</span>}
+              {autoEnd && travelEnd !== autoEnd && <button type="button" onClick={() => setTravelEnd(autoEnd)} className="text-xs underline text-[#1B4D3E]">Reset to {autoEnd} ({brief.nights} nights)</button>}
+              <span className="text-xs text-gray-500">{travelEnd ? (endFromBrief ? 'Worked out from the guest\'s nights. Check it and save the quote to keep it.' : 'Used to mark the trip finished and close it.') : 'Optional. If left empty the trip is assumed to last 7 days.'}</span>
             </div>
 
             <div className="mt-4 pt-4 border-t border-[#E5DFD3]">
@@ -273,7 +292,7 @@ function BuilderContent() {
               )}
             </div>
           </div>
-        )}
+        ) })()}
 
         {chosen.length > 0 && (
           <div className="print:hidden mb-8 border border-[#E5DFD3] bg-white p-4">
