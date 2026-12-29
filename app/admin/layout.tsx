@@ -5,7 +5,9 @@ import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '../utils/supabase'
 import { adminFetch } from '../../lib/admin-fetch'
-import { Briefcase, LayoutDashboard, Calendar, Map, Navigation, Wallet, Handshake, CheckCircle, Settings, Users, LogOut, Zap, KeyRound, Banknote, Route } from 'lucide-react'
+import { Briefcase, Gauge, Calendar, Inbox, Navigation, Wallet, Handshake, CheckCircle, Settings, LogOut, KeyRound, Route, Search, Menu, X } from 'lucide-react'
+import { NAV, GROUPS, ACCOUNT_HREF, navFor, type NavItem } from '../../lib/admin-nav'
+import './admin.css'
 import { TOUR_OPERATOR_ENABLED } from '../../lib/features'
 
 function AdminShell({ children }: { children: React.ReactNode }) {
@@ -61,98 +63,208 @@ function AdminShell({ children }: { children: React.ReactNode }) {
     router.push('/admin/login')
   }
 
-  // The single source of truth for your sidebar links
-  const menuItems = [
-    { name: 'Dashboard', href: '/admin', icon: <LayoutDashboard size={18} /> },
-    { name: 'Trips', href: '/admin/journeys', icon: <Route size={18} /> },
-    { name: 'Service Requests', href: '/admin/requests', icon: <Map size={18} /> },
-    { name: 'Operations & Bookings', href: '/admin/bookings', icon: <Calendar size={18} /> },
-    { name: 'Payments', href: '/admin/payments', icon: <Banknote size={18} /> },
-    { name: 'Dispatch Board', href: '/admin/dispatch', icon: <Navigation size={18} /> },
-    { name: 'Auto-Dispatch', href: '/admin/auto-dispatch', icon: <Zap size={18} /> },
-    { name: 'Supplier Scorecard', href: '/admin/suppliers', icon: <Users size={18} /> },
-    { name: 'Finance', href: '/admin/finance', icon: <Wallet size={18} /> },
-    { name: 'Manage Reviews', href: '/admin/reviews', icon: <CheckCircle size={18} /> },
-    { name: 'Rate Catalog', href: '/admin/rates', icon: <Settings size={18} /> },
-    { name: 'Partner Network', href: '/admin/partners', icon: <Handshake size={18} /> },
-    { name: 'Careers', href: '/admin/careers', icon: <Briefcase size={18} /> },
-    { name: 'Account & Security', href: '/admin/account', icon: <KeyRound size={18} /> },
-  ]
+  const current = navFor(pathname)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [paletteOpen, setPaletteOpen] = useState(false)
+  const [clock, setClock] = useState('')
+
+  // Mauritius time in the top bar, like a mission clock.
+  useEffect(() => {
+    const tick = () => setClock(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Indian/Mauritius' }))
+    tick()
+    const id = setInterval(tick, 20_000)
+    return () => clearInterval(id)
+  }, [])
+
+  // Keyboard: Ctrl or Cmd + K (or "/") opens the command palette. "g" then a letter jumps to a screen.
+  useEffect(() => {
+    if (access !== 'ok' || isLogin) return
+    let armed = 0
+    const typing = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName))
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPaletteOpen((o) => !o); return }
+      if (typing(e.target) || e.metaKey || e.ctrlKey || e.altKey) return
+      if (e.key === '/') { e.preventDefault(); setPaletteOpen(true); return }
+      if (e.key.toLowerCase() === 'g') { armed = Date.now(); return }
+      if (armed && Date.now() - armed < 1200) {
+        const hit = NAV.find((n) => n.shortcut === e.key.toLowerCase())
+        armed = 0
+        if (hit) { e.preventDefault(); router.push(hit.href) }
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [access, isLogin, router])
+
+  const icons: Record<NavItem['icon'], React.ReactNode> = {
+    gauge: <Gauge size={16} />, route: <Route size={16} />, calendar: <Calendar size={16} />, dispatch: <Navigation size={16} />, inbox: <Inbox size={16} />,
+    money: <Wallet size={16} />, partners: <Handshake size={16} />, rates: <Settings size={16} />, reviews: <CheckCircle size={16} />, careers: <Briefcase size={16} />,
+  }
 
   if (isLogin) return <>{children}</>
   if (access === 'checking') {
-    return <div className="min-h-screen bg-[#F5F0E6] flex items-center justify-center text-[#1B4D3E] font-serif text-2xl">Checking access...</div>
+    return <div className="adm adm-canvas min-h-screen flex items-center justify-center"><span className="adm-label adm-pulse">Checking access</span></div>
   }
   if (access === 'denied') {
     return (
-      <div className="min-h-screen bg-[#F5F0E6] flex items-center justify-center p-6">
+      <div className="adm adm-canvas min-h-screen flex items-center justify-center p-6">
         <div className="bg-white border border-[#E5DFD3] p-8 max-w-md w-full text-center">
-          <h1 className="font-serif text-2xl text-[#1B4D3E] mb-3">No admin access</h1>
+          <h1 className="text-2xl mb-3">No admin access</h1>
           <p className="text-sm text-[#4A4A4A] mb-2">{deniedEmail ? <>Signed in as <strong>{deniedEmail}</strong>. </> : null}This account is not on the administrator list.</p>
           {process.env.NODE_ENV !== 'production' && (
             <p className="text-xs text-gray-500 mb-4">Local note: add this email to ADMIN_EMAILS in .env.local (comma separated), then restart the dev server.</p>
           )}
-          <button onClick={handleSignOut} className="mt-2 bg-[#1B4D3E] text-white px-6 py-3 text-xs tracking-widest uppercase">Sign out</button>
+          <button onClick={handleSignOut} className="mt-2 bg-[#0E1210] text-white px-6 py-3 text-xs tracking-widest uppercase">Sign out</button>
         </div>
       </div>
     )
   }
   if (access === 'error') {
     return (
-      <div className="min-h-screen bg-[#F5F0E6] flex items-center justify-center p-6">
+      <div className="adm adm-canvas min-h-screen flex items-center justify-center p-6">
         <div className="bg-white border border-[#E5DFD3] p-8 max-w-md w-full text-center">
-          <h1 className="font-serif text-2xl text-[#1B4D3E] mb-3">Could not check your access</h1>
+          <h1 className="text-2xl mb-3">Could not check your access</h1>
           <p className="text-sm text-[#4A4A4A] mb-4">This is a connection or server problem, not a refusal. Please try again.</p>
-          <button onClick={() => setAttempt((n) => n + 1)} className="bg-[#1B4D3E] text-white px-6 py-3 text-xs tracking-widest uppercase">Try again</button>
+          <button onClick={() => setAttempt((n) => n + 1)} className="bg-[#0E1210] text-white px-6 py-3 text-xs tracking-widest uppercase">Try again</button>
         </div>
       </div>
     )
   }
 
-  return (
-    <div className="min-h-screen bg-[#F5F0E6] flex font-sans text-[#1A1A1A]">
-      
-      {/* SIDEBAR - Rendered ONCE for all admin pages */}
-      <aside className="w-full md:w-64 bg-[#1B4D3E] text-white p-6 flex flex-col print:hidden md:fixed md:h-screen">
-        <div className="mb-12">
-          <div className="text-xs tracking-[0.3em] uppercase text-[#C9A961] mb-1">Admin</div>
-          <div className="font-serif text-xl">Peace and Afrova</div>
-        </div>
-        
-        <nav className="space-y-4 flex-1 text-sm font-light tracking-wide overflow-y-auto">
-          {menuItems.map((item) => {
-            const isActive = pathname === item.href;
-            return (
-              <Link 
-                key={item.name} 
-                href={item.href} 
-                className={`flex items-center gap-3 transition ${isActive ? 'text-[#C9A961] font-medium' : 'opacity-70 hover:opacity-100'}`}
-              >
-                {item.icon} {item.name}
-              </Link>
-            )
-          })}
-        </nav>
-        
-        <div className={`mt-8 text-[10px] tracking-widest uppercase px-3 py-2 border ${TOUR_OPERATOR_ENABLED ? 'border-[#C9A961] text-[#C9A961]' : 'border-white/30 text-white/70'}`}>
-          Tour operator mode: {TOUR_OPERATOR_ENABLED ? 'ON' : 'OFF (licence pending)'}
-        </div>
-        <button onClick={handleSignOut} className="mt-4 flex items-center gap-2 text-xs tracking-widest uppercase opacity-70 hover:opacity-100 hover:text-red-300 text-left transition">
-          <LogOut size={14} /> Sign Out
-        </button>
-      </aside>
+  const linkCls = (active: boolean) => `group flex items-center gap-3 px-3 py-2 text-[13px] transition border-l-2 ${active ? 'border-[#C9A961] bg-white/[0.06] text-white' : 'border-transparent text-white/60 hover:text-white hover:bg-white/[0.04]'}`
 
-      {/* MAIN CONTENT AREA */}
-      <main className="flex-1 md:ml-64 p-6 md:p-12 h-screen overflow-y-auto">
-        {dbAdmin === false && (
-          <div className="mb-6 border border-amber-400 bg-amber-50 text-amber-900 text-sm p-4 print:hidden">
-            <strong>Database admin list is missing your email.</strong> You can use the site, but once the database lockdown (Section 3) is applied,
-            screens that read the database directly will show no data. In Supabase, run:
-            <code className="block mt-2 bg-white/70 p-2 text-xs select-all">insert into public.admin_emails (email) values (&apos;your-admin-email&apos;) on conflict do nothing;</code>
+  const sidebar = (
+    <>
+      <div className="px-5 pt-6 pb-5 border-b border-white/10">
+        <div className="adm-label !text-[#C9A961]">Admin</div>
+        <div className="text-[15px] font-semibold tracking-tight mt-1">Peace and Afrova</div>
+      </div>
+      <button onClick={() => setPaletteOpen(true)} className="mx-4 mt-4 flex items-center gap-2 border border-white/15 px-3 py-2 text-xs text-white/60 hover:text-white hover:border-white/40 transition" aria-label="Open command palette">
+        <Search size={14} /> <span className="flex-1 text-left">Search or jump to</span> <span className="adm-kbd">Ctrl K</span>
+      </button>
+      <nav className="flex-1 overflow-y-auto py-4" aria-label="Admin">
+        {GROUPS.map((g) => (
+          <div key={g} className="mb-5">
+            <div className="adm-label !text-white/35 px-5 mb-1">{g}</div>
+            {NAV.filter((n) => n.group === g).map((item) => (
+              <Link key={item.key} href={item.href} aria-current={current?.key === item.key ? 'page' : undefined} className={linkCls(current?.key === item.key)}>
+                <span className="ml-2 flex items-center gap-3">{icons[item.icon]}{item.label}</span>
+              </Link>
+            ))}
           </div>
-        )}
-        {children}
-      </main>
+        ))}
+      </nav>
+      <div className="border-t border-white/10 p-4 space-y-3">
+        <div className={`adm-label !text-[10px] px-2 py-1.5 border ${TOUR_OPERATOR_ENABLED ? 'border-[#C9A961]/60 !text-[#C9A961]' : 'border-white/20 !text-white/50'}`}>
+          <span className={`inline-block w-1.5 h-1.5 rounded-full mr-2 align-middle ${TOUR_OPERATOR_ENABLED ? 'bg-[#C9A961] adm-pulse' : 'bg-white/40'}`} />
+          Tour operator {TOUR_OPERATOR_ENABLED ? 'live' : 'off (licence pending)'}
+        </div>
+        <Link href={ACCOUNT_HREF} className={linkCls(pathname === ACCOUNT_HREF)}><span className="ml-2 flex items-center gap-3"><KeyRound size={16} /> Account and security</span></Link>
+        <button onClick={handleSignOut} className="w-full flex items-center gap-3 px-3 py-2 text-[13px] text-white/50 hover:text-red-300 transition text-left"><span className="ml-2 flex items-center gap-3"><LogOut size={16} /> Sign out</span></button>
+      </div>
+    </>
+  )
+
+  return (
+    <div className="adm adm-canvas min-h-screen flex font-sans">
+      {/* Desktop sidebar */}
+      <aside className="hidden md:flex w-60 shrink-0 bg-[#090C0B] text-white flex-col fixed inset-y-0 left-0 print:hidden z-30">{sidebar}</aside>
+      {/* Mobile drawer */}
+      {menuOpen && (
+        <div className="md:hidden fixed inset-0 z-40 print:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="absolute inset-0 bg-black/60" onClick={() => setMenuOpen(false)} />
+          <aside onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setMenuOpen(false) }} className="absolute inset-y-0 left-0 w-72 bg-[#090C0B] text-white flex flex-col">{sidebar}</aside>
+        </div>
+      )}
+
+      <div className="flex-1 md:ml-60 min-w-0 flex flex-col min-h-screen">
+        {/* Top bar */}
+        <header className="sticky top-0 z-20 h-12 bg-[#F7F6F2]/90 backdrop-blur border-b border-[#E3E1D9] flex items-center gap-4 px-4 md:px-10 print:hidden">
+          <button className="md:hidden p-1 -ml-1" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
+          <nav className="adm-label flex items-center gap-2 min-w-0" aria-label="Breadcrumb">
+            <span>{current?.group || 'Admin'}</span><span aria-hidden>/</span><span className="!text-[#0E1210] truncate">{current?.label || (pathname === ACCOUNT_HREF ? 'Account and security' : 'Admin')}</span>
+          </nav>
+          <div className="flex-1" />
+          <span className="adm-label hidden sm:inline" title="Mauritius time">MUT <span className="adm-num !text-[#0E1210] text-xs tracking-normal">{clock || '--:--'}</span></span>
+          <button onClick={() => setPaletteOpen(true)} className="hidden sm:flex items-center gap-2 border border-[#E3E1D9] bg-white px-2.5 py-1 text-xs text-[#6B6F6A] hover:border-[#0E1210] transition"><Search size={13} /> Jump to <span className="adm-kbd">/</span></button>
+          <button onClick={() => setPaletteOpen(true)} className="sm:hidden p-1" aria-label="Search"><Search size={18} /></button>
+        </header>
+
+        <main className="flex-1 px-4 md:px-10 py-6 md:py-8">
+          {dbAdmin === false && (
+            <div className="mb-6 border border-amber-400 bg-amber-50 text-amber-900 text-sm p-4 print:hidden">
+              <strong>Database admin list is missing your email.</strong> You can use the site, but once the database lockdown (Section 3) is applied,
+              screens that read the database directly will show no data. In Supabase, run:
+              <code className="block mt-2 bg-white/70 p-2 text-xs select-all">insert into public.admin_emails (email) values (&apos;your-admin-email&apos;) on conflict do nothing;</code>
+            </div>
+          )}
+          {/* Tabs: sibling screens that used to be separate sidebar entries */}
+          {current?.tabs && (
+            <div role="tablist" aria-label={`${current.label} sections`} className="max-w-6xl mx-auto mb-6 flex gap-6 border-b border-[#E3E1D9] print:hidden">
+              {current.tabs.map((t) => {
+                const on = pathname === t.href || pathname.startsWith(t.href + '/')
+                return (
+                  <Link key={t.href} href={t.href} role="tab" aria-selected={on} className={`-mb-px pb-2.5 text-[13px] border-b-2 transition ${on ? 'border-[#0E1210] text-[#0E1210] font-medium' : 'border-transparent text-[#6B6F6A] hover:text-[#0E1210]'}`}>{t.label}</Link>
+                )
+              })}
+            </div>
+          )}
+          {children}
+        </main>
+      </div>
+
+      {paletteOpen && <CommandPalette onClose={() => setPaletteOpen(false)} onSignOut={handleSignOut} />}
+    </div>
+  )
+}
+
+type Cmd = { label: string; hint: string; href?: string; run?: () => void; keys?: string }
+
+function CommandPalette({ onClose, onSignOut }: { onClose: () => void; onSignOut: () => void }) {
+  const router = useRouter()
+  const [q, setQ] = useState('')
+  const [i, setI] = useState(0)
+  const cmds: Cmd[] = [
+    ...NAV.flatMap((n) => [
+      { label: n.label, hint: n.blurb, href: n.href, keys: `g ${n.shortcut}` },
+      ...(n.tabs || []).slice(1).map((t) => ({ label: `${n.label}: ${t.label}`, hint: n.blurb, href: t.href })),
+    ]),
+    { label: 'New quote', hint: 'Open a blank quote in the builder', href: '/admin/quote' },
+    { label: 'Account and security', hint: 'Password and sign-in', href: ACCOUNT_HREF },
+    { label: 'Sign out', hint: 'End this session', run: onSignOut },
+  ]
+  const needle = q.trim().toLowerCase()
+  const shown = cmds.filter((c) => !needle || (c.label + ' ' + c.hint).toLowerCase().includes(needle))
+  const go = (c?: Cmd) => { if (!c) return; onClose(); if (c.run) c.run(); else if (c.href) router.push(c.href) }
+  return (
+    <div className="adm fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 print:hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
+      <div className="relative w-full max-w-lg bg-white border border-[#0E1210] shadow-2xl">
+        <div className="flex items-center gap-3 px-4 border-b border-[#E3E1D9]">
+          <Search size={16} className="text-[#6B6F6A]" />
+          <input autoFocus value={q} onChange={(e) => { setQ(e.target.value); setI(0) }} aria-label="Search screens and actions" placeholder="Jump to a screen or action"
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') onClose()
+              else if (e.key === 'ArrowDown') { e.preventDefault(); setI((n) => Math.min(n + 1, shown.length - 1)) }
+              else if (e.key === 'ArrowUp') { e.preventDefault(); setI((n) => Math.max(n - 1, 0)) }
+              else if (e.key === 'Enter') { e.preventDefault(); go(shown[i]) }
+            }}
+            className="flex-1 py-3.5 text-sm outline-none bg-transparent" />
+          <button onClick={onClose} aria-label="Close" className="text-[#6B6F6A]"><X size={16} /></button>
+        </div>
+        <ul className="max-h-80 overflow-y-auto py-1" role="listbox">
+          {shown.map((c, n) => (
+            <li key={c.label} role="option" aria-selected={n === i}>
+              <button onMouseEnter={() => setI(n)} onClick={() => go(c)} className={`w-full text-left px-4 py-2.5 flex items-center gap-3 ${n === i ? 'bg-[#F1F0EA]' : ''}`}>
+                <span className="flex-1 min-w-0"><span className="block text-sm text-[#0E1210]">{c.label}</span><span className="block text-xs text-[#6B6F6A] truncate">{c.hint}</span></span>
+                {c.keys && <span className="adm-kbd">{c.keys}</span>}
+              </button>
+            </li>
+          ))}
+          {!shown.length && <li className="px-4 py-6 text-sm text-[#6B6F6A]">Nothing matches.</li>}
+        </ul>
+        <div className="border-t border-[#E3E1D9] px-4 py-2 adm-label flex gap-4"><span>Up Down to move</span><span>Enter to open</span><span>Esc to close</span></div>
+      </div>
     </div>
   )
 }
@@ -161,7 +273,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
 // or Cache Components blocks the prerender.
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F5F0E6] flex items-center justify-center text-[#1B4D3E] font-serif text-2xl">Loading...</div>}>
+    <Suspense fallback={<div className="adm adm-canvas min-h-screen flex items-center justify-center"><span className="adm-label adm-pulse">Loading</span></div>}>
       <AdminShell>{children}</AdminShell>
     </Suspense>
   )

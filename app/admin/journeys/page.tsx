@@ -138,7 +138,7 @@ export default function TripsPage() {
     return !s || [t.customer.name, t.customer.email, t.ref, t.bookingRef, t.destination].some((v) => (v || '').toLowerCase().includes(s))
   })
 
-  const chip = (on: boolean) => `px-3 py-1.5 text-xs uppercase tracking-widest border ${on ? 'bg-[#1B4D3E] text-white border-[#1B4D3E]' : 'bg-white text-[#1B4D3E] border-[#E5DFD3]'}`
+  const chip = (on: boolean) => `px-3 py-1.5 text-xs uppercase tracking-widest border ${on ? 'bg-[#0E1210] text-white border-[#0E1210]' : 'bg-white text-[#0E1210] border-[#E3E1D9]'}`
   return (
     <div className="max-w-6xl mx-auto">
       <h1 className="font-serif text-3xl text-[#1B4D3E] mb-1">Trips</h1>

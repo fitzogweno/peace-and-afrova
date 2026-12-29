@@ -5,7 +5,10 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '../utils/supabase'
 import { adminFetch } from '../../lib/admin-fetch'
-import { Mail, Headset, Wallet, AlertCircle, CheckCircle, FileText, Palette, Sparkles } from 'lucide-react'
+import { Mail, Headset, Wallet, AlertCircle, CheckCircle, FileText, Palette, Sparkles, ArrowUpRight } from 'lucide-react'
+import { STAGES } from '../../lib/journey'
+
+type TripLite = { enquiryId: string; customer: { name: string }; ref: string | null; bookingRef: string | null; stage: string; stageLabel: string; flags: { key: string; label: string; level: 'warn' | 'alert' }[]; daysToArrival: number | null; arrival: string | null; end: string | null; daysSinceActivity: number }
 
 export default function AdminDashboard() {
   const router = useRouter()
@@ -19,6 +22,7 @@ export default function AdminDashboard() {
   const [pendingBranding, setPendingBranding] = useState<any[]>([])
   const [disruptions, setDisruptions] = useState<any[]>([])
   const [tailorRequests, setTailorRequests] = useState<any[]>([])
+  const [trips, setTrips] = useState<TripLite[]>([])
   const [busyQuote, setBusyQuote] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [greeting, setGreeting] = useState('Welcome')
@@ -82,6 +86,11 @@ export default function AdminDashboard() {
         .order('created_at', { ascending: false })
       if (tailorData) setTailorRequests(tailorData)
       
+      try {
+        const tr = await adminFetch('/api/admin/journeys')
+        if (tr.ok) setTrips((await tr.json()).trips || [])
+      } catch { /* the rest of the dashboard still works */ }
+
       setLoading(false)
     }
     initDashboard()
@@ -107,36 +116,105 @@ export default function AdminDashboard() {
 
   const totalAlerts = tailorRequests.length + disruptions.length + Math.max(pendingBookings.length, payClaims) + conciergeRequests.length + upsellRequests.length + pendingBranding.length
 
+  const openTrips = trips.filter((t) => t.stage !== 'closed')
+  const tripAlerts = openTrips
+    .map((t) => ({ t, flags: t.flags.filter((f) => !['end_assumed', 'tailor_waiting', 'notice'].includes(f.key)) }))
+    .filter((x) => x.flags.length)
+    .sort((a, b) => b.flags.filter((f) => f.level === 'alert').length - a.flags.filter((f) => f.level === 'alert').length || b.t.daysSinceActivity - a.t.daysSinceActivity)
+  const arrivals = openTrips
+    .filter((t) => ['awaiting_deposit', 'planning', 'ready', 'travelling'].includes(t.stage) && t.arrival)
+    .sort((a, b) => String(a.arrival).localeCompare(String(b.arrival)))
+  const arrivingSoon = arrivals.filter((t) => t.stage !== 'travelling' && t.daysToArrival !== null && t.daysToArrival >= 0 && t.daysToArrival <= 14).length
+  const depositsAwaited = openTrips.filter((t) => t.stage === 'awaiting_deposit').length
+  const stageCount = (k: string) => openTrips.filter((t) => t.stage === k).length
+  const maxStage = Math.max(1, ...STAGES.filter((x) => x.key !== 'closed').map((x) => stageCount(x.key)))
+  const tMinus = (t: TripLite) => t.stage === 'travelling' ? 'LIVE' : t.daysToArrival === null ? '--' : t.daysToArrival <= 0 ? 'T-0' : `T-${t.daysToArrival}D`
+  const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Indian/Mauritius' })
+
+  const cell = 'bg-white p-5 hover:bg-[#FAFAF7] transition group block'
   return (
     <div className="max-w-6xl mx-auto space-y-8">
-      {/* GREETING */}
-      <div>
-        <h1 className="font-serif text-4xl text-[#1B4D3E]">{greeting}.</h1>
-        <p className="text-gray-500 mt-1">Here is your business overview.</p>
+      {/* HEADER */}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1>{greeting}.</h1>
+        </div>
+        <div className="adm-label">{today}</div>
       </div>
 
-      {/* KPI CARDS */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-6 rounded-lg border border-[#E5DFD3] shadow-sm">
-          <div className="text-4xl font-serif text-[#1B4D3E] mb-1">{allBookings.length}</div>
-          <div className="text-xs text-gray-500 uppercase tracking-widest font-bold">Bookings</div>
-        </div>
-        <div className="bg-white p-6 rounded-lg border border-[#E5DFD3] shadow-sm">
-          <div className="text-4xl font-serif text-[#1B4D3E] mb-1">{enquiries.length}</div>
-          <div className="text-xs text-gray-500 uppercase tracking-widest font-bold">New Enquiries</div>
-        </div>
-        <div className="bg-white p-6 rounded-lg border border-[#E5DFD3] shadow-sm">
-          <div className="text-4xl font-serif text-[#C9A961] mb-1">{pendingBookings.length}</div>
-          <div className="text-xs text-gray-500 uppercase tracking-widest font-bold">Payments</div>
-        </div>
-        <div className="bg-white p-6 rounded-lg border border-[#E5DFD3] shadow-sm">
-          <div className="text-4xl font-serif text-[#1B4D3E] mb-1">{tailorRequests.length + conciergeRequests.length + upsellRequests.length + disruptions.length + pendingBranding.length}</div>
-          <div className="text-xs text-gray-500 uppercase tracking-widest font-bold">Operations Tasks</div>
-        </div>
+      {/* TELEMETRY */}
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-[#E3E1D9] border border-[#E3E1D9]" aria-label="Key numbers">
+        <Link href="/admin/journeys" className={cell}><div className="adm-label mb-3">Open trips</div><div className="adm-num text-4xl text-[#0E1210]">{openTrips.length}</div></Link>
+        <Link href="/admin/journeys" className={cell}><div className="adm-label mb-3">Arriving 14d</div><div className="adm-num text-4xl text-[#0E1210]">{arrivingSoon}</div></Link>
+        <Link href="/admin/payments" className={cell}><div className="adm-label mb-3">Deposits awaited</div><div className="adm-num text-4xl text-[#0E1210]">{depositsAwaited || pendingBookings.length}</div></Link>
+        <Link href="/admin/payments" className={cell}><div className="adm-label mb-3">Payment notices</div><div className={`adm-num text-4xl ${payClaims ? 'text-[#C9A961]' : 'text-[#0E1210]'}`}>{payClaims}</div></Link>
+        <Link href="/admin/bookings" className={cell}><div className="adm-label mb-3">Bookings</div><div className="adm-num text-4xl text-[#0E1210]">{allBookings.length}</div></Link>
+        <a href="#attention" className={cell}><div className="adm-label mb-3">Needs you</div><div className={`adm-num text-4xl ${totalAlerts ? 'text-[#C0392B]' : 'text-[#1B4D3E]'}`}>{totalAlerts}</div></a>
       </div>
+
+      {/* ARRIVALS + PIPELINE */}
+      {!!trips.length && (
+        <div className="grid lg:grid-cols-5 gap-6">
+          <section className="lg:col-span-3 bg-white border border-[#E3E1D9]" aria-label="Next arrivals">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-[#E3E1D9]">
+              <h2 className="adm-label !font-normal !text-[10px] !tracking-[0.16em]" style={{ fontFamily: 'var(--adm-mono)' }}>NEXT ARRIVALS</h2>
+              <Link href="/admin/journeys" className="text-xs text-[#6B6F6A] hover:text-[#0E1210] flex items-center gap-1">All trips <ArrowUpRight size={12} /></Link>
+            </div>
+            {arrivals.length === 0 ? <p className="px-5 py-6 text-sm text-[#6B6F6A]">No confirmed arrivals yet.</p> : (
+              <ul className="divide-y divide-[#E3E1D9]">
+                {arrivals.slice(0, 6).map((t) => (
+                  <li key={t.enquiryId}>
+                    <Link href="/admin/journeys" className="flex items-center gap-4 px-5 py-3 hover:bg-[#FAFAF7] transition">
+                      <span className={`adm-num w-16 text-sm ${t.stage === 'travelling' ? 'text-[#1B4D3E]' : (t.daysToArrival ?? 99) <= 3 ? 'text-[#C0392B]' : 'text-[#0E1210]'}`}>{t.stage === 'travelling' && <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#1B4D3E] adm-pulse mr-1.5 align-middle" />}{tMinus(t)}</span>
+                      <span className="flex-1 min-w-0"><span className="block text-sm text-[#0E1210] truncate">{t.customer.name}</span><span className="adm-label block truncate">{t.bookingRef || t.ref} · {t.arrival}</span></span>
+                      <span className="hidden sm:block text-xs text-[#6B6F6A]">{t.stageLabel}</span>
+                      {t.flags.some((f) => f.level === 'alert' && f.key !== 'end_assumed') && <span className="w-2 h-2 rounded-full bg-[#C0392B]" title="Needs attention" />}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="lg:col-span-2 bg-white border border-[#E3E1D9]" aria-label="Pipeline">
+            <div className="px-5 py-3 border-b border-[#E3E1D9]"><h2 className="adm-label !font-normal !text-[10px] !tracking-[0.16em]" style={{ fontFamily: 'var(--adm-mono)' }}>PIPELINE</h2></div>
+            <ul className="px-5 py-4 space-y-2.5">
+              {STAGES.filter((x) => x.key !== 'closed').map((x) => (
+                <li key={x.key} className="flex items-center gap-3" data-stage-count={x.key}>
+                  <span className="w-36 text-xs text-[#6B6F6A] truncate">{x.label}</span>
+                  <span className="flex-1 h-1.5 bg-[#F1F0EA]"><span className="block h-full bg-[#0E1210]" style={{ width: `${(stageCount(x.key) / maxStage) * 100}%` }} /></span>
+                  <span className="adm-num text-xs w-5 text-right">{stageCount(x.key)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      )}
+
+      {/* TRIP ALERTS */}
+      {tripAlerts.length > 0 && (
+        <section className="bg-white border border-[#E3E1D9]" aria-label="Trips that need a person">
+          <div className="flex items-center justify-between px-5 py-3 border-b border-[#E3E1D9]">
+            <h2 className="adm-label !font-normal !text-[10px] !tracking-[0.16em]" style={{ fontFamily: 'var(--adm-mono)' }}>TRIPS THAT NEED A PERSON</h2>
+            <Link href="/admin/journeys" className="text-xs text-[#6B6F6A] hover:text-[#0E1210] flex items-center gap-1">Open board <ArrowUpRight size={12} /></Link>
+          </div>
+          <ul className="divide-y divide-[#E3E1D9]">
+            {tripAlerts.slice(0, 6).map(({ t, flags }) => (
+              <li key={t.enquiryId}>
+                <Link href="/admin/journeys" className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 hover:bg-[#FAFAF7] transition">
+                  <span className={`w-2 h-2 rounded-full shrink-0 ${flags.some((f) => f.level === 'alert') ? 'bg-[#C0392B]' : 'bg-[#C9A961]'}`} />
+                  <span className="text-sm text-[#0E1210] min-w-[9rem]">{t.customer.name}</span>
+                  <span className="text-xs text-[#6B6F6A] flex-1">{flags.map((f) => f.label).join(' · ')}</span>
+                  <span className="adm-label">{t.stageLabel}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* ATTENTION REQUIRED */}
-      <div className="bg-white rounded-lg border border-[#E5DFD3] shadow-sm overflow-hidden">
+      <div id="attention" className="bg-white rounded-lg border border-[#E5DFD3] shadow-sm overflow-hidden">
         <div className="p-4 border-b border-[#E5DFD3] bg-[#FAF7F0]">
           <h2 className="font-bold text-[#1B4D3E]">Attention required</h2>
         </div>
