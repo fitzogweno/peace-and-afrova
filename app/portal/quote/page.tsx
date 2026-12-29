@@ -141,14 +141,14 @@ function PortalContent() {
 
         {lineItems.length > 0 && (
           <div className="mb-8 border border-[#E5DFD3]">
-            <div className="bg-[#1B4D3E] text-white px-5 py-3 text-xs tracking-[0.2em] uppercase">What is included</div>
+            <div className="bg-[#1B4D3E] text-white px-5 py-3 text-xs tracking-[0.2em] uppercase flex justify-between gap-4"><span>What is included</span><span className="normal-case tracking-normal opacity-80">Line prices exclude VAT</span></div>
             <ul className="divide-y divide-[#E5DFD3]">
               {lineItems.map((it: any, i: number) => (
                 <li key={i} className="px-5 py-3 flex justify-between gap-4 text-sm">
                   <div>
                     <div className="text-[#1A1A1A]">{it.description}</div>
                     <div className="text-xs text-gray-500 mt-0.5">
-                      {it.service_date ? `${it.service_date} · ` : ''}{it.pax} {Number(it.pax) === 1 ? 'guest / unit' : 'guests / units'}
+                      {it.service_date ? `${it.service_date} · ` : ''}{Number(it.pax) > 1 ? `${it.pax} x ${formatQuotePrice((Number(it.total_line) || 0) / Number(it.pax))}` : 'Single item'}
                     </div>
                   </div>
                   <div className="font-medium text-[#1B4D3E] whitespace-nowrap">{formatQuotePrice(Number(it.total_line) || 0)}</div>
@@ -156,7 +156,7 @@ function PortalContent() {
               ))}
             </ul>
             <div className="bg-[#FAF7F0] px-5 py-4 text-sm space-y-1">
-              <div className="flex justify-between"><span className="text-gray-600">Services</span><span>{formatQuotePrice(itemsSum)}</span></div>
+              <div className="flex justify-between"><span className="text-gray-600">Services (before VAT)</span><span>{formatQuotePrice(itemsSum)}</span></div>
               {discountAmt > 0.5 && <div className="flex justify-between text-green-700"><span>Discount</span><span>- {formatQuotePrice(discountAmt)}</span></div>}
               <div className="flex justify-between"><span className="text-gray-600">VAT (15%)</span><span>{formatQuotePrice(Number(quote.vat) || 0)}</span></div>
               {serviceCredit > 0 && <div className="flex justify-between text-green-700"><span>Service guarantee credit</span><span>- {formatQuotePrice(serviceCredit)}</span></div>}

@@ -98,6 +98,16 @@ function BespokeForm() {
     if (currentStep === 1) {
       if (formData.destinations.length === 0) return setErrorMsg("Please select at least one destination."), false
       if (!formData.travel_start) return setErrorMsg("Please provide an approximate travel date."), false
+      if (formData.travel_start < new Date().toISOString().slice(0, 10)) return setErrorMsg("The travel date is in the past. Please choose a future date."), false
+      const nights = Number(formData.duration)
+      if (formData.duration !== '' && (!Number.isInteger(nights) || nights < 1 || nights > 60)) return setErrorMsg("Please enter the number of nights as a whole number from 1 to 60."), false
+      const adults = Number(formData.adults), kids = Number(formData.children)
+      if (!Number.isInteger(adults) || adults < 1 || adults > 30) return setErrorMsg("Please enter between 1 and 30 adults."), false
+      if (!Number.isInteger(kids) || kids < 0 || kids > 30) return setErrorMsg("Please enter the number of children as a whole number, or 0."), false
+      if (kids > 0) {
+        const ages = (formData.child_ages.match(/\d+/g) || []).length
+        if (ages !== kids) return setErrorMsg(`You have ${kids} child${kids === 1 ? '' : 'ren'}. Please give ${kids === 1 ? "the child's age" : `all ${kids} ages`}, for example "4 and 7".`), false
+      }
     }
     if (currentStep === 5) {
       if (!formData.name || !formData.email || !formData.phone) return setErrorMsg("Please fill in all contact details."), false

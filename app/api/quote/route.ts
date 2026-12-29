@@ -19,6 +19,10 @@ export async function POST(req: Request) {
     if (![sub, vat, total].every(Number.isFinite) || sub < 0 || Math.abs(sub + vat - total) > 0.05) {
       return NextResponse.json({ error: 'Totals do not add up (subtotal + VAT must equal total)' }, { status: 400 })
     }
+    // VAT is charged once, on the discounted subtotal. A total that carries VAT twice (or none) is refused here, not sent to the guest.
+    if (Math.abs(vat - sub * 0.15) > 1) {
+      return NextResponse.json({ error: 'VAT must be 15% of the subtotal, charged once' }, { status: 400 })
+    }
     const clean = body.items.map((item: any) => ({
       desc: String(item.desc ?? '').slice(0, 300),
       pax: Math.max(1, Math.floor(Number(item.pax) || 1)),

@@ -134,7 +134,12 @@ export function buildEstimate(input: EstimateInput) {
   if (input.hasHotel) {
     notes.push('Accommodation is not included because you already have a hotel.')
   } else {
-    const rooms = Math.max(1, Math.ceil(adults / 2)) + (children > 2 ? 1 : 0)
+    // A villa is priced whole (the budget slider says "whole villa"), so it is one unit per night until the party outgrows it.
+    // Hotels are priced per room: two adults share a room, and three or more children need one more.
+    const isVilla = input.accommodationStyle === 'Private Villa'
+    const rooms = isVilla
+      ? Math.max(1, Math.ceil(people / 8))
+      : Math.min(people, Math.max(1, Math.ceil(adults / 2)) + (children > 2 ? 1 : 0))
     let rate: number
     let style: string
     if (input.nightlyMin >= 0) {
@@ -150,7 +155,7 @@ export function buildEstimate(input: EstimateInput) {
     }
     lines.push({
       key: 'stay',
-      label: `Accommodation: ${style}, ${nights} night${nights === 1 ? '' : 's'} x ${rooms} room${rooms === 1 ? '' : 's'}`,
+      label: `Accommodation: ${style}, ${nights} night${nights === 1 ? '' : 's'} x ${rooms} ${isVilla ? 'villa' : 'room'}${rooms === 1 ? '' : 's'} (for ${people} guest${people === 1 ? '' : 's'})`,
       qty: nights * rooms,
       unit: rate,
     })

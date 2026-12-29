@@ -127,7 +127,12 @@ export async function POST(req: Request) {
           rows: items.map(it => ({ description: it.description, pax: it.pax, amount: Math.round(it.sell_price * it.pax * 1.15) })),
           total: Math.round(total), low: est.low, high: est.high, notes: est.notes,
         }
-        draftSummary = `A draft quotation with ${items.length} line${items.length === 1 ? '' : 's'} (about Rs ${Math.round(total).toLocaleString('en-US')} incl. VAT) was prepared from the guest's choices.`
+        // An older browser tab sends the budget as text only. The estimate then falls back to the standard rate, so say so.
+        const sel = sanitizeInput(data.selections)
+        const budgetNote = String(data.hotel_budget || '').trim() && sel.nightlyMin < 0 && !sel.hasHotel
+          ? ` The guest gave a nightly budget of ${String(data.hotel_budget).slice(0, 40)} per room, but the accommodation line uses the standard ${sel.accommodationStyle || '5-Star Resort'} rate. Please adjust it.`
+          : ''
+        draftSummary = `A draft quotation with ${items.length} line${items.length === 1 ? '' : 's'} (about Rs ${Math.round(total).toLocaleString('en-US')} incl. VAT) was prepared from the guest's choices.${budgetNote}`
       }
     } catch (autoQuoteError) {
       // The enquiry itself is already saved, so a failed draft never loses the guest's request.

@@ -156,6 +156,22 @@ function BuilderContent() {
   else if (travelDate && dayDiff(todayISO, travelDate) <= 7) checks.push({ level: 'warn', text: `Travel starts in ${dayDiff(todayISO, travelDate)} day${dayDiff(todayISO, travelDate) === 1 ? '' : 's'}. Confirm availability first.` })
   const missing = chosen.filter(c => !inQuote(c.match))
   if (missing.length) checks.push({ level: 'warn', text: `Not in the quote: ${missing.map(c => c.label).join(', ')}.` })
+  // Quantities that do not fit the party are the commonest slip: 10 travellers priced for 2 guests, or 10 rooms for 2 people.
+  const partyMatch = String(enquiryDetails?.party_size || '').match(/(\d+)\s*Adults?,\s*(\d+)\s*Child/i)
+  const partyCount = partyMatch ? Number(partyMatch[1]) + Number(partyMatch[2]) : 0
+  if (partyCount > 0) {
+    const perHead = named.filter(it => /per traveller|per person|per guest/i.test(it.desc) && it.pax !== partyCount)
+    if (perHead.length) checks.push({ level: 'warn', text: `Per-person lines do not match the ${partyCount} travellers: ${perHead.slice(0, 2).map(it => `${it.desc} (x${it.pax})`).join(', ')}.` })
+    named.filter(it => /accommodation|room|villa/i.test(it.desc) && /night/i.test(it.desc)).forEach(it => {
+      const m = it.desc.match(/(\d+)\s*nights?\s*x\s*(\d+)\s*(?:rooms?|villas?)/i)
+      if (!m) return
+      const nightsN = Number(m[1]), roomsN = Number(m[2])
+      if (roomsN > partyCount) checks.push({ level: 'error', text: `Accommodation has ${roomsN} rooms for only ${partyCount} guest${partyCount === 1 ? '' : 's'}.` })
+      else if (it.pax !== nightsN * roomsN) checks.push({ level: 'warn', text: `Accommodation says ${nightsN} nights x ${roomsN} rooms but the quantity is ${it.pax}.` })
+    })
+  }
+  const dupVat = named.filter(it => /\b(incl\.?|including|plus|\+)\s*vat\b|\bvat\b/i.test(it.desc))
+  if (dupVat.length) checks.push({ level: 'warn', text: `Line text mentions VAT (${dupVat[0].desc}). Prices here are before VAT and 15% is added once at the bottom, so check the amount is not already VAT-inclusive.` })
   const below = named.filter(it => it.cost > 0 && it.sell > 0 && it.sell < it.cost)
   if (below.length) checks.push({ level: 'warn', text: `Priced below cost: ${below.slice(0, 2).map(it => it.desc).join(', ')}.` })
   const noCost = named.filter(it => it.sell > 0 && !(it.cost > 0))
@@ -395,7 +411,7 @@ function BuilderContent() {
         <table className="w-full text-left mb-8 border-collapse">
           <thead>
             <tr className="border-b-2 border-[#1B4D3E] text-xs tracking-widest uppercase text-[#1B4D3E]">
-              <th className="py-2 font-medium">Service Description</th><th className="py-2 font-medium text-center w-20">Pax</th><th className="py-2 font-medium text-right w-32 print:hidden">Net Cost</th><th className="py-2 font-medium text-right w-32">Sell Price</th><th className="py-2 font-medium text-right w-32">Total</th><th className="print:hidden w-10"></th>
+              <th className="py-2 font-medium">Service Description</th><th className="py-2 font-medium text-center w-20">Qty</th><th className="py-2 font-medium text-right w-32 print:hidden">Net Cost</th><th className="py-2 font-medium text-right w-32">Sell (ex VAT)</th><th className="py-2 font-medium text-right w-32">Total</th><th className="print:hidden w-10"></th>
             </tr>
           </thead>
           <tbody>
