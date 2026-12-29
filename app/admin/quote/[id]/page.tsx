@@ -182,7 +182,7 @@ export default function QuotationBuilder() {
           </div>
           <div className="text-right">
             <img src="/brand/horizontal-colour.svg" alt="Peace and Afrova" className="h-12 w-auto" />
-            <div className="text-sm text-gray-500">Group Company Ltd</div>
+            
             <div className="text-sm text-gray-500 mt-2">Curepipe Forest Side, Mauritius</div>
             <div className="text-sm text-gray-500">VAT: MU12345678</div>
           </div>

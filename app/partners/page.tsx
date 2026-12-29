@@ -71,8 +71,7 @@ export default function PartnersPage() {
       <nav className="bg-[#4B2A48] px-6 py-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link href="/" className="text-white">
-            <div className="text-xs tracking-[0.3em] uppercase opacity-90 font-light">Peace and Afrova</div>
-            <div className="text-xl font-serif tracking-wide">Group Company Ltd</div>
+            <img src="/brand/horizontal-reversed.svg" alt="Peace and Afrova" className="h-16 w-auto" />
           </Link>
         </div>
       </nav>

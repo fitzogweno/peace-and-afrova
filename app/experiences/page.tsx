@@ -397,8 +397,7 @@ export default function ExperiencesPage() {
       {/* FOOTER */}
       <footer className="bg-[#4B2A48] text-white/60 py-16 px-6 mt-12">
         <div className="max-w-7xl mx-auto text-center font-light">
-          <div className="text-xs tracking-[0.3em] uppercase text-[#C9A961] mb-2 font-medium">Peace and Afrova</div>
-          <div className="font-serif text-lg text-white mb-6">Group Company Ltd</div>
+          <img src="/brand/horizontal-reversed.svg" alt="Peace and Afrova" className="h-20 w-auto mx-auto mb-6" />
           <p className="text-sm mb-6">Curepipe Forest Side, Mauritius</p>
           <div className="border-t border-white/10 pt-6 text-xs text-white/40">© 2026 Peace and Afrova Group Company Ltd.</div>
         </div>

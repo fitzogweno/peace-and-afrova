@@ -231,8 +231,7 @@ function BespokeForm() {
       <nav className="bg-[#4B2A48] px-6 py-6">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link href="/" className="text-white">
-            <div className="text-xs tracking-[0.3em] uppercase opacity-90 font-light">Peace and Afrova</div>
-            <div className="text-lg font-serif tracking-wider">Group Company Ltd</div>
+            <img src="/brand/horizontal-reversed.svg" alt="Peace and Afrova" className="h-16 w-auto" />
           </Link>
           <Link href="/" className="text-xs tracking-widest uppercase text-white/70 hover:text-[#C9A961] transition-colors flex items-center gap-2">
             <ArrowLeft size={16} /> Return to Website
