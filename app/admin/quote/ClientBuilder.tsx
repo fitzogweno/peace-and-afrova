@@ -139,71 +139,113 @@ function BuilderContent() {
   if (enquiryDetails && enquiryDetails.has_hotel !== 'yes') chosen.push({ label: `Accommodation${enquiryDetails.hotel_vibe ? ` (${enquiryDetails.hotel_vibe})` : ''}`, match: 'accommodation' })
   const inQuote = (m: string) => items.some(it => it.desc.toLowerCase().includes(m.toLowerCase()))
 
+  // Pre-send checks. 'error' blocks sending, 'warn' asks you to confirm once.
+  const briefNights = parseBrief(enquiryDetails?.interests).nights
+  const todayISO = new Date().toISOString().slice(0, 10)
+  const dayDiff = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000)
+  const named = items.filter(it => it.desc.trim())
+  const checks: { level: 'error' | 'warn'; text: string }[] = []
+  if (named.length === 0 || rawSubtotal <= 0) checks.push({ level: 'error', text: 'The quote has no priced lines.' })
+  const unpriced = named.filter(it => !(it.sell > 0))
+  if (unpriced.length) checks.push({ level: 'error', text: `${unpriced.length} line${unpriced.length === 1 ? ' has' : 's have'} no price: ${unpriced.slice(0, 2).map(it => it.desc).join(', ')}${unpriced.length > 2 ? ', ...' : ''}.` })
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) checks.push({ level: 'error', text: "The guest's email address looks invalid." })
+  if (travelDate && travelEnd && travelEnd < travelDate) checks.push({ level: 'error', text: 'The trip end date is before the start date.' })
+  if (!travelEnd) checks.push({ level: 'warn', text: 'No trip end date. The trip will be assumed to last 7 days.' })
+  if (travelDate && travelEnd && briefNights && dayDiff(travelDate, travelEnd) !== briefNights) checks.push({ level: 'warn', text: `The dates give ${dayDiff(travelDate, travelEnd)} nights but the guest asked for ${briefNights}.` })
+  if (travelDate && travelDate < todayISO) checks.push({ level: 'warn', text: 'The travel start date is in the past.' })
+  else if (travelDate && dayDiff(todayISO, travelDate) <= 7) checks.push({ level: 'warn', text: `Travel starts in ${dayDiff(todayISO, travelDate)} day${dayDiff(todayISO, travelDate) === 1 ? '' : 's'}. Confirm availability first.` })
+  const missing = chosen.filter(c => !inQuote(c.match))
+  if (missing.length) checks.push({ level: 'warn', text: `Not in the quote: ${missing.map(c => c.label).join(', ')}.` })
+  const below = named.filter(it => it.cost > 0 && it.sell > 0 && it.sell < it.cost)
+  if (below.length) checks.push({ level: 'warn', text: `Priced below cost: ${below.slice(0, 2).map(it => it.desc).join(', ')}.` })
+  const noCost = named.filter(it => it.sell > 0 && !(it.cost > 0))
+  if (noCost.length) checks.push({ level: 'warn', text: `${noCost.length} line${noCost.length === 1 ? ' has' : 's have'} no supplier cost, so the margin cannot be checked.` })
+  const totalCost = named.reduce((a, it) => a + (it.cost || 0) * it.pax, 0)
+  if (noCost.length === 0 && discountedSubtotal > 0 && totalCost > 0 && (discountedSubtotal - totalCost) / discountedSubtotal < 0.1) checks.push({ level: 'warn', text: `Margin is only ${Math.round(((discountedSubtotal - totalCost) / discountedSubtotal) * 100)}% after the discount.` })
+
   const formatPrice = (amountInMUR: number) => {
     if (quoteCurrency === 'MUR') return `Rs ${amountInMUR.toLocaleString()}`
     const converted = amountInMUR * currentRate
     return new Intl.NumberFormat('en-US', { style: 'currency', currency: quoteCurrency, maximumFractionDigits: 0 }).format(converted)
   }
 
-  async function handleSave() {
-    setIsSaving(true)
-    
-    // We will delete the old draft items and re-insert to prevent duplicates
-    // In a production app, you would update the existing items.
-    
+  // Saves the quote and returns its client reference, or null if it failed. Used by Save and by Confirm and send.
+  async function persist(): Promise<string | null> {
     const res = await adminFetch('/api/quote', {
       method: 'POST',
-      body: JSON.stringify({ 
-        enquiry_id: enquiryId, 
-        travel_start: travelDate, 
+      body: JSON.stringify({
+        enquiry_id: enquiryId,
+        travel_start: travelDate,
         travel_end: travelEnd || null,
-        subtotal: discountedSubtotal, 
-        vat, 
-        total: totalMUR, 
+        subtotal: discountedSubtotal,
+        vat,
+        total: totalMUR,
         currency: quoteCurrency,
         exchange_rate: currentRate,
         items,
         existing_ref: savedRef // Pass the draft ref if it exists
       })
     })
-    
-    if (res.ok) {
-      const data = await res.json()
-      setSavedRef(data.ref)
-      alert(`Proforma Invoice saved! Reference: ${data.ref}`)
-    } else {
-      alert('Failed to save quote.')
-    }
+    if (!res.ok) return null
+    const data = await res.json()
+    setSavedRef(data.ref)
+    return data.ref as string
+  }
+
+  async function handleSave() {
+    setIsSaving(true)
+    const ref = await persist()
+    if (ref) alert(`Proforma Invoice saved! Reference: ${ref}`)
+    else alert('Failed to save quote.')
     setIsSaving(false)
+  }
+
+  // Sends the saved quote. Returns true when the email went out.
+  async function sendRef(ref: string, quiet: boolean): Promise<boolean> {
+    const res = await adminFetch('/api/send-quote', {
+      method: 'POST',
+      body: JSON.stringify({ quoteRef: ref, clientEmail: customerEmail, clientName: customerName, currency: quoteCurrency, language: 'EN' })
+    })
+    if (!res.ok) { alert('Failed to send email.'); return false }
+    const j = await res.json().catch(() => ({}))
+    if (j.tailored) { setGuestRequest(''); alert(`Tailored proposal sent to ${customerEmail}. Their request is now closed and they were alerted.`) }
+    else if (!quiet) alert(`Proforma Invoice successfully sent to ${customerEmail}!`)
+    return true
   }
 
   async function handleSendEmail() {
     if (!savedRef || savedRef.startsWith('DRAFT-')) return alert("Please press Save first. Saving gives the quote the reference the client's link needs.")
     setIsSending(true)
-    const res = await adminFetch('/api/send-quote', {
-      method: 'POST',
-      body: JSON.stringify({ quoteRef: savedRef, clientEmail: customerEmail, clientName: customerName, currency: quoteCurrency, language: 'EN' })
-    })
-    if (res.ok) {
-      const j = await res.json().catch(() => ({}))
-      if (j.tailored) { setGuestRequest(''); alert(`Tailored proposal sent to ${customerEmail}. Their request is now closed and they were alerted.`) }
-      else alert(`Proforma Invoice successfully sent to ${customerEmail}!`)
-    }
-    else alert('Failed to send email.')
+    await sendRef(savedRef, false)
+    setIsSending(false)
+  }
+
+  // One step: check, save, send. Blocks on errors, asks once when there are warnings.
+  async function handleConfirmAndSend() {
+    const errors = checks.filter(c => c.level === 'error')
+    const warns = checks.filter(c => c.level === 'warn')
+    if (errors.length) return alert('Fix these before sending:\n\n' + errors.map(c => '- ' + c.text).join('\n'))
+    const summary = `Send this quote to ${customerName} (${customerEmail})?\nTotal ${formatPrice(totalMUR)} incl. VAT.`
+    const msg = warns.length ? `${summary}\n\nCheck first:\n${warns.map(c => '- ' + c.text).join('\n')}\n\nSend anyway?` : summary
+    if (!window.confirm(msg)) return
+    setIsSending(true)
+    const ref = await persist()
+    if (!ref) { alert('The quote could not be saved, so nothing was sent.'); setIsSending(false); return }
+    if (await sendRef(ref, true)) alert(`Sent to ${customerEmail}. Reference ${ref}.`)
     setIsSending(false)
   }
 
   return (
     <div className="min-h-screen bg-[#F5F0E6] flex flex-col font-sans text-[#1A1A1A]">
-      <nav className="bg-[#1B4D3E] text-white px-6 py-4 flex items-center justify-between print:hidden">
+      <nav className="bg-[#1B4D3E] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 print:hidden">
         <div className="flex items-center gap-6">
           <Link href="/admin" className="hover:text-[#C9A961] transition"><ArrowLeft size={20} /></Link>
           <div>
             <div className="text-xs tracking-[0.2em] uppercase text-[#C9A961]">Proforma Invoice Builder</div>
-            <div className="font-serif text-lg">Client: {customerName}</div>
+            <div className="font-serif text-lg whitespace-nowrap">Client: {customerName}</div>
           </div>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3">
           
           <div className="flex items-center gap-2 bg-[#133A2E] border border-[#C9A961] rounded-sm px-3 py-1">
             <span className="text-[10px] uppercase tracking-widest text-[#C9A961]">Terms:</span>
@@ -221,11 +263,22 @@ function BuilderContent() {
               <option value="GBP" className="text-black">GBP (£)</option>
             </select>
           </div>
-          <button onClick={handleSave} disabled={isSaving} className="flex items-center gap-2 bg-[#C9A961] text-[#1B4D3E] px-6 py-2 text-sm font-medium hover:bg-white transition disabled:opacity-50"><Save size={16} /> {isSaving ? 'Saving...' : 'Save'}</button>
-          <button onClick={handleSendEmail} disabled={isSending || !savedRef || savedRef.startsWith('DRAFT-')} className="flex items-center gap-2 bg-[#3D8B8B] text-white px-6 py-2 text-sm font-medium hover:bg-[#2C6B6B] transition disabled:opacity-50"><Send size={16} /> {isSending ? 'Sending...' : 'Send to Client'}</button>
-          <button onClick={() => window.print()} className="flex items-center gap-2 border border-white/30 text-white px-6 py-2 text-sm font-medium hover:bg-white/10 transition"><Printer size={16} /> Print</button>
+          <button onClick={handleSave} disabled={isSaving} style={{ backgroundColor: 'transparent', color: '#fff', border: '1px solid #C9A961' }} className="flex items-center gap-2 bg-[#C9A961] text-[#1B4D3E] px-4 py-2 whitespace-nowrap text-sm font-medium hover:bg-white transition disabled:opacity-50"><Save size={16} /> {isSaving ? 'Saving...' : 'Save'}</button>
+          <button onClick={handleSendEmail} disabled={isSending || !savedRef || savedRef.startsWith('DRAFT-')} className="flex items-center gap-2 bg-[#3D8B8B] text-white px-4 py-2 whitespace-nowrap text-sm font-medium hover:bg-[#2C6B6B] transition disabled:opacity-50"><Send size={16} /> {isSending ? 'Sending...' : 'Send to Client'}</button>
+          <button onClick={handleConfirmAndSend} disabled={isSending || isSaving} style={{ backgroundColor: '#C9A961', color: '#1B4D3E', border: '1px solid #C9A961' }} className="flex items-center gap-2 bg-white text-[#1B4D3E] px-4 py-2 whitespace-nowrap text-sm font-bold hover:bg-[#C9A961] transition disabled:opacity-50"><Send size={16} /> {isSending ? 'Sending...' : 'Confirm & Send'}</button>
+          <button onClick={() => window.print()} className="flex items-center gap-2 border border-white/30 text-white px-4 py-2 whitespace-nowrap text-sm font-medium hover:bg-white/10 transition"><Printer size={16} /> Print</button>
         </div>
       </nav>
+      {enquiryDetails && <div className={`print:hidden border-b px-6 py-3 text-sm ${checks.some(c => c.level === 'error') ? 'bg-red-50 border-red-200 text-red-900' : checks.length ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-green-50 border-green-200 text-green-900'}`} role="status" aria-live="polite">
+        {checks.length === 0 ? (
+          <span><strong>Ready to send.</strong> Prices, dates and the guest&apos;s choices all check out. Press Confirm &amp; Send.</span>
+        ) : (
+          <div>
+            <strong>{checks.some(c => c.level === 'error') ? 'Fix before sending:' : 'Check before sending:'}</strong>
+            <ul className="mt-1 space-y-0.5">{checks.map(c => <li key={c.text}>{c.level === 'error' ? 'x ' : '! '}{c.text}</li>)}</ul>
+          </div>
+        )}
+      </div>}
       {guestRequest && (
         <div className="bg-amber-50 border-b border-amber-300 text-amber-900 px-6 py-3 text-sm print:hidden" role="status">
           <strong>The guest asked for changes:</strong> {guestRequest}
