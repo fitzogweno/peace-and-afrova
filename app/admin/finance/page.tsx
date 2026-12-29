@@ -73,10 +73,10 @@ export default function FinanceDashboard() {
           <div className="flex items-center gap-2 mb-6 text-[#1B4D3E]"><BarChart3 size={20} /><h2 className="font-serif text-xl">Monthly Revenue vs Profit</h2></div>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+              <BarChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5DFD3" />
                 <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#4A4A4A', fontSize: 12 }} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fill: '#4A4A4A', fontSize: 12 }} tickFormatter={(value: number) => `Rs ${value / 1000}k`} />
+                <YAxis width={64} axisLine={false} tickLine={false} tick={{ fill: '#4A4A4A', fontSize: 12 }} tickFormatter={(value: number) => `Rs ${Math.round(value / 1000)}k`} />
                 <Tooltip cursor={{ fill: '#F5F0E6' }} contentStyle={{ borderRadius: '0', border: '1px solid #E5DFD3' }} />
                 <Bar dataKey="revenue" name="Revenue" fill="#3D8B8B" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="profit" name="Profit" fill="#C9A961" radius={[4, 4, 0, 0]} />

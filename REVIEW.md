@@ -357,3 +357,9 @@ Open: replace the bank placeholders shown to guests (`[Your Bank Name - MCB / SB
 - `app/admin/admin.css`: scoped to `.adm`. Hairline borders, square corners, no shadows, sans headings, tabular numbers. It also restyles the existing screens without editing each one.
 - `app/admin/page.tsx` (Mission control): key-number strip, next arrivals as T-minus countdowns (red inside 3 days, LIVE while travelling), pipeline bars by stage, trips that need a person (from the Trips data), then the unchanged Attention required cards (tailor request buttons included) and recent enquiries.
 - Tests: nav unit checks, Trips browser 11, tailor 6, payments UI 12, admin login suite 19 (updated: it looked for "Auto-Dispatch" in the sidebar, which is now a tab), live arrival, bespoke 8, magic link 7, plus palette and shortcut checks.
+
+## Admin polish after first look (29 Dec 2026)
+- One content column for every screen (80rem, same left edge as the tab strip). Before, pages centred themselves at different widths, so tabs and headings did not line up.
+- Breadcrumb shows the open tab ("Money / Payments") instead of repeating the entry name.
+- Buttons: main actions are ink, secondary gold ones are outlined gold (were solid green and solid gold blocks). Cards use white panels with hairlines.
+- Requests Hub inner tabs now match the new tab style (behaviour untouched). Finance: chart axis no longer clips "Rs" and rounds to whole thousands; the "Total est. profit" label is readable on the green card (a heading colour rule had hidden it). File pickers and table headers restyled.

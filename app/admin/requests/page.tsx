@@ -169,7 +169,7 @@ export default function AdminRequests() {
         <div className="flex gap-8">
           <button 
             onClick={() => setActiveTab('clients')}
-            className={`pb-4 text-sm font-bold uppercase tracking-widest flex items-center gap-2 transition border-b-2 ${activeTab === 'clients' ? 'border-[#C9A961] text-[#1B4D3E]' : 'border-transparent text-gray-500 hover:text-[#1B4D3E]'}`}
+            className={`pb-2.5 text-[13px] font-medium flex items-center gap-2 transition border-b-2 ${activeTab === 'clients' ? 'border-[#0E1210] text-[#0E1210]' : 'border-transparent text-gray-500 hover:text-[#1B4D3E]'}`}
           >
             <Sparkles size={18} /> Client Upsells & Concierge
             {clientRequests.length > 0 && <span className="bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full ml-1">{clientRequests.length}</span>}
@@ -177,7 +177,7 @@ export default function AdminRequests() {
           
           <button 
             onClick={() => setActiveTab('partners')}
-            className={`pb-4 text-sm font-bold uppercase tracking-widest flex items-center gap-2 transition border-b-2 ${activeTab === 'partners' ? 'border-[#C9A961] text-[#1B4D3E]' : 'border-transparent text-gray-500 hover:text-[#1B4D3E]'}`}
+            className={`pb-2.5 text-[13px] font-medium flex items-center gap-2 transition border-b-2 ${activeTab === 'partners' ? 'border-[#0E1210] text-[#0E1210]' : 'border-transparent text-gray-500 hover:text-[#1B4D3E]'}`}
           >
             <Send size={18} /> Partner Requests
           </button>

@@ -64,6 +64,9 @@ function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   const current = navFor(pathname)
+  // Breadcrumb: group / screen. For a tabbed entry the screen is the open tab, so "Money / Money" never appears.
+  const openTab = current?.tabs?.find((t) => pathname === t.href || pathname.startsWith(t.href + '/'))
+  const crumb = pathname === ACCOUNT_HREF ? 'Account and security' : (openTab && openTab.label !== current?.group ? openTab.label : current?.label) || 'Admin'
   const [menuOpen, setMenuOpen] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [clock, setClock] = useState('')
@@ -182,7 +185,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-20 h-12 bg-[#F7F6F2]/90 backdrop-blur border-b border-[#E3E1D9] flex items-center gap-4 px-4 md:px-10 print:hidden">
           <button className="md:hidden p-1 -ml-1" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
           <nav className="adm-label flex items-center gap-2 min-w-0" aria-label="Breadcrumb">
-            <span>{current?.group || 'Admin'}</span><span aria-hidden>/</span><span className="!text-[#0E1210] truncate">{current?.label || (pathname === ACCOUNT_HREF ? 'Account and security' : 'Admin')}</span>
+            <span>{current?.group || 'Admin'}</span><span aria-hidden>/</span><span className="!text-[#0E1210] truncate">{crumb}</span>
           </nav>
           <div className="flex-1" />
           <span className="adm-label hidden sm:inline" title="Mauritius time">MUT <span className="adm-num !text-[#0E1210] text-xs tracking-normal">{clock || '--:--'}</span></span>
@@ -200,7 +203,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
           )}
           {/* Tabs: sibling screens that used to be separate sidebar entries */}
           {current?.tabs && (
-            <div role="tablist" aria-label={`${current.label} sections`} className="max-w-6xl mx-auto mb-6 flex gap-6 border-b border-[#E3E1D9] print:hidden">
+            <div role="tablist" aria-label={`${current.label} sections`} className="max-w-[80rem] mb-6 flex gap-6 border-b border-[#E3E1D9] print:hidden">
               {current.tabs.map((t) => {
                 const on = pathname === t.href || pathname.startsWith(t.href + '/')
                 return (
@@ -209,7 +212,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
               })}
             </div>
           )}
-          {children}
+          <div className="adm-page">{children}</div>
         </main>
       </div>
 
