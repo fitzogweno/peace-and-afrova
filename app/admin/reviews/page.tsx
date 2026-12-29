@@ -45,7 +45,7 @@ export default function AdminReviews() {
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="font-medium text-[#1B4D3E]">{review.client_name}</span>
-                    <span className="text-xs text-gray-400">({review.email})</span>
+                    {review.email && <span className="text-xs text-gray-400">({review.email})</span>}
                   </div>
                   <div className="flex gap-1 text-[#C9A961]">
                     {[...Array(review.rating)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}

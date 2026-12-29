@@ -78,7 +78,7 @@ export default function FinanceDashboard() {
                 <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#4A4A4A', fontSize: 12 }} />
                 <YAxis width={64} axisLine={false} tickLine={false} tick={{ fill: '#4A4A4A', fontSize: 12 }} tickFormatter={(value: number) => `Rs ${Math.round(value / 1000)}k`} />
                 <Tooltip cursor={{ fill: '#F5F0E6' }} contentStyle={{ borderRadius: '0', border: '1px solid #E5DFD3' }} />
-                <Bar dataKey="revenue" name="Revenue" fill="#3D8B8B" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="revenue" name="Revenue" fill="#0E1210" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="profit" name="Profit" fill="#C9A961" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>

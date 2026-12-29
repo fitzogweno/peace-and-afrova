@@ -363,3 +363,4 @@ Open: replace the bank placeholders shown to guests (`[Your Bank Name - MCB / SB
 - Breadcrumb shows the open tab ("Money / Payments") instead of repeating the entry name.
 - Buttons: main actions are ink, secondary gold ones are outlined gold (were solid green and solid gold blocks). Cards use white panels with hairlines.
 - Requests Hub inner tabs now match the new tab style (behaviour untouched). Finance: chart axis no longer clips "Rs" and rounds to whole thousands; the "Total est. profit" label is readable on the green card (a heading colour rule had hidden it). File pickers and table headers restyled.
+- Rate catalog prices show thousands separators (Rs 45,000). Reviews no longer shows empty brackets when a review has no email. Finance chart revenue bars are ink instead of teal.

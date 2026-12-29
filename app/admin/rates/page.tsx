@@ -86,8 +86,8 @@ export default function RateManager() {
                 {loading ? (<tr><td colSpan={4} className="p-4 text-center">Loading...</td></tr>) : services.map((service) => (
                   <tr key={service.id} className="border-b border-[#E5DFD3] hover:bg-[#FAF7F0] transition">
                     <td className="p-4"><div className="font-medium text-[#1B4D3E]">{service.name}</div><div className="text-xs text-[#3D8B8B]">{service.category}</div></td>
-                    <td className="p-4 text-right">Rs {service.net_cost}</td>
-                    <td className="p-4 text-right font-medium text-[#1B4D3E]">Rs {service.sell_price}</td>
+                    <td className="p-4 text-right">Rs {Number(service.net_cost).toLocaleString('en-US')}</td>
+                    <td className="p-4 text-right font-medium text-[#1B4D3E]">Rs {Number(service.sell_price).toLocaleString('en-US')}</td>
                     <td className="p-4 text-center"><button onClick={() => handleDelete(service.id)} className="text-red-400 hover:text-red-600 transition p-2"><Trash2 size={16} /></button></td>
                   </tr>
                 ))}
