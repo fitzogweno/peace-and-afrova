@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import JsonLd from '../../components/JsonLd'
+import { breadcrumbs, serviceSchema } from '../../../lib/seo'
 
 export const metadata: Metadata = {
   title: 'Seychelles Island Hopping Scenic Flight | Peace and Afrova',
@@ -12,5 +14,10 @@ export const metadata: Metadata = {
 }
 
 export default function SeychellesHelicopterLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  return (
+    <>
+      <JsonLd data={[serviceSchema({ name: 'Seychelles Island Hopping Scenic Flight', path: '/experiences/seychelles-helicopter', description: 'A 90-minute private scenic flight over Mahé, Praslin and La Digue in an Airbus H-120.', area: 'Seychelles' }), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Experiences', path: '/experiences' }, { name: 'Seychelles Island Hopping Scenic Flight', path: '/experiences/seychelles-helicopter' }])]} />
+      {children}
+    </>
+  )
 }

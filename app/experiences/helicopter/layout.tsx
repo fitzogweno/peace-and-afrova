@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import JsonLd from '../../components/JsonLd'
+import { breadcrumbs, serviceSchema } from '../../../lib/seo'
 
 export const metadata: Metadata = {
   title: 'The Underwater Waterfall Helicopter Tour | Peace and Afrova',
@@ -12,5 +14,10 @@ export const metadata: Metadata = {
 }
 
 export default function MauritiusHelicopterLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  return (
+    <>
+      <JsonLd data={[serviceSchema({ name: 'The Underwater Waterfall Helicopter Tour', path: '/experiences/helicopter', description: 'A 45-minute private scenic helicopter flight over Le Morne, Chamarel and the Black River Gorges in Mauritius, including the Underwater Waterfall illusion, in an Airbus H130.', area: 'Mauritius' }), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Experiences', path: '/experiences' }, { name: 'The Underwater Waterfall Helicopter Tour', path: '/experiences/helicopter' }])]} />
+      {children}
+    </>
+  )
 }

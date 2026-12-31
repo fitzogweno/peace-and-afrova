@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import JsonLd from '../../components/JsonLd'
+import { breadcrumbs, serviceSchema } from '../../../lib/seo'
 
 export const metadata: Metadata = {
   title: 'Piton de la Fournaise Volcano Flight | Peace and Afrova',
@@ -12,5 +14,10 @@ export const metadata: Metadata = {
 }
 
 export default function ReunionHelicopterLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  return (
+    <>
+      <JsonLd data={[serviceSchema({ name: 'Piton de la Fournaise Volcano Flight', path: '/experiences/reunion-helicopter', description: 'A 25-minute private helicopter flight over the Piton de la Fournaise volcano and the cirques of Réunion Island.', area: 'Réunion' }), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Experiences', path: '/experiences' }, { name: 'Piton de la Fournaise Volcano Flight', path: '/experiences/reunion-helicopter' }])]} />
+      {children}
+    </>
+  )
 }

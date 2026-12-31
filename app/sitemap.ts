@@ -13,5 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/policies/terms', '/policies/privacy', '/policies/legal',
       ]
     : ['/', '/about', '/contact', '/policies/terms', '/policies/privacy']
-  return paths.map((path) => ({ url: `${SITE}${path === '/' ? '' : path}`, priority: path === '/' ? 1 : 0.7 }))
+  const lastModified = new Date(process.env.NEXT_PUBLIC_SITE_UPDATED || '2026-12-31')
+  const priority = (p: string) => (p === '/' ? 1 : p.startsWith('/destinations') || p.startsWith('/journeys') || p === '/bespoke' || p.startsWith('/experiences') ? 0.8 : p.startsWith('/policies') ? 0.3 : 0.6)
+  return paths.map((path) => ({ url: `${SITE}${path === '/' ? '' : path}`, lastModified, changeFrequency: path === '/' ? 'weekly' as const : 'monthly' as const, priority: priority(path) }))
 }
