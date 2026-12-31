@@ -37,10 +37,12 @@ export function organizationGraph(tourOperator: boolean) {
       postalCode: '1743-10',
       addressCountry: 'MU',
     },
-    contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: '+23057400125', email: 'hello@peaceandafrova.com' }],
+    contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: '+23057400125', email: 'hello@peaceandafrova.com', availableLanguage: ['English', 'French'] }],
   }
   if (tourOperator) {
     org.description = HOME_DESC
+    org.foundingDate = '2026'
+    org.knowsLanguage = ['en', 'fr']
     org.slogan = 'The Indian Ocean, on your own terms.'
     org.areaServed = AREAS.map((a) => ({ '@type': 'Place', name: a.name, url: `${SITE_URL}/destinations/${a.slug}` }))
     org.knowsAbout = ['Private travel in the Indian Ocean', 'Destination management in Mauritius', 'Private transfers', 'Helicopter tours', 'Honeymoon travel', 'Family travel', 'Island hopping between Mauritius, Rodrigues, Réunion and Seychelles']

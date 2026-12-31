@@ -111,10 +111,6 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-8 flex flex-col lg:flex-row justify-between items-center gap-6">
           <div className="text-xs text-white/50 text-center lg:text-left">© {year ?? ''} Peace and Afrova Group Company Ltd. — All rights reserved.</div>
           <div className="flex gap-3">
-            <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#C9A961] hover:text-[#4B2A48] transition-all" aria-label="Facebook"><Facebook size={16} /></a>
-            <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#C9A961] hover:text-[#4B2A48] transition-all" aria-label="Instagram"><Instagram size={16} /></a>
-            <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#C9A961] hover:text-[#4B2A48] transition-all" aria-label="TikTok"><TikTok size={16} /></a>
-            <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#C9A961] hover:text-[#4B2A48] transition-all" aria-label="LinkedIn"><Linkedin size={16} /></a>
             <a href="https://wa.me/23057400125" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-all" aria-label="WhatsApp"><MessageCircle size={16} /></a>
           </div>
           <div className="flex flex-wrap justify-center gap-4 text-xs text-white/50 uppercase tracking-widest">
