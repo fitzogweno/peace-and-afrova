@@ -89,7 +89,7 @@ export default function ReunionHelicopterPage() {
           <div className="bg-[#FAF7F0] border border-[#E5DFD3] border-l-4 border-l-[#C9A961] p-6">
             <h3 className="font-bold text-[#4B2A48] mb-3 flex items-center gap-2"><AlertTriangle size={18} className="text-[#C9A961]"/> Payment & Cancellation Policy</h3>
             <ul className="text-sm text-[#4A4A4A] space-y-2 list-disc pl-5 font-light">
-              <li><strong>Deposit:</strong> 30% required to confirm. Balance due 7 days before flight.</li>
+              <li><strong>Deposit:</strong> 30% required to confirm. Balance due 30 days before the flight (or a week after the deposit for closer bookings).</li>
               <li><strong>Cancellation &gt; 48h:</strong> 100% refund.</li>
               <li><strong>Cancellation &lt; 48h:</strong> Subject to Corail Hélicoptères terms.</li>
               <li><strong>Weather:</strong> If the pilot cancels, you receive a 100% refund or free reschedule.</li>

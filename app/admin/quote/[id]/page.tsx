@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from 'react'
+import { POLICY } from '../../../../lib/policy'
 import Link from 'next/link'
 import { ArrowLeft, Plus, Trash2, Printer, Save, Percent, Send } from 'lucide-react'
 import { useParams } from 'next/navigation'
@@ -334,8 +335,8 @@ export default function QuotationBuilder() {
             </div>
             <div>
               <p className="font-medium text-[#4B2A48] mb-1">Terms</p>
-              <p>• 30% deposit required to confirm.</p>
-              <p>• Balance due 60 days prior to travel.</p>
+              <p>• {Math.round(POLICY.depositRate * 100)}% deposit required to confirm.</p>
+              <p>• Balance due {POLICY.balanceDueDays} days before travel (a week after the deposit if you book closer).</p>
               <p>• Quote valid for 14 days.</p>
               <p className="mt-4 font-medium text-[#A3502F]">
                 * This is a Proforma Invoice.
@@ -346,7 +347,7 @@ export default function QuotationBuilder() {
 
         <div className="mt-8 pt-6 border-t border-[#E5DFD3] text-xs text-gray-500 leading-relaxed text-center">
           <p className="font-medium text-[#4B2A48] mb-2">Cancellation Policy</p>
-          <p>Cancellations made 60 days prior to travel (peak season) or 30 days prior (non-peak) will be refunded minus a 10% admin fee. Cancellations within 30 days are non-refundable.</p>
+          <p>Cancellation charges, as a share of the trip total: {POLICY.tiers.map((t) => `${t.label.toLowerCase()} ${Math.round(t.rate * 100)}%`).join('; ')}. Anything paid above the charge is returned or held as travel credit. Terms version {POLICY.version}.</p>
         </div>
 
       </main>

@@ -24,10 +24,10 @@ export async function GET(req: Request) {
       }
     }))
     const claimedIds = new Set(claims.map((c) => c.bookingId))
-    const { data: open } = await db.from('bookings').select('id, booking_ref, customer_name, travel_start, payment_status, created_at').in('payment_status', ['Pending', 'Partially Paid']).order('travel_start', { ascending: true })
+    const { data: open } = await db.from('bookings').select('id, booking_ref, customer_name, travel_start, payment_status, operations_status, created_at').in('payment_status', ['Pending', 'Partially Paid']).order('travel_start', { ascending: true })
     const waiting: any[] = []
     for (const b of open || []) {
-      if (claimedIds.has(b.id)) continue
+      if (claimedIds.has(b.id) || (b as any).operations_status === 'Cancelled') continue
       const st = await paymentState(b.id)
       if (!st) continue
       const type: PayType = b.payment_status === 'Pending' ? 'Deposit' : 'Balance'

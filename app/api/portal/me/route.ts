@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
 import { getPortalUser, likeLiteral } from '../../../../lib/portal-auth'
+import { subscribe } from '../../../../lib/marketing'
 
 // Dashboard data for the signed-in customer. Also links the Supabase login to the customer record,
 // but only once the email address is VERIFIED (otherwise anyone could register someone else's email and claim their trips).
@@ -12,6 +13,8 @@ export async function GET(req: Request) {
   }
 
   const db = supabaseAdmin()
+  // Details the guest typed on the sign-up form (kept by the sign-in provider until the email is verified).
+  const typedName = typeof user.meta.full_name === 'string' ? user.meta.full_name.replace(/\s+/g, ' ').trim().slice(0, 120) : ''
   let { data: customer } = await db.from('customers').select('id, full_name').eq('auth_id', user.id).maybeSingle()
 
   if (!customer) {
@@ -22,11 +25,26 @@ export async function GET(req: Request) {
       customer = { id: existing.id, full_name: existing.full_name }
     } else {
       const { data: created } = await db
-        .from('customers').insert({ email: user.email, auth_id: user.id, full_name: 'Valued Guest' }).select('id, full_name').single()
+        .from('customers').insert({ email: user.email, auth_id: user.id, full_name: typedName || 'Valued Guest' }).select('id, full_name').single()
       customer = created
     }
   }
   if (!customer) return NextResponse.json({ error: 'Could not load your account' }, { status: 500 })
+
+  try {
+    if (typedName && (!customer.full_name || customer.full_name === 'Valued Guest')) {
+      await db.from('customers').update({ full_name: typedName }).eq('id', customer.id)
+      customer = { ...customer, full_name: typedName }
+    }
+    // The offers tick-box from the sign-up form is acted on once, after the email is verified, then cleared so a later
+    // "unsubscribe" is never undone by an old sign-up choice.
+    if (user.meta.marketing_opt_in === true) {
+      const r = await subscribe(user.email, customer.full_name === 'Valued Guest' ? null : customer.full_name, 'portal_signup')
+      if (r.ok) await db.auth.admin.updateUserById(user.id, { user_metadata: { marketing_opt_in: false } })
+    }
+  } catch (err) {
+    console.error('PORTAL SIGN-UP FOLLOW-UP FAILED:', err)
+  }
 
   const { data: bookings } = await db
     .from('bookings')

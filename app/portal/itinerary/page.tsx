@@ -148,7 +148,7 @@ function ItineraryContent() {
         </div>
       )}
       <div className="max-w-4xl mx-auto">
-        <TripCountdown travelStart={booking.travel_start} paymentStatus={booking.payment_status} intakeSubmitted={booking.intake_submitted} change={change} />
+        <TripCountdown travelStart={booking.travel_start} paymentStatus={booking.payment_status} intakeSubmitted={booking.intake_submitted} balanceDueDate={(booking as any).balance_due_date} change={change} />
         <RouteMap bookingRef={booking.booking_ref} />
         <GuestCodeCard code={code} />
         <TripCompanion bookingRef={booking.booking_ref} savedAt={savedAt} />

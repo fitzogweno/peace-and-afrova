@@ -238,7 +238,7 @@ function HubContent() {
           </div>
         </div>
 
-        {booking && <TripCountdown travelStart={booking.travel_start ?? quote.enquiries?.travel_start} paymentStatus={booking.payment_status} intakeSubmitted={booking.intake_submitted} />}
+        {booking && <TripCountdown travelStart={booking.travel_start ?? quote.enquiries?.travel_start} paymentStatus={booking.payment_status} intakeSubmitted={booking.intake_submitted} balanceDueDate={(booking as any).balance_due_date} />}
         <GuestCodeCard code={code} />
         <TripCompanion bookingRef={quote.booking_ref} />
         {booking && !isFullyPaid && <div className="mb-8"><PaymentPanel bookingRef={quote.booking_ref} /></div>}

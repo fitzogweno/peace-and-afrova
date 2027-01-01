@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { logJourney } from '../../../lib/journey-log'
 import { supabaseAdmin } from '../../../lib/supabase-admin'
 import { DEPOSIT_RATE, round2 } from '../../../lib/pricing'
+import { POLICY, balanceDueDate } from '../../../lib/policy'
 import { rateLimit } from '../../../lib/rate-limit'
 
 // Client action. Everything that matters (total, dates, name) is read from the database.
@@ -55,19 +56,20 @@ export async function POST(req: Request) {
     const customerName = c?.full_name || String(body.customerName || '').slice(0, 120)
     const depositAmount = round2(total * DEPOSIT_RATE)
 
-    const { data: booking, error: bookingError } = await supabase
-      .from('bookings')
-      .insert({
-        booking_ref: quote.booking_ref,
-        quotation_id: quote.id,
-        customer_name: customerName,
-        travel_start: quote.travel_start,
-        total_amount: total,
-        payment_status: 'Pending',
-        operations_status: 'Awaiting Suppliers',
-      })
-      .select('id')
-      .single()
+    // Evidence of what the guest agreed to: the rules in force, when, and from where. Stored with the booking.
+    const { data: qx } = await supabase.from('quotations').select('currency, exchange_rate').eq('id', quote.id).maybeSingle()
+    const fwd = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim().slice(0, 64) || null
+    const snapshot = {
+      policyVersion: POLICY.version, depositRate: POLICY.depositRate, depositAmount,
+      balanceDueDate: quote.travel_start ? balanceDueDate(String(quote.travel_start), null) : null,
+      balanceDueDays: POLICY.balanceDueDays, cancellationTiers: POLICY.tiers.map((t) => ({ minDays: t.minDays, rate: t.rate })),
+      currency: (qx as any)?.currency || null, exchangeRate: (qx as any)?.exchange_rate ?? null, totalMUR: total,
+    }
+    const base = { booking_ref: quote.booking_ref, quotation_id: quote.id, customer_name: customerName, travel_start: quote.travel_start, total_amount: total, payment_status: 'Pending', operations_status: 'Awaiting Suppliers' }
+    let ins = await supabase.from('bookings').insert({ ...base, policy_snapshot: snapshot, accepted_at: new Date().toISOString(), accepted_ip: fwd, accepted_ua: (req.headers.get('user-agent') || '').slice(0, 200) || null }).select('id').single()
+    // If the evidence columns are not there yet, never lose the booking over it.
+    if (ins.error && /policy_snapshot|accepted_/.test(ins.error.message || '')) ins = await supabase.from('bookings').insert(base).select('id').single()
+    const { data: booking, error: bookingError } = ins
     if (bookingError) throw bookingError
 
     const { error: paymentError } = await supabase.from('payments').insert({

@@ -8,6 +8,7 @@ import TripCompanion from '../../components/TripCompanion'
 import GuestCodeCard from '../../components/GuestCodeCard'
 import PaymentPanel from '../../components/PaymentPanel'
 import { formatQuoteMoney } from '../../../lib/quote-money'
+import { POLICY, balanceDueDate as policyDueDate } from '../../../lib/policy'
 
 function PortalContent() {
   const searchParams = useSearchParams()
@@ -96,10 +97,8 @@ function PortalContent() {
   const itemsSum = lineItems.reduce((a, it) => a + (Number(it.total_line) || 0), 0)
   const discountAmt = Math.max(0, itemsSum - (Number(quote.subtotal) || itemsSum))
 
-  const departureDate = quote.travel_start ? new Date(quote.travel_start) : new Date()
-  const balanceDueDate = new Date(departureDate)
-  balanceDueDate.setDate(balanceDueDate.getDate() - 7)
-  const formattedBalanceDate = balanceDueDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+  const balanceDueIso = quote.travel_start ? policyDueDate(String(quote.travel_start), null) : null
+  const formattedBalanceDate = balanceDueIso ? new Date(balanceDueIso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : ''
 
   return (
     <div className="min-h-screen bg-[#F5F0E6] py-12 px-6 font-sans text-[#1A1A1A]">
@@ -215,7 +214,7 @@ function PortalContent() {
               </div>
 
               <div className="flex justify-between items-center mb-2 pb-2 border-b border-[#E5DFD3]">
-                <span className="text-sm font-medium text-[#4B2A48]">Deposit Due Now (30%)</span>
+                <span className="text-sm font-medium text-[#4B2A48]">Deposit Due Now ({Math.round(POLICY.depositRate * 100)}%)</span>
                 <span className="text-xl font-serif text-[#4B2A48]">{formatQuotePrice(paymentData.depositAmount)}</span>
               </div>
               
@@ -223,7 +222,7 @@ function PortalContent() {
                 <div>
                   <span className="text-sm font-medium text-[#4B2A48]">Final Balance</span>
                   <p className="text-[10px] text-red-600 font-bold uppercase tracking-wider mt-1 flex items-center gap-1">
-                    <AlertCircle size={12} /> Due 7 days before departure ({formattedBalanceDate})
+                    <AlertCircle size={12} /> Due {POLICY.balanceDueDays} days before departure ({formattedBalanceDate}), or a week after your deposit if you book closer to travel
                   </p>
                 </div>
                 <span className="text-xl font-serif text-[#4B2A48]">{formatQuotePrice(adjustedTotal - paymentData.depositAmount)}</span>

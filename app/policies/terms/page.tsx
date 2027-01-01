@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { POLICY } from '../../../lib/policy'
 import { ArrowLeft, ShieldCheck, FileText, ChevronRight, MessageCircle, Music2, Phone, Mail, MapPin } from 'lucide-react'
 
 const Badge = ({ text }: { text: string }) => (
@@ -109,7 +110,7 @@ export default function TermsPage() {
                     <span className="text-[#C9A961] font-bold">&quot;Provisional Hold&quot;</span> — A temporary reservation of travel components for up to 21 days, pending payment of a commitment deposit. This is not a confirmed booking.
                   </div>
                   <div>
-                    <span className="text-[#C9A961] font-bold">&quot;Commitment Deposit&quot;</span> — The initial non-refundable payment (25% or 50%) required to secure your reservation and trigger supplier confirmations.
+                    <span className="text-[#C9A961] font-bold">&quot;Commitment Deposit&quot;</span> — The initial payment (30% of the trip total) required to secure your reservation and trigger supplier confirmations. It counts toward the trip total and is treated under the cancellation terms below.
                   </div>
                   <div>
                     <span className="text-[#C9A961] font-bold">&quot;Festive Season&quot;</span> — The designated high-demand period from 15 December to 5 January inclusive.
@@ -125,71 +126,46 @@ export default function TermsPage() {
                   Our booking and payment framework is designed to provide clarity, confidence, and a seamless reservation experience from your first enquiry to your arrival.
                 </p>
 
-                {/* DEPOSIT CARDS */}
+                {/* PAYMENT SCHEDULE */}
                 <div className="grid md:grid-cols-2 gap-6 mb-8">
                   <div className="bg-[#4B2A48] text-white p-6 md:p-8 rounded-sm shadow-sm">
-                    <span className="text-[#E4CA91] text-[10px] uppercase tracking-[0.2em] font-bold">Standard Reservations</span>
-                    <h3 className="font-serif text-2xl mt-3 mb-2">25% Deposit</h3>
-                    <p className="text-white/80 text-sm mb-6">The remaining 75% is payable 60 days before arrival.</p>
-                    <div className="border-t border-white/20 pt-4 grid grid-cols-2 gap-4">
-                      <div>
-                        <p className="text-[#E4CA91] text-3xl font-serif">21</p>
-                        <p className="text-[10px] text-white/70 uppercase tracking-widest mt-1">Days Hold</p>
-                      </div>
-                      <div>
-                        <p className="text-[#E4CA91] text-3xl font-serif">60</p>
-                        <p className="text-[10px] text-white/70 uppercase tracking-widest mt-1">Days Before Arrival</p>
-                      </div>
-                    </div>
+                    <span className="text-[#E4CA91] text-[10px] uppercase tracking-[0.2em] font-bold">To Confirm</span>
+                    <h3 className="font-serif text-2xl mt-3 mb-2">{Math.round(POLICY.depositRate * 100)}% Deposit</h3>
+                    <p className="text-white/80 text-sm">Paid when you accept your proposal. It confirms your services and counts toward your trip total.</p>
                   </div>
-
                   <div className="bg-[#E9D9B5] text-[#4B2A48] p-6 md:p-8 rounded-sm shadow-sm border border-[#D4C29C]">
-                    <span className="text-[#856B37] text-[10px] uppercase tracking-[0.2em] font-bold">Festive Reservations</span>
-                    <h3 className="font-serif text-2xl mt-3 mb-2">50% Deposit</h3>
-                    <p className="text-[#4A5149] text-sm mb-6">The remaining 50% is payable 120 days before arrival.</p>
-                    <div className="border-t border-[#BDA878] pt-4 grid grid-cols-2 gap-4">
-                      <div>
-                        <p className="text-3xl font-serif">21</p>
-                        <p className="text-[10px] text-[#665738] uppercase tracking-widest mt-1">Days Hold</p>
-                      </div>
-                      <div>
-                        <p className="text-3xl font-serif">120</p>
-                        <p className="text-[10px] text-[#665738] uppercase tracking-widest mt-1">Days Before Arrival</p>
-                      </div>
-                    </div>
+                    <span className="text-[#856B37] text-[10px] uppercase tracking-[0.2em] font-bold">Final Balance</span>
+                    <h3 className="font-serif text-2xl mt-3 mb-2">{POLICY.balanceDueDays} Days Before Arrival</h3>
+                    <p className="text-[#4A5149] text-sm">If you book closer to travel, the balance is due {POLICY.minDaysAfterDeposit} days after your deposit, and never later than {POLICY.lastDaysBeforeArrival} days before arrival. You may pay in parts, and every transfer is credited.</p>
                   </div>
                 </div>
 
-                {/* CANCELLATION TABLE (New Data Table Style) */}
+                <h3 className="font-serif text-xl text-[#4B2A48] mb-3 mt-8">If You Need More Time</h3>
+                <p className="mb-4 text-sm">Tell us before the due date and we will gladly agree a new date with you, up to {POLICY.lastDaysBeforeArrival} days before arrival so that our suppliers can be paid. If a balance is still unpaid {POLICY.graceDays} days after its due date, a member of our team will contact you personally. We may release your services if the balance is not settled, and the cancellation terms below then apply. We never cancel a booking without first contacting you.</p>
+
+                {/* CANCELLATION TABLE */}
                 <h3 className="font-serif text-xl text-[#4B2A48] mb-4 mt-10">Cancellation Framework</h3>
                 <div className="border border-[#E5DFD3] rounded-lg overflow-hidden shadow-sm">
                   <table className="w-full text-left text-sm">
                     <thead className="bg-[#4B2A48] text-white">
                       <tr>
-                        <th className="px-6 py-4 font-medium tracking-wide">Timing Before Arrival</th>
-                        <th className="px-6 py-4 font-medium tracking-wide">Standard Booking</th>
-                        <th className="px-6 py-4 font-medium tracking-wide">Festive Booking</th>
+                        <th className="px-6 py-4 font-medium tracking-wide">When You Cancel</th>
+                        <th className="px-6 py-4 font-medium tracking-wide">Charge (share of trip total)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E5DFD3] bg-white">
-                      <tr className="hover:bg-[#FAF7F0] transition-colors">
-                        <td className="px-6 py-4">Early Cancellation</td>
-                        <td className="px-6 py-4 font-serif text-lg text-[#4B2A48]">25% Charge</td>
-                        <td className="px-6 py-4 font-serif text-lg text-[#4B2A48]">50% Charge</td>
-                      </tr>
-                      <tr className="hover:bg-[#FAF7F0] transition-colors">
-                        <td className="px-6 py-4">Late Cancellation</td>
-                        <td className="px-6 py-4 font-serif text-lg text-red-700">100% Charge</td>
-                        <td className="px-6 py-4 font-serif text-lg text-red-700">100% Charge</td>
-                      </tr>
-                      <tr className="bg-[#F9F9F9] text-xs text-gray-500">
-                        <td className="px-6 py-3">Threshold</td>
-                        <td className="px-6 py-3">60 days or fewer</td>
-                        <td className="px-6 py-3">120 days or fewer</td>
-                      </tr>
+                      {POLICY.tiers.map((t) => (
+                        <tr key={t.label} className="hover:bg-[#FAF7F0] transition-colors">
+                          <td className="px-6 py-4">{t.label}</td>
+                          <td className={`px-6 py-4 font-serif text-lg ${t.rate >= 1 ? 'text-red-700' : 'text-[#4B2A48]'}`}>{Math.round(t.rate * 100)}%</td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
+                <p className="text-xs text-gray-500 leading-relaxed mt-3">
+                  Anything you have paid above the charge is returned to you or, if you prefer, held as a travel credit valid for {POLICY.creditValidMonths} months. If the charge is higher than what you have paid, the difference is due. We may reduce a charge where a supplier refunds us. Payment and cancellation terms version {POLICY.version}.
+                </p>
                 <p className="text-xs text-gray-500 leading-relaxed mt-3">
                   Cancellations must be submitted in writing. Certain third-party suppliers (e.g., private airlines, luxury villas) may have stricter non-refundable policies which will be disclosed in writing prior to payment.
                 </p>

@@ -1,5 +1,5 @@
 import { mauritiusToday } from './service-guarantee'
-import { BALANCE_DUE_DAYS } from './pricing'
+import { balanceDueDate } from './policy'
 import { DRIVER_UNLOCK_DAYS } from './driver-unlock'
 
 /**
@@ -29,6 +29,7 @@ export function tripCountdown(o: {
   travelStart?: string | null
   paymentStatus?: string | null
   intakeSubmitted?: boolean | null
+  balanceDueDate?: string | null
   now?: Date
 }): Countdown | null {
   if (!o.travelStart) return null
@@ -52,9 +53,10 @@ export function tripCountdown(o: {
     if (!deposit) next = 'Pay your deposit to confirm your trip.'
     else if (!o.intakeSubmitted) next = 'Share your trip preferences so we can prepare for you.'
     else if (!balance) {
-      next = days <= BALANCE_DUE_DAYS
+      const dueMs = dateMs(o.balanceDueDate || balanceDueDate(String(o.travelStart), null))
+      next = dateMs(mauritiusToday(o.now)) >= dueMs
         ? 'Your final balance is due now.'
-        : `Your final balance is due on ${fmt(travel - BALANCE_DUE_DAYS * DAY, { day: 'numeric', month: 'long' })}.`
+        : `Your final balance is due on ${fmt(dueMs, { day: 'numeric', month: 'long' })}.`
     } else if (days > DRIVER_UNLOCK_DAYS) next = `Your driver's details unlock ${DRIVER_UNLOCK_DAYS} days before arrival.`
   }
 

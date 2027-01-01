@@ -19,6 +19,7 @@ export const STAGES: { key: Stage; label: string }[] = [
 ]
 export const stageLabel = (s: Stage) => STAGES.find((x) => x.key === s)?.label || s
 
+import { balanceDueDate } from './policy'
 export const ASSUMED_TRIP_DAYS = 7 // trip length used when the quote has no end date
 export const AUTOMATION_FROM = process.env.JOURNEY_AUTOMATION_FROM || '2026-12-28' // automatic emails and closing only touch items from this date on
 
@@ -27,7 +28,7 @@ export type JourneyInput = {
   closedAt?: string | null
   enquiry: { id: string; created_at: string; travel_start?: string | null }
   quote?: { booking_ref: string; quote_status?: string | null; counter_offer_status?: string | null; sent_at?: string | null; created_at: string; travel_end?: string | null; travel_start?: string | null } | null
-  booking?: { payment_status?: string | null; intake_submitted?: boolean | null; travel_start?: string | null; created_at: string } | null
+  booking?: { balance_due_date?: string | null; payment_status?: string | null; intake_submitted?: boolean | null; travel_start?: string | null; created_at: string } | null
   suppliers?: { driver_name?: string | null; status?: string | null }[]
   lastActivityAt?: string | null // newest logged event, falls back to the newest timestamp we know
   pendingNotice?: boolean
@@ -74,7 +75,7 @@ export function journeyOf(i: JourneyInput): Journey {
     else if (over) { stage = 'finished'; nextAction = paid === 'Paid' ? 'Thank-you and review request go out automatically, then it closes itself.' : 'Trip is over but the balance is unpaid. Collect it, then it closes itself.' }
     else if (started) { stage = 'travelling'; nextAction = 'Guest is travelling. Watch the dispatch board.' }
     else if (paid === 'Paid') { stage = 'ready'; nextAction = 'Fully paid. Make sure suppliers and the driver are confirmed.' }
-    else { stage = 'planning'; nextAction = 'Confirm suppliers, collect preferences and the balance (due 7 days before arrival).' }
+    else { stage = 'planning'; nextAction = 'Confirm suppliers, collect preferences and the balance (due 30 days before arrival, or a week after the deposit for late bookings).' }
   }
 
   const flags: Flag[] = []
@@ -86,7 +87,11 @@ export function journeyOf(i: JourneyInput): Journey {
     if (stage === 'awaiting_deposit' && daysSinceActivity >= 3) add('deposit_late', `Deposit outstanding ${daysSinceActivity} days`, daysSinceActivity >= 7 ? 'alert' : 'warn')
     if (i.pendingNotice) add('notice', 'Payment notice to check', 'alert')
     if (b && (stage === 'planning' || stage === 'ready') && daysToArrival !== null) {
-      if (b.payment_status !== 'Paid' && daysToArrival <= 7) add('balance_due', daysToArrival < 0 ? 'Balance overdue' : `Balance due now (${daysToArrival} days to arrival)`, 'alert')
+      const dueOn = b.balance_due_date || (arrival ? balanceDueDate(arrival, b.created_at) : null)
+      if (b.payment_status !== 'Paid' && dueOn && today >= dueOn) {
+        const late = dayNum(today) - dayNum(dueOn)
+        add('balance_due', late > 0 ? `Balance ${late} day${late === 1 ? '' : 's'} overdue` : 'Balance due today', late >= 3 || daysToArrival < 0 ? 'alert' : 'warn')
+      }
       if (!b.intake_submitted && daysToArrival <= 14) add('no_intake', 'Guest has not sent arrival preferences')
       const driver = (i.suppliers || []).some((s) => s.driver_name)
       if (!driver && daysToArrival <= 5) add('no_driver', 'No driver assigned yet', 'alert')

@@ -21,11 +21,12 @@ export async function GET(request: Request) {
     const now = Date.now()
 
     // 1. Deposit nudges. The existing request limiter doubles as a "sent recently" memory, so no new column is needed.
-    const { data: unpaid } = await db.from('bookings').select('id, booking_ref, created_at').eq('payment_status', 'Pending')
+    const { data: unpaid } = await db.from('bookings').select('id, booking_ref, created_at, operations_status').eq('payment_status', 'Pending')
     const { data: pendingNotices } = await db.from('payment_notices').select('booking_ref, created_at').eq('status', 'Pending')
     const noticed = new Set((pendingNotices || []).map((n: any) => n.booking_ref))
     let nudged = 0
     for (const b of unpaid || []) {
+      if ((b as any).operations_status === 'Cancelled') continue
       const age = now - new Date(b.created_at).getTime()
       if (age < 48 * 3600_000 || age > 21 * 86_400_000 || noticed.has(b.booking_ref)) continue
       const { data: first } = await db.rpc('rate_limit_hit', { p_key: `deposit-nudge:${b.booking_ref}`, p_window_seconds: 7 * 86_400, p_max: 1, p_increment: true })

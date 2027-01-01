@@ -25,6 +25,7 @@ export const NAV: NavItem[] = [
     tabs: [{ label: 'Directory and applications', href: '/admin/partners' }, { label: 'Supplier scorecard', href: '/admin/suppliers' }] },
   { key: 'rates', label: 'Rate catalog', href: '/admin/rates', group: 'Manage', icon: 'rates', shortcut: 'r', blurb: 'Services and prices used by the quote builder' },
   { key: 'reviews', label: 'Reviews', href: '/admin/reviews', group: 'Manage', icon: 'reviews', shortcut: 'v', blurb: 'Approve guest reviews for the site' },
+  { key: 'offers', label: 'Offers', href: '/admin/offers', group: 'Manage', icon: 'inbox', shortcut: 'o', blurb: 'Email offers to guests who opted in' },
   { key: 'careers', label: 'Careers', href: '/admin/careers', group: 'Manage', icon: 'careers', shortcut: 'c', blurb: 'Job applications and CVs' },
 ]
 export const ACCOUNT_HREF = '/admin/account'

@@ -1,101 +1,87 @@
 import { NextResponse } from 'next/server'
 import { logJourney } from '../../../../lib/journey-log'
-import { Resend } from 'resend'
 import { supabaseAdmin } from '../../../../lib/supabase-admin'
-import { esc } from '../../../../lib/html'
-import { emailLayout } from '../../../../lib/email-layout'
-import { BALANCE_DUE_DAYS } from '../../../../lib/pricing'
 import { errMsg } from '../../../../lib/errors'
-import { guestCode } from '../../../../lib/guest-code'
+import { sendGuestAck } from '../../../../lib/guest-ack'
 import { sendTripPush } from '../../../../lib/push'
+import { paymentState } from '../../../../lib/payments'
+import { formatMoney } from '../../../../lib/quote-money'
+import { balanceDueDate, daysBetween, todayMU, latestExtension, POLICY } from '../../../../lib/policy'
+import { notifyAdmins } from '../../../../lib/admin-mail'
+
+const FROM = 'Peace and Afrova <bookings@peaceandafrova.com>'
+
+// The balance ladder. `at` is days relative to the due date (negative = before it). The latest step reached is the only one sent,
+// each step is sent once (remembered in the journey log), and nothing is ever cancelled automatically: after the final notice a person decides.
+const LADDER = [
+  ...POLICY.reminderDays.map((d) => ({ key: `pre${d}`, at: -d })),
+  { key: 'due0', at: 0 },
+  { key: 'late1', at: 1 },
+  { key: 'late3', at: POLICY.graceDays },
+].sort((a, b) => a.at - b.at)
 
 export async function GET(request: Request) {
   const authHeader = request.headers.get('authorization')
   const cronSecret = process.env.CRON_SECRET
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
-
-  const supabase = supabaseAdmin()
-  const resend = new Resend(process.env.RESEND_API_KEY)
-
+  const db = supabaseAdmin()
   try {
-    // "Today" and the departure date are Mauritius dates (UTC+4), not server (UTC) dates.
-    const target = new Date(Date.now() + BALANCE_DUE_DAYS * 86_400_000)
-    const targetDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Indian/Mauritius' }).format(target)
-
-    const { data: bookings, error } = await supabase
-      .from('bookings')
-      .select(`
-        id,
-        booking_ref,
-        customer_name,
-        total_amount,
-        payment_status,
-        quotations ( enquiries ( customers ( email ) ) )
-      `)
-      .eq('travel_start', targetDate)
-      .eq('payment_status', 'Partially Paid') // a Pending (unpaid deposit) booking is not owed a balance reminder
-      .is('balance_reminder_sent_at', null)   // never send the same reminder twice
-
+    const today = todayMU()
+    const { data: bookings, error } = await db.from('bookings')
+      .select('id, booking_ref, travel_start, payment_status, operations_status, balance_due_date, balance_reminder_sent_at, created_at')
+      .eq('payment_status', 'Partially Paid')
     if (error) throw error
 
-    if (!bookings || bookings.length === 0) {
-      return NextResponse.json({ success: true, message: 'No balance reminders to send today.' })
-    }
+    let sent = 0, flagged = 0
+    for (const b of (bookings as any[]) || []) {
+      if (b.operations_status === 'Cancelled' || !b.travel_start) continue
+      if (daysBetween(today, b.travel_start) < 0) continue // the trip has started: collecting is a person's job now
+      const due: string = b.balance_due_date || balanceDueDate(b.travel_start, b.created_at)
+      const rel = daysBetween(due, today) // negative = days before the due date, positive = days late
+      const reached = LADDER.filter((s) => rel >= s.at)
+      const step = reached[reached.length - 1]
+      if (!step) continue
+      const { data: prior } = await db.from('journey_events').select('kind').eq('booking_ref', b.booking_ref).like('kind', `reminder:balance:${due}:%`)
+      const done = new Set((prior || []).map((p: any) => p.kind))
+      if (done.has(`reminder:balance:${due}:${step.key}`)) continue
 
-    let sent = 0
-    for (const booking of bookings) {
-      // FIXED: Safely unwrapping the nested objects to satisfy TypeScript
-      const q = booking.quotations as any
-      const quotation = Array.isArray(q) ? q[0] : q
-      
-      const e = quotation?.enquiries as any
-      const enquiry = Array.isArray(e) ? e[0] : e
-      
-      const c = enquiry?.customers as any
-      const customer = Array.isArray(c) ? c[0] : c
-      
-      const customerEmail = customer?.email
-
-      if (!customerEmail) continue
-
-      await resend.emails.send({
-        from: 'Peace and Afrova <bookings@peaceandafrova.com>',
-        to: [customerEmail],
-        subject: `Final Balance Due: Your Trip ${booking.booking_ref} departs in 7 days`,
-        html: emailLayout({
-          preheader: `Your final balance for ${booking.booking_ref} is due now. Departure is in 7 days.`,
-          heading: 'Your final balance is due',
-          bodyHtml: `<p style="margin:0 0 14px 0;">Dear ${esc(booking.customer_name)},</p>
-            <p style="margin:0 0 14px 0;">A friendly reminder that the final balance for your trip <strong style="color:#4B2A48;">${esc(booking.booking_ref)}</strong> is due now, as your departure is in 7 days.</p>
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0;"><tr><td style="background:#FAF7F0;border-left:3px solid #C9A961;padding:14px 18px;font-size:14px;">Total trip cost: <strong style="color:#4B2A48;">Rs ${Number(booking.total_amount).toLocaleString('en-US')}</strong></td></tr></table>
-            <p style="margin:0;">Open your private portal to complete the payment and unlock your final travel documents.</p>`,
-          button: { label: 'Go to your portal', url: `https://peaceandafrova.com/portal/hub?ref=${encodeURIComponent(booking.booking_ref)}` },
-          afterButtonHtml: 'You will be asked to sign in. Choose "Email me a sign-in link" and use the email address you gave us. No password is needed.',
-          showSafetyBox: true,
-          guestCode: guestCode(booking.booking_ref),
-        }),
+      const st = await paymentState(b.id)
+      if (!st || st.balance.paid) continue
+      const left = Math.max(Math.round((st.balance.expected - st.balance.received) * 100) / 100, 0)
+      if (left <= 0) continue
+      const m = formatMoney(left, st.currency)
+      const dueLabel = new Date(due + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+      const ref = b.booking_ref
+      const more = `If something has come up, please tell us. Use "Need more time" in your portal and we will gladly agree a new date with you.`
+      const copy: Record<string, { subject: string; heading: string; intro: string; footer: string }> = {
+        [`pre${POLICY.reminderDays[0]}`]: { subject: `Your balance is due on ${dueLabel} - Ref: ${ref}`, heading: 'A friendly look ahead', intro: `Your trip is coming together. The remaining balance of ${m} is due on ${dueLabel}. Paying by then keeps all your services secured.`, footer: more },
+        [`pre${POLICY.reminderDays[1]}`]: { subject: `One week until your balance is due - Ref: ${ref}`, heading: 'Your balance is due in one week', intro: `A gentle reminder that ${m} is due on ${dueLabel}. The payment details are in your portal.`, footer: more },
+        [`pre${POLICY.reminderDays[2]}`]: { subject: `Your balance is due tomorrow - Ref: ${ref}`, heading: 'Your balance is due tomorrow', intro: `Your remaining balance of ${m} is due tomorrow, ${dueLabel}. If you have already sent it, thank you, and please press "I have paid" so we can match it quickly.`, footer: more },
+        due0: { subject: `Your balance is due today - Ref: ${ref}`, heading: 'Your balance is due today', intro: `Your remaining balance of ${m} is due today. If you have already sent it, thank you, and please press "I have paid" in your portal.`, footer: more },
+        late1: { subject: `A quick note about your balance - Ref: ${ref}`, heading: 'We have not received your balance yet', intro: `Your balance of ${m} was due on ${dueLabel} and has not reached us yet. Bank transfers can take a few days, so it may simply be on its way. If you need a little more time, we are glad to help.`, footer: more },
+        late3: { subject: `Action needed to keep your booking - Ref: ${ref}`, heading: 'Let us keep your trip safe', intro: `Your balance of ${m}, due on ${dueLabel}, is still outstanding. We are holding your services for you, but we cannot hold them indefinitely. Please pay, or tell us what date works, and we will arrange it. Our team will also contact you personally. If the booking cannot go ahead, the cancellation terms you accepted apply.`, footer: more },
+      }
+      const c = copy[step.key]
+      const emailed = await sendGuestAck({
+        to: st.customer.email, name: st.customer.name, bookingRef: ref, from: FROM, subject: c.subject, heading: c.heading, intro: c.intro,
+        details: [{ label: 'Balance still to pay', value: m }, { label: 'Due date', value: dueLabel }],
+        button: { label: 'Open your payment details', path: `/portal/quote?ref=${encodeURIComponent(ref)}` }, footer: c.footer,
       })
-
-      await sendTripPush(booking.booking_ref, {
-        title: 'Your final balance is due',
-        body: `Trip ${booking.booking_ref} departs in ${BALANCE_DUE_DAYS} days. Tap to complete your payment.`,
-        url: `/portal/hub?ref=${encodeURIComponent(booking.booking_ref)}`,
-        tag: 'balance-due',
-      })
-
-      await logJourney({ ref: booking.booking_ref, kind: 'reminder:balance' })
-      const { error: markErr } = await supabase
-        .from('bookings')
-        .update({ balance_reminder_sent_at: new Date().toISOString() })
-        .eq('id', (booking as any).id)
-      if (markErr) console.error('Could not record balance reminder:', markErr)
+      await sendTripPush(ref, { title: c.heading, body: `Balance ${m}. Tap for the payment details.`, url: `/portal/quote?ref=${encodeURIComponent(ref)}`, tag: 'balance-due' })
+      await logJourney({ ref, kind: `reminder:balance:${due}:${step.key}`, detail: emailed ? 'emailed' : 'no email sent' })
+      if (!b.balance_reminder_sent_at) await db.from('bookings').update({ balance_reminder_sent_at: new Date().toISOString() }).eq('id', b.id)
       sent++
-    }
 
-    return NextResponse.json({ success: true, remindersSent: sent })
+      if (step.key === 'late3') {
+        flagged++
+        await notifyAdmins(`Decision needed: balance overdue, ${ref}`, [
+          `${st.customer.name} (${ref}) owes ${m}, due ${dueLabel}. The final notice went out today. Travel ${b.travel_start}.`,
+          `Choose: extend the date (latest ${latestExtension(b.travel_start)}), keep chasing, or cancel under the policy. Nothing happens automatically.`,
+        ])
+      }
+    }
+    return NextResponse.json({ success: true, remindersSent: sent, decisionsFlagged: flagged })
   } catch (error) {
     console.error('BALANCE REMINDER CRON ERROR:', error)
     return NextResponse.json({ error: errMsg(error) }, { status: 500 })

@@ -8,6 +8,7 @@ import { supabase } from '../../utils/supabase'
 import { useApp } from '../../context/AppContext'
 import { adminFetch } from '../../../lib/admin-fetch'
 import { parseBrief, endDateFor } from '../../../lib/brief'
+import { POLICY } from '../../../lib/policy'
 
 function BuilderContent() {
   const router = useRouter()
@@ -501,12 +502,10 @@ function BuilderContent() {
           {policyType === 'standard' ? (
             <table className="w-full text-sm text-left border-collapse">
               <tbody>
-                <tr className="border-b border-[#E5DFD3]"><td className="py-2">More than 60 days before arrival</td><td className="py-2 text-right">10% charge</td></tr>
-                <tr className="border-b border-[#E5DFD3]"><td className="py-2">45 – 60 days before arrival</td><td className="py-2 text-right">25% charge</td></tr>
-                <tr className="border-b border-[#E5DFD3]"><td className="py-2">30 – 44 days before arrival</td><td className="py-2 text-right">50% charge</td></tr>
-                <tr className="border-b border-[#E5DFD3]"><td className="py-2">15 – 29 days before arrival</td><td className="py-2 text-right">75% charge</td></tr>
-                <tr className="border-b border-[#E5DFD3]"><td className="py-2">0 – 14 days before arrival</td><td className="py-2 text-right font-medium">100% charge</td></tr>
-                <tr><td className="py-2">No-show</td><td className="py-2 text-right font-medium">100% charge</td></tr>
+                {POLICY.tiers.map((t) => (
+                  <tr key={t.label} className="border-b border-[#E5DFD3]"><td className="py-2">{t.label}</td><td className={`py-2 text-right ${t.rate >= 1 ? 'font-medium' : ''}`}>{Math.round(t.rate * 100)}% of the trip total</td></tr>
+                ))}
+                <tr><td className="py-2">No-show</td><td className="py-2 text-right font-medium">100% of the trip total</td></tr>
               </tbody>
             </table>
           ) : (

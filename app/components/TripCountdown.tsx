@@ -5,13 +5,14 @@ import { tripCountdown, type ScheduleChange } from '../../lib/trip-countdown'
  * The guest's mission clock: days to arrival, the booking steps done so far, what comes next, and an honest line if the
  * pickup moved because the flight moved. Shown on the itinerary and the hub. Renders nothing without an arrival date.
  */
-export default function TripCountdown({ travelStart, paymentStatus, intakeSubmitted, change }: {
+export default function TripCountdown({ travelStart, paymentStatus, intakeSubmitted, balanceDueDate, change }: {
   travelStart?: string | null
   paymentStatus?: string | null
   intakeSubmitted?: boolean | null
+  balanceDueDate?: string | null
   change?: ScheduleChange | null
 }) {
-  const c = tripCountdown({ travelStart, paymentStatus, intakeSubmitted })
+  const c = tripCountdown({ travelStart, paymentStatus, intakeSubmitted, balanceDueDate })
   if (!c) return null
   const current = c.steps.findIndex((s) => !s.done)
   return (

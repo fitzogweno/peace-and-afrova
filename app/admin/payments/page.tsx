@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { adminFetch } from '../../../lib/admin-fetch'
 import { formatMoney } from '../../../lib/quote-money'
+import Decisions from './Decisions'
 
 type Item = {
   id?: string; bookingId: string; ref: string; reference: string; type: 'Deposit' | 'Balance'; guest: string; currency: string
@@ -109,6 +110,8 @@ export default function PaymentsPage() {
       <p className="text-sm text-gray-600 mb-6">Check guests&apos; payment notices against the bank, or paste your statement and confirm every match in one click. Each confirmation emails the guest a receipt automatically.</p>
       {note && <div className="mb-4 bg-green-50 border border-green-200 text-green-900 text-sm p-3" role="status">{note}</div>}
       {error && <div className="mb-4 bg-red-50 border border-red-200 text-red-800 text-sm p-3" role="alert">{error}</div>}
+
+      <Decisions onChanged={(m) => { setNote(m); load() }} />
 
       <section className={card} aria-label="Statement match">
         <h2 className="font-serif text-xl text-[#4B2A48] mb-2">Match a bank statement</h2>

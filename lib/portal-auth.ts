@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
-export type PortalUser = { id: string; email: string; confirmed: boolean }
+export type PortalUser = { id: string; email: string; confirmed: boolean; meta: Record<string, unknown> }
 
 /** Verifies the customer's Supabase access token (Authorization: Bearer ...). */
 export async function getPortalUser(req: Request): Promise<PortalUser | null> {
@@ -14,7 +14,7 @@ export async function getPortalUser(req: Request): Promise<PortalUser | null> {
   )
   const { data, error } = await supabase.auth.getUser(token)
   if (error || !data.user?.email) return null
-  return { id: data.user.id, email: data.user.email.toLowerCase(), confirmed: !!data.user.email_confirmed_at }
+  return { id: data.user.id, email: data.user.email.toLowerCase(), confirmed: !!data.user.email_confirmed_at, meta: (data.user.user_metadata as Record<string, unknown>) || {} }
 }
 
 /** Returns the quotation id only if this signed-in customer owns the quote with that reference. */

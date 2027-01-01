@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react'
 import { Copy, Check, Upload, ShieldCheck } from 'lucide-react'
 import { BANK } from '../../lib/bank-details'
 import { formatMoney } from '../../lib/quote-money'
+import PaymentHelp, { type HelpInfo } from './PaymentHelp'
 
 type Side = { expected: number; received: number; remaining: number; paid: boolean; noticePending: boolean; reference: string }
-type Status = { hasBooking: boolean; currency?: string; status?: string; active?: 'Deposit' | 'Balance' | null; deposit?: Side; balance?: Side; travelStart?: string | null }
+type Status = { hasBooking: boolean; currency?: string; status?: string; active?: 'Deposit' | 'Balance' | null; deposit?: Side; balance?: Side; travelStart?: string | null; cancelled?: boolean } & Partial<HelpInfo>
 
 function CopyRow({ label, value }: { label: string; value: string }) {
   const [done, setDone] = useState(false)
@@ -44,6 +45,14 @@ export default function PaymentPanel({ bookingRef }: { bookingRef: string }) {
   const cur = st.currency
   const type = st.active
   const side = type === 'Deposit' ? st.deposit : type === 'Balance' ? st.balance : null
+
+  if (st.cancelled) {
+    return (
+      <section id="pay" className="mt-8 bg-[#FAF7F0] border border-[#E5DFD3] p-5 text-sm text-gray-800" aria-label="Payment">
+        <strong>This booking has been cancelled.</strong> We have emailed you the details. If anything looks wrong, please write to us and we will look at it the same day.
+      </section>
+    )
+  }
 
   if (!type || !side) {
     return (
@@ -118,6 +127,7 @@ export default function PaymentPanel({ bookingRef }: { bookingRef: string }) {
           </div>
         </form>
       )}
+      <PaymentHelp bookingRef={bookingRef} info={{ ...(st as any), currency: cur }} onChanged={load} />
     </section>
   )
 }

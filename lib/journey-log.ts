@@ -7,7 +7,7 @@ import { journeyOf, AUTOMATION_FROM, type Journey } from './journey'
 export type EventKind =
   | 'enquiry_received' | 'proposal_sent' | 'proposal_viewed' | 'tailor_requested' | 'proposal_updated' | 'proposal_declined'
   | 'accepted' | 'payment_notice' | 'payment_confirmed' | 'payment_short' | 'payment_rejected' | 'intake_submitted'
-  | 'admin_reminder' | 'closed' | 'reopened' | 'snoozed' | 'unsnoozed' | 'note' | `reminder:${string}`
+  | 'payment_request' | 'payment_extended' | 'cancelled' | 'admin_reminder' | 'closed' | 'reopened' | 'snoozed' | 'unsnoozed' | 'note' | `reminder:${string}`
 
 /** Kinds that are our own nudges or passive views: they must not make a silent guest look "active". */
 export const PASSIVE_KINDS = (k: string) => k.startsWith('reminder:') || k === 'proposal_viewed' || k === 'admin_reminder'
@@ -78,7 +78,7 @@ export async function loadTrips(opts: { enquiryId?: string; now?: Date } = {}): 
   const qIds = quotes.map((q) => q.id)
   const refs = quotes.map((q) => q.booking_ref)
   const [bookings, suppliers, notices, payments] = await Promise.all([
-    inQuery(db, 'bookings', 'quotation_id', qIds, 'id, booking_ref, quotation_id, travel_start, payment_status, intake_submitted, created_at, total_amount, currency'),
+    inQuery(db, 'bookings', 'quotation_id', qIds, 'id, booking_ref, quotation_id, travel_start, payment_status, intake_submitted, created_at, total_amount, currency, balance_due_date'),
     inQuery(db, 'supplier_bookings', 'quotation_id', qIds, 'quotation_id, driver_name, status'),
     inQuery(db, 'payment_notices', 'booking_ref', refs, 'booking_ref, status'),
     inQuery(db, 'payments', 'quotation_id', qIds, 'quotation_id, received_at'),

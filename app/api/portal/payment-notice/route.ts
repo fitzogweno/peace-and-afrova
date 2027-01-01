@@ -8,6 +8,7 @@ import { sendGuestAck } from '../../../../lib/guest-ack'
 import { paymentState } from '../../../../lib/payments'
 import { formatMoney } from '../../../../lib/quote-money'
 import { payRef, type PayType } from '../../../../lib/bank-details'
+import { balanceDueDate, latestExtension, cancellationQuote, todayMU, POLICY } from '../../../../lib/policy'
 
 const REF = /^[A-Za-z0-9-]{6,40}$/
 const MAX_FILE = 4 * 1024 * 1024 // Vercel's request body limit is about 4.5 MB
@@ -16,6 +17,11 @@ const TYPES: Record<string, { ext: string; magic: (b: Uint8Array) => boolean }> 
   'image/jpeg': { ext: 'jpg', magic: (b) => b[0] === 0xff && b[1] === 0xd8 },
   'image/webp': { ext: 'webp', magic: (b) => b[0] === 0x52 && b[1] === 0x49 },
   'application/pdf': { ext: 'pdf', magic: (b) => b[0] === 0x25 && b[1] === 0x50 },
+}
+
+async function isCancelled(bookingId: string) {
+  const { data } = await supabaseAdmin().from('bookings').select('operations_status').eq('id', bookingId).maybeSingle()
+  return (data as any)?.operations_status === 'Cancelled'
 }
 
 async function findBooking(ref: string) {
@@ -47,7 +53,21 @@ export async function GET(req: Request) {
   }
   const status = st.booking.payment_status
   const active: PayType | null = status === 'Pending' ? 'Deposit' : status === 'Partially Paid' ? 'Balance' : null
-  return NextResponse.json({ hasBooking: true, currency: st.currency, status, active, deposit: side('Deposit'), balance: side('Balance'), travelStart: st.booking.travel_start }, { headers: { 'Cache-Control': 'no-store' } })
+  const { data: bx } = await supabaseAdmin().from('bookings').select('operations_status, balance_due_date, created_at').eq('id', found.bookingId).maybeSingle()
+  const cancelled = (bx as any)?.operations_status === 'Cancelled'
+  const travel = st.booking.travel_start
+  const due = travel ? ((bx as any)?.balance_due_date || balanceDueDate(travel, (bx as any)?.created_at)) : null
+  const { data: reqs } = await supabaseAdmin().from('payment_requests').select('kind, status').eq('booking_id', found.bookingId).eq('status', 'Pending')
+  const total = Math.round((st.deposit.expected + st.balance.expected) * 100) / 100
+  const paid = Math.round((st.deposit.received + st.balance.received) * 100) / 100
+  const cq = travel ? cancellationQuote({ total, paid, travelStart: travel }) : null
+  return NextResponse.json({
+    hasBooking: true, currency: st.currency, status, active, deposit: side('Deposit'), balance: side('Balance'), travelStart: travel,
+    cancelled, balanceDueDate: due, latestDate: travel ? latestExtension(travel) : null, today: todayMU(),
+    pendingRequests: (reqs || []).map((r: any) => r.kind),
+    cancelQuote: cq ? { charge: cq.charge, refund: cq.refund, owed: cq.owed, rate: cq.rate, tier: cq.tier, total, paid } : null,
+    tiers: POLICY.tiers.map((t) => ({ minDays: t.minDays, rate: t.rate, label: t.label })),
+  }, { headers: { 'Cache-Control': 'no-store' } })
 }
 
 // POST: the guest says "I have paid". Saved for the admin to check against the bank; nothing is confirmed from here.
@@ -78,6 +98,7 @@ export async function POST(req: Request) {
     const st = await paymentState(found.bookingId)
     if (!st) return NextResponse.json({ error: 'Booking not found' }, { status: 404 })
     const s = st.booking.payment_status
+    if (await isCancelled(found.bookingId)) return NextResponse.json({ error: 'This booking has been cancelled. Please write to us if you believe that is a mistake.' }, { status: 409 })
     if (type === 'Deposit' && s !== 'Pending') return NextResponse.json({ error: 'Your deposit is already confirmed. Thank you.' }, { status: 409 })
     if (type === 'Balance' && s !== 'Partially Paid') return NextResponse.json({ error: s === 'Paid' ? 'Your trip is already fully paid. Thank you.' : 'Please pay the deposit first.' }, { status: 409 })
 

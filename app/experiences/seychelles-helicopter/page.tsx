@@ -86,7 +86,7 @@ export default function SeychellesHelicopterPage() {
           <div className="bg-[#FAF7F0] border border-[#E5DFD3] border-l-4 border-l-[#C9A961] p-6">
             <h3 className="font-bold text-[#4B2A48] mb-3 flex items-center gap-2"><AlertTriangle size={18} className="text-[#C9A961]"/> Payment & Cancellation Policy</h3>
             <ul className="text-sm text-[#4A4A4A] space-y-2 list-disc pl-5 font-light">
-              <li><strong>Deposit:</strong> 30% required to confirm. Balance due 7 days before flight.</li>
+              <li><strong>Deposit:</strong> 30% required to confirm. Balance due 30 days before the flight (or a week after the deposit for closer bookings).</li>
               <li><strong>Cancellation:</strong> Please refer to ZilAir&apos;s terms. Weather cancellations are fully refundable or reschedulable.</li>
               <li><strong>Weight Limit:</strong> If the total weight exceeds 325 kg, ZilAir reserves the right to deny boarding.</li>
             </ul>

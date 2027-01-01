@@ -2,7 +2,8 @@ import { supabaseAdmin } from './supabase-admin'
 import { logJourney } from './journey-log'
 import { sendGuestAck } from './guest-ack'
 import { sendTripPush } from './push'
-import { DEPOSIT_RATE, BALANCE_DUE_DAYS, round2 } from './pricing'
+import { DEPOSIT_RATE, round2 } from './pricing'
+import { balanceDueDate, POLICY } from './policy'
 import { toQuoteCurrency, formatMoney } from './quote-money'
 import type { PayType } from './bank-details'
 
@@ -116,7 +117,9 @@ export async function recordReceipt(o: {
     if (o.type === 'Deposit') {
       await db.from('bookings').update({ payment_status: 'Partially Paid', operations_status: 'Awaiting Suppliers' }).eq('id', o.bookingId)
       await db.from('quotations').update({ quote_status: 'Accepted' }).eq('id', st.booking.quotation_id)
-      const due = st.booking.travel_start ? new Date(new Date(st.booking.travel_start + 'T12:00:00Z').getTime() - BALANCE_DUE_DAYS * 86_400_000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : ''
+      const dueIso = st.booking.travel_start ? balanceDueDate(st.booking.travel_start, when) : null
+      if (dueIso) { const { error: dErr } = await db.from('bookings').update({ balance_due_date: dueIso }).eq('id', o.bookingId); if (dErr) console.error('balance_due_date not saved (run section 12?):', dErr.message) }
+      const due = dueIso ? new Date(dueIso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : ''
       emailed = await sendGuestAck({
         to: st.customer.email, name: st.customer.name, bookingRef: ref, from: FROM,
         subject: `Deposit received, your trip is confirmed - Ref: ${ref}`,
@@ -128,7 +131,7 @@ export async function recordReceipt(o: {
           ...(due ? [{ label: 'Balance due by', value: due }] : []),
         ],
         button: { label: 'Open your private dashboard', path: link('/portal/hub') },
-        footer: 'We will remind you before the balance is due.',
+        footer: `We will remind you before the balance is due. If you need more time, ask from your portal and we will gladly help. Our payment and cancellation terms are in the proposal you accepted (version ${POLICY.version}).`,
       })
       await sendTripPush(ref, { title: 'Deposit received', body: 'Your trip is confirmed. Tap to set your arrival preferences.', url: link('/portal/hub'), tag: 'payment-received' })
     } else {

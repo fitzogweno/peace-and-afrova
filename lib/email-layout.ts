@@ -13,6 +13,8 @@ const SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 const FOOTER = {
   EN: {
     auto: 'This is an automated message. Please do not reply to it. For help, write to',
+    unsub: 'You are receiving this because you asked to hear about offers and travel ideas.',
+    unsubLink: 'Unsubscribe',
     legal: 'Peace and Afrova Group Company Limited, BRN C26240240',
     addr: 'D-39 Cité Allée, Forest Side, Curepipe 1743-10, Mauritius',
     safe: 'Peace and Afrova will never ask for your password, card details or a bank transfer to a new account by email. Genuine emails come only from an address ending @peaceandafrova.com.',
@@ -23,6 +25,8 @@ const FOOTER = {
   },
   FR: {
     auto: 'Ceci est un message automatique. Merci de ne pas y répondre. Pour toute aide, écrivez à',
+    unsub: 'Vous recevez ce message car vous avez demandé à recevoir nos offres et idées de voyage.',
+    unsubLink: 'Se désabonner',
     legal: 'Peace and Afrova Group Company Limited, BRN C26240240',
     addr: 'D-39 Cité Allée, Forest Side, Curepipe 1743-10, Maurice',
     safe: "Peace and Afrova ne vous demandera jamais votre mot de passe, vos données de carte ou un virement vers un nouveau compte par e-mail. Les messages authentiques proviennent uniquement d'une adresse se terminant par @peaceandafrova.com.",
@@ -43,6 +47,7 @@ export type EmailOptions = {
   showFallbackLink?: boolean // print the raw link under the button
   showSafetyBox?: boolean    // the "Stay safe" panel (on by default for sign-in emails)
   guestCode?: string         // the booking's security code (lib/guest-code.ts); shown in its own panel when given
+  unsubscribeUrl?: string    // marketing emails only: adds the reason-you-got-this line and an unsubscribe link
 }
 
 export function emailLayout(o: EmailOptions): string {
@@ -94,7 +99,8 @@ export function emailLayout(o: EmailOptions): string {
         <div style="font-family:${SANS};font-size:13px;line-height:1.6;color:${C.muted};">${o.afterButtonHtml}</div>` : ''}${fallback}${code}${safety}
       </td></tr>
       <tr><td style="padding:24px 40px 8px 40px;border:1px solid ${C.line};border-top:0;background:#FFFFFF;">
-        <p style="margin:0;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted};">${esc(L.auto)} <a href="mailto:hello@peaceandafrova.com" style="color:${C.green};">hello@peaceandafrova.com</a>.</p>
+        <p style="margin:0;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted};">${esc(L.auto)} <a href="mailto:hello@peaceandafrova.com" style="color:${C.green};">hello@peaceandafrova.com</a>.</p>${o.unsubscribeUrl ? `
+        <p style="margin:10px 0 0 0;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted};">${esc(L.unsub)} <a href="${esc(o.unsubscribeUrl)}" style="color:${C.green};">${esc(L.unsubLink)}</a></p>` : ''}
       </td></tr>
       <tr><td align="center" style="padding:20px 20px 0 20px;">
         <p style="margin:0;font-family:${SANS};font-size:11px;line-height:1.7;color:#8A8A8A;">${esc(L.legal)}<br>${esc(L.addr)}</p>
